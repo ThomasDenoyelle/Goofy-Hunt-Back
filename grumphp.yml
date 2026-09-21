@@ -1,0 +1,40 @@
+grumphp:
+    fixer:
+        enabled: false
+    tasks:
+        composer:
+            strict: false
+        git_blacklist:
+            keywords:
+                - "dump("
+                - "var_dump("
+                - "print_r("
+                - "die("
+                - "exit("
+                - "exit;"
+        git_commit_message:
+            max_subject_width: 300
+            max_body_width: 300
+            enforce_capitalized_subject: false
+            type_scope_conventions:
+                -   types:
+                        - build
+                        - ci
+                        - chore
+                        - docs
+                        - feat
+                        - fix
+                        - perf
+                        - refactor
+                        - revert
+                        - style
+                        - test
+        composer_script:
+            script: "test:yaml"
+        twigcsfixer:
+            triggered_by: [ 'twig' ]
+        phpcsfixer:
+            config: .php-cs-fixer.dist.php
+            triggered_by: [ 'php' ]
+        phpstan:
+            triggered_by: [ 'php' ]
