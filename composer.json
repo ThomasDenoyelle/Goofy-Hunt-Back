@@ -102,7 +102,7 @@
             "vendor/bin/phpstan analyse"
         ],
         "fix:csfixer": [
-            "php-cs-fixer fix --dry-run --show-progress=none"
+            "php-cs-fixer fix --show-progress=none"
         ],
         "fix:phpstan": [
             "vendor/bin/phpstan analyse"
@@ -146,10 +146,14 @@
         }
     },
     "require-dev": {
+        "codeception/codeception": "^5.1",
+        "codeception/module-asserts": "^3.3",
+        "codeception/module-doctrine": "^3.3",
+        "codeception/module-symfony": "^3.11",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpro/grumphp": "^2.23",
         "phpstan/phpstan": "^2.2",
-        "phpunit/phpunit": "^13.3",
+        "phpunit/phpunit": "^11.5",
         "symfony/browser-kit": "8.1.*",
         "symfony/css-selector": "8.1.*",
         "symfony/debug-bundle": "8.1.*",
