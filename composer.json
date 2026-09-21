@@ -89,6 +89,51 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "test:csfixer": [
+            "php-cs-fixer fix --dry-run"
+        ],
+        "test:phpstan": [
+            "vendor/bin/codecept build",
+            "vendor/bin/phpstan analyse"
+        ],
+        "fix:csfixer": [
+            "php-cs-fixer fix --dry-run --show-progress=none"
+        ],
+        "fix:phpstan": [
+            "vendor/bin/phpstan analyse"
+        ],
+        "test:twigcs": [
+            "twig-cs-fixer lint"
+        ],
+        "fix:twigcs": [
+            "twig-cs-fixer fix"
+        ],
+        "test:yaml": [
+            "vendor/bin/yaml-lint config"
+        ],
+        "test": [
+            "@test:csfixer",
+            "@test:twigcs",
+            "@test:yaml",
+            "@test:phpstan",
+            "@test:codeception"
+        ],
+        "fix": [
+            "@fix:csfixer",
+            "@fix:twigcs",
+            "@fix:phpstan"
+        ],
+        "test:codeception": [
+            "codecept clean",
+            "rm -f var/data_test.db",
+            "php bin/console doctrine:schema:create --env=test",
+            "codecept run -g available",
+            "codecept run --skip-group available"
         ]
     },
     "conflict": {
