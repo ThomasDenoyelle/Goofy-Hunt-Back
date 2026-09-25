@@ -62,11 +62,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'reviewer', orphanRemoval: true)]
     private Collection $reviews;
 
+    /**
+     * @var Collection<int, TreasureHuntAttempt>
+     */
+    #[ORM\OneToMany(targetEntity: TreasureHuntAttempt::class, mappedBy: 'player', orphanRemoval: true)]
+    private Collection $treasureHuntAttempts;
+
     public function __construct()
     {
         $this->ownedTeams = new ArrayCollection();
         $this->teams = new ArrayCollection();
         $this->reviews = new ArrayCollection();
+        $this->treasureHuntAttempts = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -254,6 +261,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($review->getReviewer() === $this) {
                 $review->setReviewer(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, TreasureHuntAttempt>
+     */
+    public function getTreasureHuntAttempts(): Collection
+    {
+        return $this->treasureHuntAttempts;
+    }
+
+    public function addTreasureHuntAttempt(TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        if (!$this->treasureHuntAttempts->contains($treasureHuntAttempt)) {
+            $this->treasureHuntAttempts->add($treasureHuntAttempt);
+            $treasureHuntAttempt->setPlayer($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTreasureHuntAttempt(TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        if ($this->treasureHuntAttempts->removeElement($treasureHuntAttempt)) {
+            // set the owning side to null (unless already changed)
+            if ($treasureHuntAttempt->getPlayer() === $this) {
+                $treasureHuntAttempt->setPlayer(null);
             }
         }
 
