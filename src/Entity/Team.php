@@ -28,9 +28,16 @@ class Team
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'teams')]
     private Collection $teamates;
 
+    /**
+     * @var Collection<int, TreasureHunt>
+     */
+    #[ORM\OneToMany(targetEntity: TreasureHunt::class, mappedBy: 'createdBy', orphanRemoval: true)]
+    private Collection $treasureHunts;
+
     public function __construct()
     {
         $this->teamates = new ArrayCollection();
+        $this->treasureHunts = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -82,6 +89,36 @@ class Team
     public function removeTeamate(User $teamate): static
     {
         $this->teamates->removeElement($teamate);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, TreasureHunt>
+     */
+    public function getTreasureHunts(): Collection
+    {
+        return $this->treasureHunts;
+    }
+
+    public function addTreasureHunt(TreasureHunt $treasureHunt): static
+    {
+        if (!$this->treasureHunts->contains($treasureHunt)) {
+            $this->treasureHunts->add($treasureHunt);
+            $treasureHunt->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTreasureHunt(TreasureHunt $treasureHunt): static
+    {
+        if ($this->treasureHunts->removeElement($treasureHunt)) {
+            // set the owning side to null (unless already changed)
+            if ($treasureHunt->getCreatedBy() === $this) {
+                $treasureHunt->setCreatedBy(null);
+            }
+        }
 
         return $this;
     }
