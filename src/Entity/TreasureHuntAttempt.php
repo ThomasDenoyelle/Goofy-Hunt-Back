@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\TreasureHuntAttemptRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: TreasureHuntAttemptRepository::class)]
@@ -28,6 +30,17 @@ class TreasureHuntAttempt
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $player = null;
+
+    /**
+     * @var Collection<int, RiddleAttempt>
+     */
+    #[ORM\OneToMany(targetEntity: RiddleAttempt::class, mappedBy: 'treasureHuntAttempt', orphanRemoval: true)]
+    private Collection $riddleAttempts;
+
+    public function __construct()
+    {
+        $this->riddleAttempts = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -90,6 +103,36 @@ class TreasureHuntAttempt
     public function setPlayer(?User $player): static
     {
         $this->player = $player;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RiddleAttempt>
+     */
+    public function getRiddleAttempts(): Collection
+    {
+        return $this->riddleAttempts;
+    }
+
+    public function addRiddleAttempt(RiddleAttempt $riddleAttempt): static
+    {
+        if (!$this->riddleAttempts->contains($riddleAttempt)) {
+            $this->riddleAttempts->add($riddleAttempt);
+            $riddleAttempt->setTreasureHuntAttempt($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRiddleAttempt(RiddleAttempt $riddleAttempt): static
+    {
+        if ($this->riddleAttempts->removeElement($riddleAttempt)) {
+            // set the owning side to null (unless already changed)
+            if ($riddleAttempt->getTreasureHuntAttempt() === $this) {
+                $riddleAttempt->setTreasureHuntAttempt(null);
+            }
+        }
 
         return $this;
     }
