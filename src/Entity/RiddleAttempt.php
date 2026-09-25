@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\RiddleAttemptRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: RiddleAttemptRepository::class)]
+class RiddleAttempt
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $solvingTime = null;
+
+    #[ORM\Column]
+    private ?bool $isValid = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $answer = null;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $startedAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $finishedAt = null;
+
+    #[ORM\ManyToOne(inversedBy: 'riddleAttempts')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?TreasureHuntAttempt $treasureHuntAttempt = null;
+
+    #[ORM\ManyToOne(inversedBy: 'riddleAttempts')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Riddle $riddle = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getSolvingTime(): ?float
+    {
+        return $this->solvingTime;
+    }
+
+    public function setSolvingTime(?float $solvingTime): static
+    {
+        $this->solvingTime = $solvingTime;
+
+        return $this;
+    }
+
+    public function isValid(): ?bool
+    {
+        return $this->isValid;
+    }
+
+    public function setIsValid(bool $isValid): static
+    {
+        $this->isValid = $isValid;
+
+        return $this;
+    }
+
+    public function getAnswer(): ?string
+    {
+        return $this->answer;
+    }
+
+    public function setAnswer(?string $answer): static
+    {
+        $this->answer = $answer;
+
+        return $this;
+    }
+
+    public function getStartedAt(): ?\DateTimeImmutable
+    {
+        return $this->startedAt;
+    }
+
+    public function setStartedAt(\DateTimeImmutable $startedAt): static
+    {
+        $this->startedAt = $startedAt;
+
+        return $this;
+    }
+
+    public function getFinishedAt(): ?\DateTimeImmutable
+    {
+        return $this->finishedAt;
+    }
+
+    public function setFinishedAt(?\DateTimeImmutable $finishedAt): static
+    {
+        $this->finishedAt = $finishedAt;
+
+        return $this;
+    }
+
+    public function getTreasureHuntAttempt(): ?TreasureHuntAttempt
+    {
+        return $this->treasureHuntAttempt;
+    }
+
+    public function setTreasureHuntAttempt(?TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        $this->treasureHuntAttempt = $treasureHuntAttempt;
+
+        return $this;
+    }
+
+    public function getRiddle(): ?Riddle
+    {
+        return $this->riddle;
+    }
+
+    public function setRiddle(?Riddle $riddle): static
+    {
+        $this->riddle = $riddle;
+
+        return $this;
+    }
+}

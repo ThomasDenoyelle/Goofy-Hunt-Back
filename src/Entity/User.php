@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -41,6 +43,38 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
+
+    /**
+     * @var Collection<int, Team>
+     */
+    #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'owner', orphanRemoval: true)]
+    private Collection $ownedTeams;
+
+    /**
+     * @var Collection<int, Team>
+     */
+    #[ORM\ManyToMany(targetEntity: Team::class, mappedBy: 'teamates')]
+    private Collection $teams;
+
+    /**
+     * @var Collection<int, Review>
+     */
+    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'reviewer', orphanRemoval: true)]
+    private Collection $reviews;
+
+    /**
+     * @var Collection<int, TreasureHuntAttempt>
+     */
+    #[ORM\OneToMany(targetEntity: TreasureHuntAttempt::class, mappedBy: 'player', orphanRemoval: true)]
+    private Collection $treasureHuntAttempts;
+
+    public function __construct()
+    {
+        $this->ownedTeams = new ArrayCollection();
+        $this->teams = new ArrayCollection();
+        $this->reviews = new ArrayCollection();
+        $this->treasureHuntAttempts = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -163,5 +197,103 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setCreatedAtValue(): void
     {
         $this->createdAt = new \DateTimeImmutable();
+    }
+
+    /**
+     * @return Collection<int, Team>
+     */
+    public function getOwnedTeams(): Collection
+    {
+        return $this->ownedTeams;
+    }
+
+    public function addTeam(Team $team): static
+    {
+        if (!$this->ownedTeams->contains($team)) {
+            $this->ownedTeams->add($team);
+            $team->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTeam(Team $team): static
+    {
+        if ($this->ownedTeams->removeElement($team)) {
+            // set the owning side to null (unless already changed)
+            if ($team->getOwner() === $this) {
+                $team->setOwner(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Team>
+     */
+    public function getTeams(): Collection
+    {
+        return $this->teams;
+    }
+
+    /**
+     * @return Collection<int, Review>
+     */
+    public function getReviews(): Collection
+    {
+        return $this->reviews;
+    }
+
+    public function addReview(Review $review): static
+    {
+        if (!$this->reviews->contains($review)) {
+            $this->reviews->add($review);
+            $review->setReviewer($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReview(Review $review): static
+    {
+        if ($this->reviews->removeElement($review)) {
+            // set the owning side to null (unless already changed)
+            if ($review->getReviewer() === $this) {
+                $review->setReviewer(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, TreasureHuntAttempt>
+     */
+    public function getTreasureHuntAttempts(): Collection
+    {
+        return $this->treasureHuntAttempts;
+    }
+
+    public function addTreasureHuntAttempt(TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        if (!$this->treasureHuntAttempts->contains($treasureHuntAttempt)) {
+            $this->treasureHuntAttempts->add($treasureHuntAttempt);
+            $treasureHuntAttempt->setPlayer($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTreasureHuntAttempt(TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        if ($this->treasureHuntAttempts->removeElement($treasureHuntAttempt)) {
+            // set the owning side to null (unless already changed)
+            if ($treasureHuntAttempt->getPlayer() === $this) {
+                $treasureHuntAttempt->setPlayer(null);
+            }
+        }
+
+        return $this;
     }
 }

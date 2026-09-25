@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\QrCodeRiddleRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: QrCodeRiddleRepository::class)]
+class QrCodeRiddle extends Riddle
+{
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $qrCodeValue = null;
+
+    public function getQrCodeValue(): ?string
+    {
+        return $this->qrCodeValue;
+    }
+
+    public function setQrCodeValue(string $qrCodeValue): static
+    {
+        $this->qrCodeValue = $qrCodeValue;
+
+        return $this;
+    }
+}

@@ -1,0 +1,171 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\RiddleRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: RiddleRepository::class)]
+#[ORM\InheritanceType('JOINED')]
+#[ORM\DiscriminatorMap(['qrCode' => QrCodeRiddle::class, 'textField' => TextFieldRiddle::class, 'multipleChoice' => MultipleChoiceRiddle::class])]
+class Riddle
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $question = null;
+
+    #[ORM\Column]
+    private ?float $penalityValue = null;
+
+    #[ORM\Column]
+    private ?int $orderNum = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $address = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $city = null;
+
+    #[ORM\Column(length: 5)]
+    private ?string $postalCode = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $placeDescription = null;
+
+    /**
+     * @var Collection<int, RiddleAttempt>
+     */
+    #[ORM\OneToMany(targetEntity: RiddleAttempt::class, mappedBy: 'riddle', orphanRemoval: true)]
+    private Collection $riddleAttempts;
+
+    public function __construct()
+    {
+        $this->riddleAttempts = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getQuestion(): ?string
+    {
+        return $this->question;
+    }
+
+    public function setQuestion(string $question): static
+    {
+        $this->question = $question;
+
+        return $this;
+    }
+
+    public function getPenalityValue(): ?float
+    {
+        return $this->penalityValue;
+    }
+
+    public function setPenalityValue(float $penalityValue): static
+    {
+        $this->penalityValue = $penalityValue;
+
+        return $this;
+    }
+
+    public function getOrderNum(): ?int
+    {
+        return $this->orderNum;
+    }
+
+    public function setOrderNum(int $orderNum): static
+    {
+        $this->orderNum = $orderNum;
+
+        return $this;
+    }
+
+    public function getAddress(): ?string
+    {
+        return $this->address;
+    }
+
+    public function setAddress(string $address): static
+    {
+        $this->address = $address;
+
+        return $this;
+    }
+
+    public function getCity(): ?string
+    {
+        return $this->city;
+    }
+
+    public function setCity(string $city): static
+    {
+        $this->city = $city;
+
+        return $this;
+    }
+
+    public function getPostalCode(): ?string
+    {
+        return $this->postalCode;
+    }
+
+    public function setPostalCode(string $postalCode): static
+    {
+        $this->postalCode = $postalCode;
+
+        return $this;
+    }
+
+    public function getPlaceDescription(): ?string
+    {
+        return $this->placeDescription;
+    }
+
+    public function setPlaceDescription(?string $placeDescription): static
+    {
+        $this->placeDescription = $placeDescription;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RiddleAttempt>
+     */
+    public function getRiddleAttempts(): Collection
+    {
+        return $this->riddleAttempts;
+    }
+
+    public function addRiddleAttempt(RiddleAttempt $riddleAttempt): static
+    {
+        if (!$this->riddleAttempts->contains($riddleAttempt)) {
+            $this->riddleAttempts->add($riddleAttempt);
+            $riddleAttempt->setRiddle($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRiddleAttempt(RiddleAttempt $riddleAttempt): static
+    {
+        if ($this->riddleAttempts->removeElement($riddleAttempt)) {
+            // set the owning side to null (unless already changed)
+            if ($riddleAttempt->getRiddle() === $this) {
+                $riddleAttempt->setRiddle(null);
+            }
+        }
+
+        return $this;
+    }
+}
