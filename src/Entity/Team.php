@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\TeamRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
@@ -19,6 +21,17 @@ class Team
     #[ORM\ManyToOne(inversedBy: 'teams')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $owner = null;
+
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'teams')]
+    private Collection $teamates;
+
+    public function __construct()
+    {
+        $this->teamates = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -45,6 +58,30 @@ class Team
     public function setOwner(?User $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getTeamates(): Collection
+    {
+        return $this->teamates;
+    }
+
+    public function addTeamate(User $teamate): static
+    {
+        if (!$this->teamates->contains($teamate)) {
+            $this->teamates->add($teamate);
+        }
+
+        return $this;
+    }
+
+    public function removeTeamate(User $teamate): static
+    {
+        $this->teamates->removeElement($teamate);
 
         return $this;
     }
