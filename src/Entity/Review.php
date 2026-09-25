@@ -17,10 +17,10 @@ class Review
     #[ORM\Column]
     private ?float $rating = null;
 
-    #[ORM\Column(length: 300, nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $comment = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $reviewDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
