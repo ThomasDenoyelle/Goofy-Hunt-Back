@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\ChoiceRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: ChoiceRepository::class)]
+class Choice
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 100)]
+    private ?string $label = null;
+
+    #[ORM\Column]
+    private ?bool $isTrue = null;
+
+    #[ORM\ManyToOne(inversedBy: 'choices')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?MultipleChoiceRiddle $riddle = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label;
+    }
+
+    public function setLabel(string $label): static
+    {
+        $this->label = $label;
+
+        return $this;
+    }
+
+    public function isTrue(): ?bool
+    {
+        return $this->isTrue;
+    }
+
+    public function setIsTrue(bool $isTrue): static
+    {
+        $this->isTrue = $isTrue;
+
+        return $this;
+    }
+
+    public function getRiddle(): ?MultipleChoiceRiddle
+    {
+        return $this->riddle;
+    }
+
+    public function setRiddle(?MultipleChoiceRiddle $riddle): static
+    {
+        $this->riddle = $riddle;
+
+        return $this;
+    }
+}
