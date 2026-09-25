@@ -135,6 +135,12 @@
             "php bin/console doctrine:schema:create --env=test",
             "codecept run -g available",
             "codecept run --skip-group available"
+        ],
+        "db": [
+            "docker compose exec php php bin/console doctrine:database:drop --force --if-exists",
+            "docker compose exec php php bin/console doctrine:database:create",
+            "docker compose exec php php bin/console doctrine:migrations:migrate --no-interaction",
+            "docker compose exec php php bin/console doctrine:fixtures:load --no-interaction"
         ]
     },
     "conflict": {
