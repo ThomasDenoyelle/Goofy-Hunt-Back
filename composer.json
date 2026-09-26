@@ -93,7 +93,9 @@
         ],
         "start": [
             "Composer\\Config::disableProcessTimeout",
-            "symfony serve"
+            "symfony serve:stop",
+            "symfony server:start -d",
+            "php bin/console tailwind:build --watch"
         ],
         "test:csfixer": [
             "php-cs-fixer fix --dry-run"
