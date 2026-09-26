@@ -1,5 +1,20 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+    themes: goofy --default;
+}
+
+@plugin "daisyui/theme" {
+    name: "goofy";
+    default: true;
+    --color-primary: #E87053;
+    --color-primary-content: #FFFFFF;
+    --color-secondary: #F2542D;
+    --color-secondary-content: #FFFFFF;
+    --color-base-100: #F5EBE1;
+    --color-base-200: #EADBC8;
+    --color-base-300: #DFCCA8;
+    --color-base-content: #1E1B18;
+}
 
 @theme {
     --font-title: "Lilita One", cursive;
