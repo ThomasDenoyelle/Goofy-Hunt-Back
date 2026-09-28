@@ -16,6 +16,19 @@ class TreasureHuntRepository extends ServiceEntityRepository
         parent::__construct($registry, TreasureHunt::class);
     }
 
+    public function findAllUserHunt(int $userId): array
+    {
+        return $this->createQueryBuilder('h')
+            ->leftJoin('h.createdBy', 't')->addSelect('t')
+            ->leftJoin('t.teamates', 'u')->addSelect('u')
+            ->leftJoin('h.riddles', 'r')->addSelect('r')
+            ->andWhere(':userId IN(u.id)')
+            ->setParameter('userId', $userId)
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
     //    /**
     //     * @return TreasureHunt[] Returns an array of TreasureHunt objects
     //     */
