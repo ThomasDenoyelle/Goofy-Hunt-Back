@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Factory;
+
+use App\Entity\TextFieldRiddle;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
+
+/**
+ * @extends PersistentObjectFactory<TextFieldRiddle>
+ */
+final class TextFieldRiddleFactory extends PersistentObjectFactory
+{
+    #[\Override]
+    public static function class(): string
+    {
+        return TextFieldRiddle::class;
+    }
+
+    #[\Override]
+    protected function defaults(): array|callable
+    {
+        return [
+            'address' => self::faker()->address(),
+            'city' => self::faker()->city(),
+            'orderNum' => self::faker()->numberBetween(1, 10),
+            'penalityValue' => self::faker()->randomFloat(),
+            'postalCode' => self::faker()->numerify('#####'),
+            'answer' => self::faker()->text(),
+            'question' => 'Question QR CODE N°'.self::faker()->numerify('##'),
+            'placeDescription' => self::faker()->paragraph(2),
+            'treasureHunt' => TreasureHuntFactory::random(),
+        ];
+    }
+
+    /**
+     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
+     */
+    #[\Override]
+    protected function initialize(): static
+    {
+        return $this
+            // ->afterInstantiate(function(TextFieldRiddle $textFieldRiddle): void {})
+        ;
+    }
+}
