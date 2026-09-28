@@ -46,9 +46,13 @@ class TeamRepository extends ServiceEntityRepository
      */
     public function search(string $query): array
     {
+        if (!$query) {
+            return $this->findAll();
+        }
+
         return $this->createQueryBuilder('t')
-            ->andWhere('t.name = :name')
-            ->setParameter('name', $query)
+            ->andWhere('t.name LIKE :name')
+            ->setParameter('name', '%'.$query.'%')
             ->orderBy('t.id', 'ASC')
             ->getQuery()
             ->getResult();
