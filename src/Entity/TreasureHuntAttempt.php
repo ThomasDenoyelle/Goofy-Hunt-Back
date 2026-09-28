@@ -37,6 +37,10 @@ class TreasureHuntAttempt
     #[ORM\OneToMany(targetEntity: RiddleAttempt::class, mappedBy: 'treasureHuntAttempt', orphanRemoval: true)]
     private Collection $riddleAttempts;
 
+    #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?TreasureHunt $treasureHunt = null;
+
     public function __construct()
     {
         $this->riddleAttempts = new ArrayCollection();
@@ -133,6 +137,18 @@ class TreasureHuntAttempt
                 $riddleAttempt->setTreasureHuntAttempt(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getTreasureHunt(): ?TreasureHunt
+    {
+        return $this->treasureHunt;
+    }
+
+    public function setTreasureHunt(?TreasureHunt $treasureHunt): static
+    {
+        $this->treasureHunt = $treasureHunt;
 
         return $this;
     }
