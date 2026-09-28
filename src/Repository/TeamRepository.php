@@ -51,7 +51,7 @@ class TeamRepository extends ServiceEntityRepository
         }
 
         return $this->createQueryBuilder('t')
-            ->andWhere('t.name LIKE :name')
+            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
             ->setParameter('name', '%'.$query.'%')
             ->orderBy('t.id', 'ASC')
             ->getQuery()
