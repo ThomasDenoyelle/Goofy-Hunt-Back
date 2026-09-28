@@ -2,8 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\TreasureHunt;
+use App\Form\TreasureHuntType;
 use App\Repository\TreasureHuntRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -14,6 +18,22 @@ final class TreasureHuntController extends AbstractController
     {
         return $this->render('treasure_hunt/index.html.twig', [
             'treasureHunts' => $treasureHuntRepository->findAll(),
+        ]);
+    }
+
+    #[Route('/treasure_hunt/create', name: 'app_treasure_hunt_create')]
+    public function create(EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $hunt = new TreasureHunt();
+        $form = $this->createForm(TreasureHuntType::class, $hunt);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($hunt);
+            $entityManager->flush();
+        }
+
+        return $this->render('treasure_hunt/create.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }
