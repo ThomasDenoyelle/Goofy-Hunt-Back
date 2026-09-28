@@ -10,21 +10,27 @@
     </div>
     <div class="max-w-7xl mx-auto px-4 pb-12">
         <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300 gap-6 p-6">
-            <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
-                Liste des Goofy Hunts ({{ treasureHunts|length }})
+            <li class="p-4 pb-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Liste des Goofy Hunts ({{ treasureHunts|length }})</span>
+                    <a href="{{ path('app_treasure_hunt_create') }}" class="btn btn-secondary gap-3">
+                        <i class="fa-solid fa-plus"></i>
+                        Créer une Goofy Hunt
+                    </a>
+                </div>
             </li>
             {% for hunt in treasureHunts %}
-                <li class="list-row justify-between hover:bg-base-200/50 transition-colors items-center">
-                    <a href="" class="">
+                <li class="list-row relative justify-between hover:bg-base-200/50 transition-colors items-center">
+                    <a href="" class="after:absolute after:inset-0">
                         {{ hunt.title }}
                     </a>
-                    <span class="badge badge-sm badge-secondary">énigme(s)</span>
-                    <span>Créer par <span class="italic">{{ hunt.createdBy.name }}</span></span>
-                    <span>
-                        <i class="fa-solid fa-eye"></i>
-                        <i class="fa-solid fa-pen-to-square"></i>
+                    <span class="badge badge-sm badge-accent">énigme(s)</span>
+                    <span>Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
+                    <span class="relative z-10 flex gap-3">
+                        <a href="" class="hover:text-secondary transition-colors">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
                     </span>
-
                 </li>
             {% else %}
             <li class="text-center text-sm opacity-60">
