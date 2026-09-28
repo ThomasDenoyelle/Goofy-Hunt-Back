@@ -15,8 +15,6 @@ final class TeamController extends AbstractController
         $globalTeamList = $teamRepository->findAll();
 
         // $userTeamList waiting for auth
-        return $this->render('team/list.html.twig', [
-            'global_team_list' => $globalTeamList,
-        ]);
+        return $this->render('team/list.html.twig');
     }
 }
