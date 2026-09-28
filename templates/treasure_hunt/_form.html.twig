@@ -15,37 +15,7 @@
         {{ form_widget(form.description, {attr: {class: 'textarea textarea-secondary w-full max-w-2xl', placeholder: 'Description'}}) }}
     </div>
 
-    <dialog id="team_modal" class="modal">
-        <div class="modal-box">
-            <h3 class="font-bold text-2xl text-primary font-title mb-2">
-                <i class="fa-solid fa-users mr-2"></i> À quelle équipe ?
-            </h3>
-            <p class="text-base-content/80 mb-6">Sélectionnez l'équipe qui organise cette Goofy Hunt.</p>
-
-            <div class="text-error text-sm mb-4">{{ form_errors(form.createdBy) }}</div>
-
-            <div class="form-control space-y-3 max-h-60 overflow-y-auto pr-2">
-                {% for child in form.createdBy %}
-                    <label class="label cursor-pointer justify-start gap-4 bg-base-200 p-4 rounded-xl border-2 border-transparent hover:border-primary transition-all">
-                        {{ form_widget(child, {attr: {class: 'radio radio-primary team-radio'}}) }}
-                        <span class="label-text font-bold text-lg team-name">{{ form_label(child) }}</span>
-                    </label>
-                {% else %}
-                    <div class="alert alert-warning">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>Vous devez d'abord rejoindre ou créer une équipe.</span>
-                    </div>
-                {% endfor %}
-            </div>
-
-            <div class="modal-action mt-6">
-                <button type="button" class="btn btn-primary w-full" onclick="document.getElementById('team_modal').close()">
-                    Confirmer et continuer
-                </button>
-            </div>
-        </div>
-        <button type="button" class="modal-backdrop cursor-default" onclick="return false;">Fermer</button>
-    </dialog>
+    {{ include('treasure_hunt/_team_modale.html.twig') }}
     {{ form_end(form) }}
 </div>
 
