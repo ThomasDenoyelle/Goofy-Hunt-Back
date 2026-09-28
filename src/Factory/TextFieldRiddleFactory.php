@@ -28,7 +28,7 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
             'answer' => self::faker()->text(),
             'question' => 'Question QR CODE N°'.self::faker()->numerify('##'),
             'placeDescription' => self::faker()->paragraph(2),
-            'treasureHunt' => TreasureHuntFactory::createOne(),
+            'treasureHunt' => TreasureHuntFactory::random(),
         ];
     }
 

@@ -22,7 +22,7 @@ final class ChoiceFactory extends PersistentObjectFactory
         return [
             'isTrue' => self::faker()->boolean(),
             'label' => self::faker()->text(100),
-            'riddle' => MultipleChoiceRiddleFactory::createOne(),
+            'riddle' => MultipleChoiceRiddleFactory::random(),
         ];
     }
 

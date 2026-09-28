@@ -32,7 +32,7 @@ final class MultipleChoiceRiddleFactory extends PersistentObjectFactory
             'postalCode' => self::faker()->numerify('#####'),
             'question' => 'Question QCM N°'.self::faker()->numerify('##'),
             'placeDescription' => self::faker()->paragraph(2),
-            'treasureHunt' => TreasureHuntFactory::createOne(),
+            'treasureHunt' => TreasureHuntFactory::random(),
         ];
     }
 
