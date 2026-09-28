@@ -2,6 +2,16 @@
 
 {% block body %}
     {{ include('treasure_hunt/_form.html.twig') }}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('team_modal');
+            if (modal) {
+                modal.addEventListener('cancel', (e) => e.preventDefault());
+                modal.showModal();
+            }
+        });
+    </script>
 {% endblock %}
 
 {% block title %}
