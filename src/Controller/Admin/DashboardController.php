@@ -25,6 +25,7 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::linkToRoute('Utilisateurs', 'fas fa-list', 'admin_user_index');
+        yield MenuItem::linkToRoute('Utilisateurs', 'fas fa-user', 'admin_user_index');
+        yield MenuItem::linkToRoute('Equipes', 'fas fa-list', 'admin_team_index');
     }
 }
