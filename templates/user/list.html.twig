@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="w-full bg-base-200 border-b border-base-300 py-8 px-4 sm:px-8 mb-8 shadow-sm">
+        <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center">
+            LISTE DES GOOFY USERS
+        </h1>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 pb-12">
+        <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
+            <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
+                Utilisateurs inscrits ({{ userList|length }})
+            </li>
+
+            {% for user in userList %}
+                <li class="list-row hover:bg-base-200/50 transition-colors items-center">
+                    <div>
+                        <img
+                            class="size-10 rounded-full object-cover ring-1 ring-primary/30"
+                            alt="{{ user.firstname }} {{ user.lastname }}"
+                            src="{{ asset('default_avatar.png') }}"
+                        />
+                    </div>
+
+                    <div class="flex-1 font-bold text-base-content flex items-center gap-2">
+                        {{ user.firstname|capitalize }} {{ user.lastname|upper }}
+                    </div>
+
+                </li>
+            {% else %}
+                <li class="p-6 text-center text-sm opacity-60">
+                    Aucun utilisateur trouvé.
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
