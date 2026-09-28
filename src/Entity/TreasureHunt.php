@@ -32,9 +32,16 @@ class TreasureHunt
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'treasureHunts', orphanRemoval: true)]
     private Collection $reviews;
 
+    /**
+     * @var Collection<int, TreasureHuntAttempt>
+     */
+    #[ORM\OneToMany(targetEntity: TreasureHuntAttempt::class, mappedBy: 'treasureHunt', orphanRemoval: true)]
+    private Collection $treasureHuntAttempts;
+
     public function __construct()
     {
         $this->reviews = new ArrayCollection();
+        $this->treasureHuntAttempts = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -102,6 +109,36 @@ class TreasureHunt
             // set the owning side to null (unless already changed)
             if ($review->getTreasureHunts() === $this) {
                 $review->setTreasureHunts(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, TreasureHuntAttempt>
+     */
+    public function getTreasureHuntAttempts(): Collection
+    {
+        return $this->treasureHuntAttempts;
+    }
+
+    public function addTreasureHuntAttempt(TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        if (!$this->treasureHuntAttempts->contains($treasureHuntAttempt)) {
+            $this->treasureHuntAttempts->add($treasureHuntAttempt);
+            $treasureHuntAttempt->setTreasureHunt($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTreasureHuntAttempt(TreasureHuntAttempt $treasureHuntAttempt): static
+    {
+        if ($this->treasureHuntAttempts->removeElement($treasureHuntAttempt)) {
+            // set the owning side to null (unless already changed)
+            if ($treasureHuntAttempt->getTreasureHunt() === $this) {
+                $treasureHuntAttempt->setTreasureHunt(null);
             }
         }
 
