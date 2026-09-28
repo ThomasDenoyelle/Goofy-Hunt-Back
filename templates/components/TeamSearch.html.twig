@@ -1,34 +1,11 @@
 <div {{ attributes }}>
-    <div class="tabs tabs-border tabs-lg max-w-4xl mx-auto px-4 pb-12">
-        <input type="radio" name="my_tabs_2" class="tab checked:text-secondary" aria-label="Teams" checked="checked"/>
-        <ul class="tab-content list bg-base-100 rounded-xl shadow-md border border-base-300">
-            {% for team in this.teams %}
-                <li class="list-row hover:bg-base-200/50 transition-colors items-center">
-                    <div class="flex-1 font-bold text-base-content flex items-center gap-2">
-                        {{ team.name|upper }}
-                    </div>
-
-                </li>
-            {% else %}
-                <li class="p-6 text-center text-sm opacity-60">
-                    Aucune équipe trouvée.
-                </li>
-            {% endfor %}
-        </ul>
-        <input type="radio" name="my_tabs_2" class="tab checked:text-secondary" aria-label="Mes teams"/>
-        <ul class="tab-content list bg-base-100 rounded-xl shadow-md border border-base-300">
-            <li class="p-6 text-center text-sm opacity-60">
-                Aucunes de vos équipes trouvés.
-            </li>
-        </ul>
-        <label class="input ml-auto border border-(--color-secondary) rounded-xl outline-(--color-secondary)">
-            <input
-                type="search"
-                data-model="query"
-                placeholder="Cherchez une team ..."
-            >
-        </label>
-    </div>
+    <input
+        type="search"
+        data-model="query"
+    >
     <ul>
+        {% for team in this.teams %}
+            <li>{{ team.name }}</li>
+        {% endfor %}
     </ul>
 </div>
