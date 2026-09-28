@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil de {{ user.firstname }} {{ user.lastname }}{% endblock %}
+
+{% block body %}
+    <div class="w-full bg-base-200 border-b border-base-300 py-8 px-4 sm:px-8 mb-8 shadow-sm">
+        <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center uppercase">
+            Votre Platypus Profil
+        </h1>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content flex-col lg:flex-row-reverse gap-6 sm:gap-12 w-full max-w-5xl px-4 lg:py-16 py-4">
+
+            <div class="flex justify-center items-center">
+                <div class="avatar">
+                    <div class="w-56 sm:w-72 aspect-square rounded-full shadow-lg overflow-hidden ring-4 ring-base-300">
+                        <img
+                            class="w-full h-full object-cover"
+                            alt="Avatar de {{ user.firstname }}"
+                            src="{{ asset('img/default_avatar.png') }}"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full max-w-xl bg-base-100 border-2 border-base-300 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 gap-2 flex flex-col">
+                <div>
+                    <label class="block text-base font-bold text-primary mb-1">Prénom</label>
+                    <input
+                        type="text"
+                        value="{{ user.firstname }}"
+                        disabled
+                        class="w-full bg-base-200 border border-base-300 rounded-xl px-4 py-2 text-base-content font-medium opacity-90 cursor-not-allowed select-none"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-base font-bold text-primary mb-1">Nom</label>
+                    <input
+                        type="text"
+                        value="{{ user.lastname }}"
+                        disabled
+                        class="w-full bg-base-200 border border-base-300 rounded-xl px-4 py-2 text-base-content font-medium opacity-90 cursor-not-allowed select-none"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-base font-bold text-primary mb-1">Platypus email</label>
+                    <input
+                        type="email"
+                        value="{{ user.email }}"
+                        disabled
+                        class="w-full bg-base-200 border border-base-300 rounded-xl px-4 py-2 text-base-content font-medium opacity-90 cursor-not-allowed select-none"
+                    >
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flex justify-center items-center pt-4 pb-8">
+        <a href="" class="btn btn-primary btn-lg font-bold rounded-xl sm:text-2xl px-8">
+            MODIFIER VOTRE PLATYPUS PROFIL
+        </a>
+    </div>
+{% endblock %}
