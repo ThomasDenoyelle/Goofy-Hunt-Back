@@ -27,5 +27,6 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::linkToRoute('Utilisateurs', 'fas fa-user', 'admin_user_index');
         yield MenuItem::linkToRoute('Equipes', 'fas fa-list', 'admin_team_index');
+        yield MenuItem::linkToRoute('Chasses', 'fas fa-map', 'admin_treasure_hunt_index');
     }
 }
