@@ -2,17 +2,22 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
 use App\Repository\TeamRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class TeamController extends AbstractController
 {
     #[Route('/teams', name: 'app_team_list')]
-    public function index(TeamRepository $teamRepository): Response
+    public function index(TeamRepository $teamRepository, #[CurrentUser] User $currentUser): Response
     {
-        // $userTeamList waiting for auth
-        return $this->render('team/list.html.twig');
+        $CurrentUserTeamList = $teamRepository->findByUserMemberOf($currentUser);
+
+        return $this->render('team/list.html.twig', [
+            'current_user_team_list' => $CurrentUserTeamList,
+        ]);
     }
 }
