@@ -8,8 +8,25 @@
             VOS GOOFY HUNTS
         </h1>
     </div>
-    <div class="max-w-4xl mx-auto px-4 pb-12">
+    <div class="max-w-7xl mx-auto px-4 pb-12">
         <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300 gap-6 p-6">
+            <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
+                Liste des Goofy Hunts ({{ treasureHunts|length }})
+            </li>
+            {% for hunt in treasureHunts %}
+                <li class="list-row justify-between hover:bg-base-200/50 transition-colors items-center">
+                    <a href="" class="">
+                        {{ hunt.title }}
+                    </a>
+                    <span class="badge badge-sm badge-secondary">énigme(s)</span>
+                    <span>Créer par <span class="italic">{{ hunt.createdBy.name }}</span></span>
+                    <span>
+                        <i class="fa-solid fa-eye"></i>
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </span>
+
+                </li>
+            {% else %}
             <li class="text-center text-sm opacity-60">
                 Aucune Goofy Hunt trouvée.
 
@@ -17,7 +34,7 @@
             <li class="text-center opacity-60">
                 <a href="{{ path('app_treasure_hunt_create') }}" class="btn btn-dash">Créer une Goofy Hunt</a>
             </li>
-
+            {% endfor %}
         </ul>
     </div>
 {% endblock %}
