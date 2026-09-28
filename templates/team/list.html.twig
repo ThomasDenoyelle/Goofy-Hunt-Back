@@ -8,31 +8,27 @@
             LISTE DES GOOFY TEAMS
         </h1>
     </div>
-        <div class="tabs tabs-lift max-w-4xl mx-auto px-4 pb-12">
-            <input type="radio" name="tabs" class="tab" aria-label="Tab 1" checked="checked"/>
-            <div class="tab-content bg-base-100 border-base-300 p-6">
-                <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
-                    {% for team in global_team_list %}
-                        <li class="list-row hover:bg-base-200/50 transition-colors items-center">
-                            <div class="flex-1 font-bold text-base-content flex items-center gap-2">
-                                {{ team.name|upper }}
-                            </div>
+    <div class="tabs tabs-border tabs-lg max-w-4xl mx-auto px-4 pb-12">
+        <input type="radio" name="my_tabs_2" class="tab" aria-label="Teams"/>
+            <ul class="tab-content list bg-base-100 rounded-xl shadow-md border border-base-300">
+                {% for team in global_team_list %}
+                    <li class="list-row hover:bg-base-200/50 transition-colors items-center">
+                        <div class="flex-1 font-bold text-base-content flex items-center gap-2">
+                            {{ team.name|upper }}
+                        </div>
 
-                        </li>
-                    {% else %}
-                        <li class="p-6 text-center text-sm opacity-60">
-                            Aucune équipe trouvé.
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <input type="radio" name="tabs" class="tab" aria-label="Tab 2" />
-            <div class="tab-content bg-base-100 border-base-300 p-6">
-                <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
+                    </li>
+                {% else %}
+                    <li class="p-6 text-center text-sm opacity-60">
+                        Aucune équipe trouvée.
+                    </li>
+                {% endfor %}
+            </ul>
+        <input type="radio" name="my_tabs_2" class="tab" aria-label="Mes teams" checked="checked"/>
+            <ul class="tab-content list bg-base-100 rounded-xl shadow-md border border-base-300">
                     <li class="p-6 text-center text-sm opacity-60">
                         Aucunes de vos équipes trouvés.
                     </li>
-                </ul>
-            </div>
-        </div>
+            </ul>
+    </div>
 {% endblock %}
