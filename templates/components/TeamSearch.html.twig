@@ -1,0 +1,11 @@
+<div {{ attributes }}>
+    <input
+        type="search"
+        data-model="query"
+    >
+    <ul>
+        {% for team in this.teams %}
+            <li>{{ team.name }}</li>
+        {% endfor %}
+    </ul>
+</div>
