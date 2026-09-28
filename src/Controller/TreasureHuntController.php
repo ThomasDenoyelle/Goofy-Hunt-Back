@@ -16,7 +16,7 @@ final class TreasureHuntController extends AbstractController
     #[Route('/treasure_hunt', name: 'app_treasure_hunt')]
     public function index(TreasureHuntRepository $treasureHuntRepository): Response
     {
-        $treasureHunts = $treasureHuntRepository->findAllUserHunt($this->getUser()->getId());
+        $treasureHunts = $treasureHuntRepository->findAllUserHunts($this->getUser()->getId());
         if ($this->isGranted('ROLE_ADMIN')) {
             $treasureHunts = $treasureHuntRepository->findAll();
         }

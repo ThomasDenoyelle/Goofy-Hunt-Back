@@ -16,7 +16,7 @@ class TreasureHuntRepository extends ServiceEntityRepository
         parent::__construct($registry, TreasureHunt::class);
     }
 
-    public function findAllUserHunt(int $userId): array
+    public function findAllUserHunts(int $userId): mixed
     {
         return $this->createQueryBuilder('h')
             ->leftJoin('h.createdBy', 't')->addSelect('t')
