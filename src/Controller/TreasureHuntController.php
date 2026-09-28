@@ -26,7 +26,7 @@ final class TreasureHuntController extends AbstractController
     {
         $hunt = new TreasureHunt();
         $form = $this->createForm(TreasureHuntType::class, $hunt, [
-            $this->getUser(),
+            'user' => $this->getUser(),
         ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
