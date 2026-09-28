@@ -9,7 +9,7 @@ use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
 #[AsLiveComponent]
-class ProductSearch
+class TeamSearch
 {
     use DefaultActionTrait;
 
