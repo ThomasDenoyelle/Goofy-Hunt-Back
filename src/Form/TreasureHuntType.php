@@ -16,11 +16,11 @@ class TreasureHuntType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $user = $options['user'] ?? null;
+        $user = $options['user'];
         $builder
             ->add('title', TextType::class)
             ->add('description', TextareaType::class)
-            ->add('team', EntityType::class, [
+            ->add('createdBy', EntityType::class, [
                 'class' => Team::class,
                 'choice_label' => 'name',
                 'expanded' => true,
@@ -28,7 +28,7 @@ class TreasureHuntType extends AbstractType
                 'label' => false,
                 'query_builder' => function (EntityRepository $er) use ($user) {
                     return $er->createQueryBuilder('t')
-                        ->join('t.users', 'u')
+                        ->join('t.teamates', 'u')
                         ->andWhere('u = :user')
                         ->setParameter('user', $user)
                         ->orderBy('t.name', 'ASC');
@@ -41,6 +41,7 @@ class TreasureHuntType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => TreasureHunt::class,
+            'user' => null,
         ]);
     }
 }
