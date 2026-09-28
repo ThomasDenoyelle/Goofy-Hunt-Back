@@ -31,9 +31,8 @@ class UserCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->hideOnForm(),
-            TextField::new('password')
+            TextField::new('password', 'Mot de passe')
                 ->setFormType(PasswordType::class)
-                ->setLabel('Mot de passe')
                 ->hideOnIndex()
                 ->setFormTypeOptions([
                     'required' => false,
@@ -42,16 +41,11 @@ class UserCrudController extends AbstractCrudController
                     'auto_initialize' => 'off',
                 ]),
 
-            EmailField::new('email')
-                ->setLabel('Email'),
-            TextField::new('firstname')
-                ->setLabel('Prénom'),
-            TextField::new('lastname')
-                ->setLabel('Nom'),
-            ArrayField::new('roles')
-                ->setLabel('Rôles'),
-            DateField::new('createdAt')
-                ->setLabel('Date de création'),
+            EmailField::new('email', 'Email'),
+            TextField::new('firstname', 'Prénom'),
+            TextField::new('lastname', 'Nom'),
+            ArrayField::new('roles', 'Rôles'),
+            DateField::new('createdAt', 'Date de création'),
         ];
     }
 }

@@ -28,11 +28,9 @@ class TreasureHuntCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->hideOnForm(),
-            TextField::new('title')
-                ->setLabel('Nom de la hunt'),
-            TextField::new('description')
-                ->setLabel('Description'),
-            AssociationField::new('createdBy'),
+            TextField::new('title', 'Nom de la hunt'),
+            TextField::new('description', 'Description'),
+            AssociationField::new('createdBy', 'Equipe concepteur'),
         ];
     }
 }

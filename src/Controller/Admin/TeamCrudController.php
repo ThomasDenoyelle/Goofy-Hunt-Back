@@ -28,8 +28,7 @@ class TeamCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->hideOnForm(),
-            TextField::new('name')
-                ->setLabel("Nom de l'équipe"),
+            TextField::new('name', "Nom de l'équipe"),
             AssociationField::new('owner', 'Propriétaire'),
             AssociationField::new('teamates', 'Membres'),
         ];

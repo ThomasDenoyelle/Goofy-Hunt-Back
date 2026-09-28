@@ -29,14 +29,10 @@ class TreasureHuntAttemptCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->hideOnForm(),
-            NumberField::new('totalTime')
-                ->setLabel('Temps total'),
-            DateField::new('startedAt')
-                ->setLabel('Date de début'),
-            DateField::new('completedAt')
-                ->setLabel('Date de fin'),
-            TextField::new('status')
-                ->setLabel('Status'),
+            NumberField::new('totalTime', 'Temps total'),
+            DateField::new('startedAt', 'Date de début'),
+            DateField::new('completedAt', 'Date de fin'),
+            TextField::new('status', 'Status'),
         ];
     }
 }
