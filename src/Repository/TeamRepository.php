@@ -3,7 +3,6 @@
 namespace App\Repository;
 
 use App\Entity\Team;
-use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -41,34 +40,12 @@ class TeamRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
-
-    /**
-     * @return Team[]
-     */
-    public function search(string $query): array
-    {
-        if (!$query) {
-            return $this->findAll();
-        }
-
-        return $this->createQueryBuilder('t')
-            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
-            ->setParameter('name', '%'.$query.'%')
-            ->orderBy('t.id', 'ASC')
-            ->getQuery()
-            ->getResult();
-    }
-
-    /**
-     * @return Team[]
-     */
-    public function findByUserMemberOf(User $user): array
+    public function search(string $query): ?Team
     {
         return $this->createQueryBuilder('t')
-            ->innerJoin('t.teamates', 'u')
-            ->andWhere('u.id = :id')
-            ->setParameter('id', $user->getId())
+            ->andWhere('t.name = :name')
+            ->setParameter('name', $query)
             ->getQuery()
-            ->getResult();
+            ->getOneOrNullResult();
     }
 }
