@@ -40,4 +40,12 @@ class TeamRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+    public function search(string $query): ?Team
+    {
+        return $this->createQueryBuilder('t')
+            ->andWhere('t.name = :name')
+            ->setParameter('name', $query)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
