@@ -1,7 +1,6 @@
 @import "tailwindcss";
-@plugin "daisyui" {
-    themes: goofy --default;
-}
+
+@plugin "daisyui";
 
 @plugin "daisyui/theme" {
     name: "goofy";
