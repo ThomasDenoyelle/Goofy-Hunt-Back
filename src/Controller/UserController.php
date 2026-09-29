@@ -76,18 +76,50 @@ final class UserController extends AbstractController
 
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
 
-            $user->setRoles(['ROLE_USER']);
-
             $entityManager->persist($user);
             $entityManager->flush();
 
-            $security->login($user);
-
-            return $this->redirectToRoute('app_user_me');
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('user/new.html.twig', [
             'form' => $form,
         ]);
+    }
+
+    #[Route('/user/{user}/delete', name: 'app_user_delete', requirements: ['user' => '\d+'])]
+    public function delete(
+        ?User $user,
+        EntityManagerInterface $entityManager,
+        Request $request,
+        Security $security,
+    ): Response {
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        if (!$this->isGranted('ROLE_ADMIN') && $user !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You do not have permission to delete this user.');
+        }
+
+        if ($this->isCsrfTokenValid('user_delete_'.$user->getId(), (string) $request->request->get('_token'))) {
+            $currentUser = $this->getUser();
+            $isCurrentUser = ($currentUser instanceof User && $currentUser->getId() === $user->getId());
+
+            $entityManager->remove($user);
+            $entityManager->flush();
+
+            if ($isCurrentUser) {
+                $security->logout(false);
+
+                $this->addFlash('success', 'Votre compte a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_login');
+            }
+
+            $this->addFlash('success', 'Utilisateur supprimé avec succès.');
+        }
+
+        return $this->redirectToRoute('app_user_list');
     }
 }
