@@ -1,0 +1,19 @@
+<input type="hidden" name="riddles_json">
+<div class="max-w-7xl mx-auto px-4 h-full">
+    <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300 gap-6 h-full">
+        <li class="p-4 pb-2">
+            <div class="flex justify-between items-center">
+                <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Énigmes (0)</span>
+                <button type="button" class="btn btn-secondary gap-3" id="add-enigma-button">
+                    <i class="fa-solid fa-plus"></i>
+                    Ajouter une énigme
+                </button>
+            </div>
+        </li>
+        <li class="text-center text-sm opacity-60">
+            Aucune énigme trouvée.
+
+        </li>
+    </ul>
+</div>
+{{ include('enigma/_enigma_form.html.twig') }}
