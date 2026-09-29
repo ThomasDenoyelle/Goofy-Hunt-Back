@@ -14,11 +14,11 @@
 
             <div class="flex justify-center items-center">
                 <div class="avatar">
-                    <div class="w-56 sm:w-72 aspect-square rounded-full shadow-lg overflow-hidden ring-4 ring-base-300">
+                    <div class="w-56 sm:w-72 aspect-square rounded-full shadow-lg overflow-hidden ring-2 ring-primary ring-offset-2 ring-offset-base-100">
                         <img
                             class="w-full h-full object-cover"
                             alt="Avatar de {{ user.firstname }}"
-                            src="{{ asset('img/default_avatar.png') }}"
+                            src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}"
                         />
                     </div>
                 </div>
