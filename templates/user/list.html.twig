@@ -29,6 +29,15 @@
                         {{ user.firstname|capitalize }} {{ user.lastname|upper }}
                     </div>
 
+                    <div>
+                        <a
+                            href="{{ path('app_user_show', {user: user.id}) }}"
+                            class="btn btn-primary btn-sm border border-primary rounded-xl hover:bg-primary/80 transition"
+                        >
+                            Voir le profil
+                        </a>
+                    </div>
+
                 </li>
             {% else %}
                 <li class="p-6 text-center text-sm opacity-60">
