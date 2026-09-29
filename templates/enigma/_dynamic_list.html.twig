@@ -1,10 +1,10 @@
-<input type="hidden" name="riddles_json">
+<input type="hidden" name="riddles_json" data-riddle-target="riddlesJson">
 <div class="max-w-7xl mx-auto px-4 h-full">
     <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300 gap-6 h-full">
         <li class="p-4 pb-2">
             <div class="flex justify-between items-center">
                 <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Énigmes (0)</span>
-                <button type="button" class="btn btn-secondary gap-3" id="add-enigma-button">
+                <button type="button" class="btn btn-secondary gap-3" data-action="click->riddles#openModal">
                     <i class="fa-solid fa-plus"></i>
                     Ajouter une énigme
                 </button>
