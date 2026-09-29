@@ -6,6 +6,7 @@ use App\Repository\TreasureHuntAttemptRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TreasureHuntAttemptRepository::class)]
 class TreasureHuntAttempt
@@ -19,12 +20,20 @@ class TreasureHuntAttempt
     private ?float $totalTime = null;
 
     #[ORM\Column]
+    #[Assert\Date]
     private ?\DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $completedAt = null;
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(
+        choices: [
+            'IN_PROGRESS',
+            'PAUSED',
+            'COMPLETED',
+        ]
+    )]
     private ?string $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
