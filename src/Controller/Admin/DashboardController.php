@@ -29,8 +29,10 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToRoute('Equipes', 'fas fa-list', 'admin_team_index');
         yield MenuItem::linkToRoute('Chasses aux trésors', 'fas fa-map', 'admin_treasure_hunt_index');
         yield MenuItem::linkToRoute('Essais Chasses', 'fas fa-map', 'admin_treasure_hunt_attempt_index');
-        yield MenuItem::linkToRoute('Enigme QR Code', 'fas fa-qrcode', 'admin_qr_code_riddle_index');
-        yield MenuItem::linkToRoute('Enigme QCM', 'fas fa-list', 'admin_multiple_choice_riddle_index');
-        yield MenuItem::linkToRoute('Enigme Text', 'fas fa-font', 'admin_text_field_riddle_index');
+        yield MenuItem::linkToRoute('Enigmes QR Code', 'fas fa-qrcode', 'admin_qr_code_riddle_index');
+        yield MenuItem::linkToRoute('Enigmes QCM', 'fas fa-list', 'admin_multiple_choice_riddle_index');
+        yield MenuItem::linkToRoute('Enigmes Text', 'fas fa-font', 'admin_text_field_riddle_index');
+        yield MenuItem::linkToRoute('Notes', 'fas fa-star-half-stroke', 'admin_review_index');
+        yield MenuItem::linkToRoute('Essais Enigmes', 'fas fa-list', 'admin_riddle_attempt_index');
     }
 }

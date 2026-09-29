@@ -39,7 +39,7 @@ class MultipleChoiceRiddleCrudController extends AbstractCrudController
             TextField::new('postalCode', 'Code postal'),
             TextEditorField::new('placeDescription', 'Description du lieu'),
             AssociationField::new('treasureHunt', 'Chasse'),
-            AssociationField::new('choices', 'Choix possibles')
+            AssociationField::new('choices', 'Choix possibles'),
         ];
     }
 }
