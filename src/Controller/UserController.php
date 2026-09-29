@@ -6,10 +6,12 @@ use App\Entity\User;
 use App\Form\UserType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
@@ -19,12 +21,18 @@ final class UserController extends AbstractController
 {
     #[IsGranted('ROLE_USER')]
     #[Route('/user', name: 'app_user_list')]
-    public function index(UserRepository $userRepository): Response
+    public function index(UserRepository $userRepository, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
     {
         $userList = $userRepository->findAll();
 
+        $pagination = $paginator->paginate(
+            $userList,
+            $page,
+            8
+        );
+
         return $this->render('user/list.html.twig', [
-            'userList' => $userList,
+            'userList' => $pagination,
         ]);
     }
 
