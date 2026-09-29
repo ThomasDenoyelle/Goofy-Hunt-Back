@@ -86,7 +86,7 @@ final class UserController extends AbstractController
     }
 
     #[Route('/user/new', name: 'app_user_new')]
-    public function new(EntityManagerInterface $entityManager, Request $request, Security $security, UserPasswordHasherInterface $userPasswordHasher): Response
+    public function new(EntityManagerInterface $entityManager, Request $request, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         if ($this->isGranted('ROLE_USER')) {
             throw $this->createAccessDeniedException('You are already logged in.');
