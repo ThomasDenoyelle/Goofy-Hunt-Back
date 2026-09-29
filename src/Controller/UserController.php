@@ -2,13 +2,22 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
+use App\Form\UserType;
 use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class UserController extends AbstractController
 {
+    #[IsGranted('ROLE_USER')]
     #[Route('/user', name: 'app_user_list')]
     public function index(UserRepository $userRepository): Response
     {
@@ -16,6 +25,116 @@ final class UserController extends AbstractController
 
         return $this->render('user/list.html.twig', [
             'userList' => $userList,
+        ]);
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/user/me', name: 'app_user_me')]
+    public function me(#[CurrentUser] ?User $user): Response
+    {
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        return $this->render('user/me.html.twig', [
+            'user' => $user,
+        ]);
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/user/{user}/edit', name: 'app_user_edit', requirements: ['user' => '\d+'])]
+    public function edit(?User $user, EntityManagerInterface $entityManager, Request $request): Response
+    {
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        $form = $this->createForm(UserType::class, $user);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_user_me');
+        }
+
+        return $this->render('user/edit.html.twig', [
+            'form' => $form,
+            'user' => $user,
+        ]);
+    }
+
+    #[Route('/user/new', name: 'app_user_new')]
+    public function new(EntityManagerInterface $entityManager, Request $request, Security $security, UserPasswordHasherInterface $userPasswordHasher): Response
+    {
+        if ($this->isGranted('ROLE_USER')) {
+            throw $this->createAccessDeniedException('You are already logged in.');
+        }
+        $user = new User();
+        $form = $this->createForm(UserType::class, $user);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $plainPassword = $form->get('plainPassword')->getData();
+
+            $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_login');
+        }
+
+        return $this->render('user/new.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/user/{user}/delete', name: 'app_user_delete', requirements: ['user' => '\d+'])]
+    public function delete(
+        ?User $user,
+        EntityManagerInterface $entityManager,
+        Request $request,
+        Security $security,
+    ): Response {
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        if (!$this->isGranted('ROLE_ADMIN') && $user !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You do not have permission to delete this user.');
+        }
+
+        if ($this->isCsrfTokenValid('user_delete_'.$user->getId(), (string) $request->request->get('_token'))) {
+            $currentUser = $this->getUser();
+            $isCurrentUser = ($currentUser instanceof User && $currentUser->getId() === $user->getId());
+
+            $entityManager->remove($user);
+            $entityManager->flush();
+
+            if ($isCurrentUser) {
+                $security->logout(false);
+
+                $this->addFlash('success', 'Votre compte a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_login');
+            }
+
+            $this->addFlash('success', 'Utilisateur supprimé avec succès.');
+        }
+
+        return $this->redirectToRoute('app_user_list');
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/user/{user}/show', name: 'app_user_show')]
+    public function show(?User $user): Response
+    {
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        return $this->render('user/show.html.twig', [
+            'user' => $user,
         ]);
     }
 }
