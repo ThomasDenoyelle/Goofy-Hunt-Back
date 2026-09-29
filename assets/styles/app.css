@@ -28,6 +28,9 @@
 @theme {
     --font-title: "Lilita One", cursive;
     --font-body: "Chau Philomene One", sans-serif;
+    --color-orange-custom: #FF6200;
+    --color-cream-custom: #FDFAE6;
+    --color-yellow-custom: #FAD85D;
 }
 
 body {
