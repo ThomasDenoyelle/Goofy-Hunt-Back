@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\RiddleAttemptRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleAttemptRepository::class)]
 class RiddleAttempt
@@ -17,6 +18,7 @@ class RiddleAttempt
     private ?float $solvingTime = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank]
     private ?bool $isValid = null;
 
     #[ORM\Column(length: 255, nullable: true)]

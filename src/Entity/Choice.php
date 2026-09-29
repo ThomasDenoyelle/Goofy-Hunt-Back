@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ChoiceRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ChoiceRepository::class)]
 class Choice
@@ -14,9 +15,11 @@ class Choice
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank]
     private ?string $label = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank]
     private ?bool $isTrue = null;
 
     #[ORM\ManyToOne(inversedBy: 'choices')]

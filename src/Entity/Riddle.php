@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ORM\InheritanceType('JOINED')]
@@ -19,21 +20,29 @@ class Riddle
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
     private ?string $question = null;
 
     #[ORM\Column]
+    #[Assert\PositiveOrZero]
     private ?float $penalityValue = null;
 
     #[ORM\Column]
+    #[Assert\Positive]
     private ?int $orderNum = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
     private ?string $address = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
     private ?string $city = null;
 
     #[ORM\Column(length: 5)]
+    #[Assert\NotBlank]
+    #[Assert\Regex(pattern: '/^\d{5}$/',
+        message: 'Format de code postal invalide !')]
     private ?string $postalCode = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
