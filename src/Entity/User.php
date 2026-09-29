@@ -296,4 +296,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    // Ajout de cette méthode pour le bon affichage dans le dashboard
+    public function __toString(): string
+    {
+        return $this->firstname.' '.$this->lastname;
+    }
 }
