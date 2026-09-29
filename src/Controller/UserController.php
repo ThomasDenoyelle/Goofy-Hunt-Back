@@ -41,6 +41,7 @@ final class UserController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_USER')]
     #[Route('/user/{user}/edit', name: 'app_user_edit', requirements: ['user' => '\d+'])]
     public function edit(?User $user, EntityManagerInterface $entityManager, Request $request): Response
     {
@@ -87,6 +88,7 @@ final class UserController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_USER')]
     #[Route('/user/{user}/delete', name: 'app_user_delete', requirements: ['user' => '\d+'])]
     public function delete(
         ?User $user,
