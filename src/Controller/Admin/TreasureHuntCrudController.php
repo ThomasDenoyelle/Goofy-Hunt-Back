@@ -9,6 +9,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<TreasureHunt>
+ */
 class TreasureHuntCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

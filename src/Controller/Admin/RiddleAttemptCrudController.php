@@ -12,6 +12,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<RiddleAttempt>
+ */
 class RiddleAttemptCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
