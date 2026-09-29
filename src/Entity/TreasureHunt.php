@@ -43,7 +43,7 @@ class TreasureHunt
     /**
      * @var Collection<int, Riddle>
      */
-    #[ORM\OneToMany(targetEntity: Riddle::class, mappedBy: 'treasureHunt', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Riddle::class, mappedBy: 'treasureHunt', cascade: ['persist'], orphanRemoval: true)]
     private Collection $riddles;
 
     public function __construct()
