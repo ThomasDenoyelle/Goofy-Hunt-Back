@@ -26,32 +26,32 @@
 
             <div class="w-full max-w-xl bg-base-100 border-2 border-base-300 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 gap-2 flex flex-col">
                 <div>
-                    <label class="block text-base font-bold text-primary mb-1">Prénom</label>
+                    <label class="block text-lg font-bold text-secondary mb-1">Prénom</label>
                     <input
                         type="text"
                         value="{{ user.firstname }}"
                         disabled
-                        class="w-full bg-base-200 border border-base-300 rounded-xl px-4 py-2 text-base-content font-medium opacity-90 cursor-not-allowed select-none"
+                        class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition"
                     >
                 </div>
 
                 <div>
-                    <label class="block text-base font-bold text-primary mb-1">Nom</label>
+                    <label class="block text-lg font-bold text-secondary mb-1">Nom</label>
                     <input
                         type="text"
                         value="{{ user.lastname }}"
                         disabled
-                        class="w-full bg-base-200 border border-base-300 rounded-xl px-4 py-2 text-base-content font-medium opacity-90 cursor-not-allowed select-none"
+                        class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition"
                     >
                 </div>
 
                 <div>
-                    <label class="block text-base font-bold text-primary mb-1">Platypus email</label>
+                    <label class="block text-lg font-bold text-secondary mb-1">Platypus email</label>
                     <input
                         type="email"
                         value="{{ user.email }}"
                         disabled
-                        class="w-full bg-base-200 border border-base-300 rounded-xl px-4 py-2 text-base-content font-medium opacity-90 cursor-not-allowed select-none"
+                        class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition"
                     >
                 </div>
             </div>
@@ -60,7 +60,7 @@
     </div>
 
     <div class="flex justify-center items-center pt-4 pb-8">
-        <a href="" class="btn btn-primary btn-lg font-bold rounded-xl sm:text-2xl px-8">
+        <a href="{{ path('app_user_edit', {user: user.id}) }}" class="btn btn-primary btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8">
             MODIFIER VOTRE PLATYPUS PROFIL
         </a>
     </div>
