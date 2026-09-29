@@ -13,14 +13,25 @@
         <div class="hero-content flex-col lg:flex-row-reverse gap-6 sm:gap-12 w-full max-w-5xl px-4 lg:py-16 py-4">
 
             <div class="flex justify-center items-center">
-                <div class="avatar">
-                    <div class="w-56 sm:w-72 aspect-square rounded-full shadow-lg overflow-hidden ring-4 ring-base-300">
-                        <img
-                            class="w-full h-full object-cover"
-                            alt="Avatar de {{ user.firstname }}"
-                            src="{{ asset('img/default_avatar.png') }}"
-                        />
+                <div class="relative">
+                    <div class="avatar">
+                        <div class="w-56 sm:w-72 aspect-square rounded-full shadow-lg overflow-hidden ring-2 ring-primary ring-offset-2 ring-offset-base-100">
+                            <img
+                                class="w-full h-full object-cover"
+                                alt="Avatar de {{ user.firstname }}"
+                                src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}"
+                            />
+                        </div>
                     </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-circle btn-primary absolute bottom-2 right-2 shadow-md hover:scale-110 transition-transform"
+                        onclick="avatar_modal.showModal()"
+                        title="Modifier l'avatar"
+                    >
+                        <i class="fa-solid fa-camera text-base"></i>
+                    </button>
                 </div>
             </div>
 
@@ -71,4 +82,56 @@
         </form>
 
     </div>
+
+    <dialog id="avatar_modal" class="modal modal-bottom sm:modal-middle" {% if avatarForm.vars.submitted and not avatarForm.vars.valid %}open{% endif %}>
+        <div class="modal-box">
+            <h3 class="font-bold text-2xl mb-6 text-center">Modifier mon avatar</h3>
+
+            {{ form_start(avatarForm) }}
+            <div class="flex flex-col items-center gap-4">
+
+                <div class="avatar">
+                    <div class="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2 shadow-lg">
+                        {% if user.avatarName %}
+                            <img src="{{ vich_uploader_asset(user, 'avatarFile') }}" alt="Avatar actuel" />
+                        {% else %}
+                            <img src="https://ui-avatars.com/api/?name={{ user.firstname }}+{{ user.lastname }}&background=random&size=256" alt="Avatar par défaut" />
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if user.avatarName and avatarForm.avatarFile.delete is defined %}
+                    <div class="form-control mt-2">
+                        <label class="btn btn-error btn-sm btn-outline cursor-pointer rounded-full px-6">
+                            <i class="fa-solid fa-trash-can"></i> Supprimer l'avatar actuel
+                            <div class="hidden">
+                                {{ form_widget(avatarForm.avatarFile.delete) }}
+                            </div>
+                        </label>
+                    </div>
+                {% endif %}
+
+                <div class="divider my-0">Ou</div>
+
+                <div class="form-control w-full">
+                    <label class="label">
+                        <span class="label-text font-semibold">Uploader une nouvelle image</span>
+                    </label>
+                    {{ form_widget(avatarForm.avatarFile.file, {attr: {class: 'file-input file-input-bordered file-input-primary w-full shadow-sm'}}) }}
+                    <div class="text-error text-sm mt-1">{{ form_errors(avatarForm.avatarFile.file) }}</div>
+                </div>
+
+            </div>
+
+            <div class="modal-action mt-8 border-t border-base-200 pt-6">
+                <button type="button" class="btn btn-ghost" onclick="avatar_modal.close()">Annuler</button>
+                <button type="submit" class="btn btn-primary px-8">Enregistrer</button>
+            </div>
+            {{ form_end(avatarForm) }}
+        </div>
+
+        <form method="dialog" class="modal-backdrop">
+            <button>fermer</button>
+        </form>
+    </dialog>
 {% endblock %}
