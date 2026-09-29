@@ -30,7 +30,7 @@ final class UserController extends AbstractController
 
     #[IsGranted('ROLE_USER')]
     #[Route('/user/me', name: 'app_user_me')]
-    public function show(#[CurrentUser] ?User $user): Response
+    public function me(#[CurrentUser] ?User $user): Response
     {
         if (!$user) {
             throw $this->createNotFoundException('User not found');
@@ -121,5 +121,18 @@ final class UserController extends AbstractController
         }
 
         return $this->redirectToRoute('app_user_list');
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/user/{user}/show', name: 'app_user_show')]
+    public function show(?User $user): Response
+    {
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        return $this->render('user/show.html.twig', [
+            'user' => $user,
+        ]);
     }
 }
