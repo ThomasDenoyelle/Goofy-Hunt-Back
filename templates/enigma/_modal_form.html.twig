@@ -1,0 +1,28 @@
+<dialog class="modal">
+    <div>
+        <input type="text" name="riddle_question" id="riddle_question" placeholder="Question/Indication de l'énigme">
+        <input type="text" name="riddle_penality" id="riddle_penality" placeholder="Pénalité (en secondes)">
+        <select>
+            <option value="multiple">QCM</option>
+            <option value="qr">QR code</option>
+            <option selected value="textfield">Texte libre</option>
+        </select>
+        <div class="textfield_block">
+            <input type="text" name="riddle_answer" id="riddle_answer" placeholder="Réponse de l'énigme">
+        </div>
+        <div class="multiple_block hidden">
+            <div id="multiple_answers_container"></div>
+            <button type="button" class="btn btn-outline btn-sm" id="add_choice_button">
+                <i class="fa-solid fa-plus"></i>
+                Ajouter une réponse
+            </button>
+        </div>
+        <input type="text" name="riddle_address" id="riddle_address" placeholder="Adresse">
+        <input type="text" name="riddle_ville" id="riddle_ville" placeholder="Ville">
+        <input type="text" name="riddle_postal" id="riddle_postal" placeholder="Code postal">
+        <textarea name="place_description" id="place_description" placeholder="Description du lieu de l'énigme"></textarea>
+    </div>
+    <button type="button" class="btn btn-secondary gap-3" id="confirm-enigma-button">
+        Ajouter une énigme
+    </button>
+</dialog>
