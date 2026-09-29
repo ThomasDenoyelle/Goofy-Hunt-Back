@@ -18,7 +18,7 @@ class Team
     #[ORM\Column(length: 100)]
     private ?string $name = null;
 
-    #[ORM\ManyToOne(inversedBy: 'teams')]
+    #[ORM\ManyToOne(inversedBy: 'ownedTeams')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $owner = null;
 
