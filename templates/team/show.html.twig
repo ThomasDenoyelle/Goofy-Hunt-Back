@@ -8,4 +8,11 @@
             {{ team.name }}
         </h1>
     </div>
+    {{ team.owner.firstname }}{{team.owner.lastname }}
+    <br>
+    {% for user in members %}
+                {{ user.firstname }}{{user.lastname }}
+    {% else %}
+            Aucun membre trouvée.
+    {% endfor %}
 {% endblock %}
