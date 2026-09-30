@@ -1576,6 +1576,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         collect_components?: bool|Param, // Collect components instances // Default: true
  *     },
  * }
+ * @psalm-type LiveComponentConfig = array{
+ *     secret?: scalar|Param|null, // The secret used to compute fingerprints and checksums // Default: "%kernel.secret%"
+ *     fetch_credentials?: "same-origin"|"include"|"omit"|Param, // The default fetch credentials mode for all Live Components ('same-origin', 'include', 'omit') // Default: "same-origin"
+ * }
  * @psalm-type KnpPaginatorConfig = array{
  *     default_options?: array{
  *         sort_field_name?: scalar|Param|null, // Default: "sort"
@@ -2122,6 +2126,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     monolog?: MonologConfig,
  *     symfonycasts_tailwind?: SymfonycastsTailwindConfig,
  *     twig_component?: TwigComponentConfig,
+ *     live_component?: LiveComponentConfig,
  *     knp_paginator?: KnpPaginatorConfig,
  *     vich_uploader?: VichUploaderConfig,
  *     nelmio_cors?: NelmioCorsConfig,
@@ -2148,6 +2153,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         symfonycasts_tailwind?: SymfonycastsTailwindConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
  *         twig_component?: TwigComponentConfig,
+ *         live_component?: LiveComponentConfig,
  *         knp_paginator?: KnpPaginatorConfig,
  *         vich_uploader?: VichUploaderConfig,
  *         nelmio_cors?: NelmioCorsConfig,
@@ -2171,6 +2177,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         monolog?: MonologConfig,
  *         symfonycasts_tailwind?: SymfonycastsTailwindConfig,
  *         twig_component?: TwigComponentConfig,
+ *         live_component?: LiveComponentConfig,
  *         knp_paginator?: KnpPaginatorConfig,
  *         vich_uploader?: VichUploaderConfig,
  *         nelmio_cors?: NelmioCorsConfig,
@@ -2196,6 +2203,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         symfonycasts_tailwind?: SymfonycastsTailwindConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
  *         twig_component?: TwigComponentConfig,
+ *         live_component?: LiveComponentConfig,
  *         knp_paginator?: KnpPaginatorConfig,
  *         vich_uploader?: VichUploaderConfig,
  *         nelmio_cors?: NelmioCorsConfig,
