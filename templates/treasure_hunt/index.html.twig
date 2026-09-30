@@ -13,7 +13,7 @@
             <li class="p-4 pb-2">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Liste des Goofy Hunts ({{ treasureHunts|length }})</span>
-                    <a href="{{ path('app_treasure_hunt_create') }}" class="btn btn-secondary gap-3">
+                    <a href="{{ path('app_treasure_hunt_new') }}" class="btn btn-secondary gap-3">
                         <i class="fa-solid fa-plus"></i>
                         Créer une Goofy Hunt
                     </a>
@@ -27,7 +27,7 @@
                     <span class="badge badge-sm badge-accent">{{ hunt.riddles|length }} énigme(s)</span>
                     <span>Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
                     <span class="relative z-10 flex gap-3">
-                        <a href="" class="hover:text-secondary transition-colors">
+                        <a href="{{ path('app_treasure_hunt_edit', {id: hunt.id}) }}" class="hover:text-secondary transition-colors">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
                     </span>

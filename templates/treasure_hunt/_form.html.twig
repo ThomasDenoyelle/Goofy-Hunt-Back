@@ -1,4 +1,4 @@
-<div data-controller="riddle">
+<div data-controller="riddle" data-riddle-items-value="{{ initial_riddles|default('[]') }}">
     {{ form_start(form, {attr: {class: 'px-3'}}) }}
     <div class="w-full bg-base-200 border-b border-base-300 py-4 px-4 sm:px-8 mb-4 shadow-sm">
         <h1 class="font-extrabold tracking-tight text-base-content text-center mb-2">
@@ -22,7 +22,7 @@
 
     <div class="flex justify-center mt-8 mb-4">
         <button type="submit" class="btn btn-primary text-primary-content btn-lg font-black text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform border-2 border-black">
-            <i class="fa-solid fa-flag-checkered mr-2"></i> CRÉER LA GOOFY HUNT
+            <i class="fa-solid fa-flag-checkered mr-2"></i> Valider la Goofy Hunt
         </button>
     </div>
     {{ form_end(form) }}
