@@ -171,6 +171,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $data = (array) $this;
         $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
+        unset($data["\0".self::class."\0avatarFile"]);
 
         return $data;
     }
@@ -337,9 +338,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->avatarFile = $avatarFile;
 
-        if (null !== $avatarFile) {
-            $this->updatedAt = new \DateTimeImmutable();
-        }
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getAvatarFile(): ?File
