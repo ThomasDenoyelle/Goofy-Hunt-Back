@@ -92,5 +92,86 @@ export default class extends Controller {
         container.insertAdjacentHTML('beforeend', choiceHTML);
     }
 
+    saveRiddle(event) {
+        event.preventDefault();
 
+        const type = this.riddleTypeTarget.value;
+
+        const newRiddle = {
+            type: type,
+            question: this.element.querySelector('#riddle_question').value,
+            penality: this.element.querySelector('#riddle_penality').value,
+            address: this.element.querySelector('#riddle_address').value,
+            city: this.element.querySelector('#riddle_ville').value,
+            postal: this.element.querySelector('#riddle_postal').value,
+            description: this.element.querySelector('#place_description').value,
+        };
+
+        if (type === 'textfield') {
+            newRiddle.answer = this.element.querySelector('#riddle_answer').value;
+        } else if (type === 'multiple') {
+            newRiddle.choices = [];
+            const rows = this.element.querySelectorAll('.qcm-choice-row');
+            rows.forEach(row => {
+                newRiddle.choices.push({
+                    label: row.querySelector('.qcm-label').value,
+                    isTrue: row.querySelector('.qcm-is-true').checked
+                });
+            });
+        }
+
+        let currentItems = [...this.itemsValue];
+
+        if (this.editIndexValue === -1) {
+            currentItems.push(newRiddle);
+        } else {
+            currentItems[this.editIndexValue] = newRiddle;
+        }
+
+        this.itemsValue = currentItems;
+        this.riddleModalTarget.close();
+    }
+
+
+    itemsValueChanged() {
+        this.riddlesJsonTarget.value = JSON.stringify(this.itemsValue);
+
+        this.riddlesListTarget.innerHTML = `
+            <li class="p-4 pb-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Énigmes (${this.itemsValue.length})</span>
+                    <button type="button" class="btn btn-secondary gap-3" data-action="click->riddle#openModal">
+                        <i class="fa-solid fa-plus"></i> Ajouter une énigme
+                    </button>
+                </div>
+            </li>
+        `;
+
+        if (this.itemsValue.length === 0) {
+            this.riddlesListTarget.insertAdjacentHTML('beforeend', '<li class="text-center text-sm opacity-60 pb-4">Aucune énigme ajoutée</li>');
+            return;
+        }
+
+        this.itemsValue.forEach((riddle, index) => {
+            const typeLabel = riddle.type === 'multiple' ? 'QCM' : (riddle.type === 'qr' ? 'QR Code' : 'Texte');
+
+            const html = `
+                <li class="list-row flex justify-between items-center bg-base-200 p-4 mx-4 mb-2 rounded-lg">
+                    <div>
+                        <span class="badge badge-primary mr-2">${typeLabel}</span>
+                        <span class="font-bold">${riddle.question}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" class="btn btn-sm btn-ghost text-primary" data-action="click->riddle#openModal" data-index="${index}">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-ghost text-error" data-action="click->riddle#deleteRiddle" data-index="${index}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </li>
+            `;
+            this.riddlesListTarget.insertAdjacentHTML('beforeend', html);
+        });
+    }
 }
