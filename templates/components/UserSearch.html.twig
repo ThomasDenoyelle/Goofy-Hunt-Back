@@ -8,12 +8,13 @@
                 </span>
 
                 <div class="w-full sm:w-72">
-                    <input
-                        type="search"
-                        data-model="debounce(300)|query"
-                        placeholder="Rechercher par nom ou prénom..."
-                        class="input input-bordered input-secondary bg-base-200 w-full rounded-xl focus:outline-none"
-                    >
+                    <label class="input ml-auto border border-(--color-secondary) rounded-xl outline-(--color-secondary)">
+                        <input
+                            type="search"
+                            data-model="debounce(300)|query"
+                            placeholder="Rechercher par nom ou prénom..."
+                        >
+                    </label>
                 </div>
             </div>
 
@@ -35,7 +36,7 @@
                         <div>
                             <a
                                 href="{{ path('app_user_show', {user: user.id}) }}"
-                                class="btn btn-secondary btn-sm rounded-xl font-bold hover:scale-105 transition-transform"
+                                class="btn btn-secondary btn-sm rounded-xl font-bold hover:scale-95 transition-transform border-0"
                             >
                                 Voir le profil
                             </a>
