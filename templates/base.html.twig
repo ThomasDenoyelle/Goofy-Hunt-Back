@@ -81,6 +81,44 @@
         {# Navbar End #}
         {% endif %}
 
+        {# Flashbag Start #}
+        <div class="toast toast-top toast-end z-50 mt-16">
+            {% for label, messages in app.flashes %}
+
+                {% set alert_class = 'alert-info' %}
+                {% set icon = 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' %}
+
+                {% if label == 'success' %}
+                    {% set alert_class = 'alert-success text-success-content' %}
+                    {% set icon = 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' %}
+                {% elseif label == 'error' or label == 'danger' %}
+                    {% set alert_class = 'alert-error text-error-content' %}
+                    {% set icon = 'M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z' %}
+                {% elseif label == 'warning' %}
+                    {% set alert_class = 'alert-warning text-warning-content' %}
+                    {% set icon = 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z' %}
+                {% endif %}
+
+                {% for message in messages %}
+                    <div class="alert {{ alert_class }} shadow-lg mb-2 flex items-center transition-opacity duration-500 flash-message rounded-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ icon }}"></path></svg>
+                        <span class="font-medium">{{ message }}</span>
+                        <button class="btn btn-sm btn-ghost btn-circle ml-auto" onclick="this.closest('.alert').remove()">✕</button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {# Flashbag End #}
+
         {% block body %}{% endblock %}
+
+    <script>
+        setTimeout(() => {
+            const flashMessages = document.querySelectorAll('.flash-message');
+            flashMessages.forEach((message) => {
+                message.remove();
+            });
+        }, 5000);
+    </script>
     </body>
 </html>
