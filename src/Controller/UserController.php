@@ -24,7 +24,7 @@ final class UserController extends AbstractController
     #[Route('/user', name: 'app_user_list')]
     public function index(UserRepository $userRepository, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
     {
-        $userList = $userRepository->findAll();
+        $userList = $userRepository->queryAllOrderedByDate();
 
         $pagination = $paginator->paginate(
             $userList,
