@@ -91,7 +91,9 @@ final class UserController extends AbstractController
     public function new(EntityManagerInterface $entityManager, Request $request, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         if ($this->isGranted('ROLE_USER')) {
-            throw $this->createAccessDeniedException('You are already logged in.');
+            $this->addFlash('error', 'Vous êtes déjà connecté. Vous ne pouvez pas créer un nouveau compte.');
+
+            return $this->redirectToRoute('app_user_me');
         }
         $user = new User();
         $form = $this->createForm(UserType::class, $user);
