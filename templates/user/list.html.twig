@@ -44,6 +44,11 @@
                     Aucun utilisateur trouvé.
                 </li>
             {% endfor %}
+
+            <div class="d-flex justify-content-center mt-5">
+                {{ include('/pagination/_pagination.html.twig', {userList: userList}, with_context: false) }}
+            </div>
+
         </ul>
     </div>
 {% endblock %}

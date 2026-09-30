@@ -1,6 +1,6 @@
-# SAE 5.01 - Chasse aux trésors
+# SAE 5.01 - Treasure Hunt
 
-## Auteurs
+## Authors
 
 - Betry Eliott (betr0003)
 - Denoyelle Thomas (deno0021)
@@ -10,19 +10,19 @@
 
 ## Installation / Configuration
 
-1. Cloner le projet :
+1. Clone the project :
 
 ```
 git clone https://iut-info.univ-reims.fr/gitlab/lor0041/sae5-01-back.git
 ```
 
-2. Installer les dépendances :
+2. Install dependances :
 
 ```
 composer install
 ```
 
-3. Lancer les conteneurs :
+3. Launch the docker containers :
 
 ```
 docker compose up -d
@@ -30,8 +30,13 @@ docker compose up -d
 
 ## Scripts
 
-- `composer start` : Lance le serveur web symfony
-- `composer test` : Lance les tests (PHP CS Fixer, Twig CS Fixer, YAML linting, PHPStan, Codeception)
-- `composer fix` : Corrige les erreurs de code avec PHP CS Fixer
+- `composer start` : Start the Symfony web server.
+- `composer test` : Runs the tests (PHP CS Fixer, Twig CS Fixer, YAML linting, PHPStan, Codeception)
+- `composer fix` : Fix code errors with PHP CS Fixer
+
+## Example of a user
+
+Email : user@user.com
+Password : test
 
  
