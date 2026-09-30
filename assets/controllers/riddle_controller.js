@@ -70,7 +70,27 @@ export default class extends Controller {
         }
     }
 
+    addChoice(event, label = '', isTrue = false) {
+        const container = this.element.querySelector('#multiple_answers_container');
+        const checkedAttr = isTrue ? 'checked' : '';
 
+        const choiceHTML = `
+            <div class="flex gap-3 mb-2 qcm-choice-row items-center bg-base-100 p-2 pl-4 rounded-xl border-2 border-secondary/30 shadow-sm focus-within:border-secondary transition">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-base-content qcm-label font-bold placeholder-base-content/40" placeholder="Nouvelle proposition..." value="${label}" required>
+
+                <div class="flex items-center gap-2 border-l-2 border-base-200 pl-3">
+                    <label class="cursor-pointer label flex gap-2">
+                        <span class="label-text font-bold text-xs uppercase opacity-70">Correct</span>
+                        <input type="checkbox" class="checkbox checkbox-success border-2 qcm-is-true" ${checkedAttr}>
+                    </label>
+                    <button type="button" class="btn btn-error btn-sm btn-circle btn-ghost text-error" onclick="this.closest('.qcm-choice-row').remove()" title="Supprimer la proposition">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', choiceHTML);
+    }
 
 
 }
