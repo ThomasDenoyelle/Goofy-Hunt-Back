@@ -184,6 +184,7 @@ final class TreasureHuntController extends AbstractController
                 foreach ($existingRiddles as $id => $r) {
                     if (!in_array($id, $processedIds)) {
                         $hunt->removeRiddle($r);
+                        $entityManager->remove($r);
                     }
                 }
             }
