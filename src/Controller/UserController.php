@@ -42,7 +42,9 @@ final class UserController extends AbstractController
     public function me(#[CurrentUser] ?User $user, Request $request, EntityManagerInterface $entityManager): Response
     {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         $avatarForm = $this->createForm(AvatarType::class, $user);
@@ -68,7 +70,9 @@ final class UserController extends AbstractController
     public function edit(?User $user, EntityManagerInterface $entityManager, Request $request): Response
     {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         $form = $this->createForm(UserType::class, $user);
@@ -125,7 +129,9 @@ final class UserController extends AbstractController
         Security $security,
     ): Response {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         if (!$this->isGranted('ROLE_ADMIN') && $user !== $this->getUser()) {
@@ -160,7 +166,9 @@ final class UserController extends AbstractController
     public function show(?User $user): Response
     {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         return $this->render('user/show.html.twig', [
