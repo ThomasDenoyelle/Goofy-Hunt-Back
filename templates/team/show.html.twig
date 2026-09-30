@@ -7,6 +7,12 @@
         <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center">
             {{ team.name|upper }}
         </h1>
+        <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('app_team_' ~ team.owner.id) }}">
+            <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 text-base-100">
+                SUPPRIMER
+            </button>
+        </form>
     </div>
 
 <div class="max-w-4xl mx-auto px-4 pb-12">
@@ -52,4 +58,5 @@
             </li>
         {% endfor %}
     </ul>
+</div>
 {% endblock %}
