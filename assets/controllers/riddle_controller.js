@@ -132,6 +132,12 @@ export default class extends Controller {
         this.riddleModalTarget.close();
     }
 
+    deleteRiddle(event) {
+        const index = event.currentTarget.dataset.index;
+        let currentItems = [...this.itemsValue];
+        currentItems.splice(index, 1);
+        this.itemsValue = currentItems;
+    }
 
     itemsValueChanged() {
         this.riddlesJsonTarget.value = JSON.stringify(this.itemsValue);
