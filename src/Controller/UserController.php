@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Form\AvatarType;
 use App\Form\UserType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -38,14 +39,27 @@ final class UserController extends AbstractController
 
     #[IsGranted('ROLE_USER')]
     #[Route('/user/me', name: 'app_user_me')]
-    public function me(#[CurrentUser] ?User $user): Response
+    public function me(#[CurrentUser] ?User $user, Request $request, EntityManagerInterface $entityManager): Response
     {
         if (!$user) {
             throw $this->createNotFoundException('User not found');
         }
 
+        $avatarForm = $this->createForm(AvatarType::class, $user);
+        $avatarForm->handleRequest($request);
+        if ($avatarForm->isSubmitted() && $avatarForm->isValid()) {
+            if ($this->getUser() !== $user) {
+                return $this->redirectToRoute('app_user_me');
+            }
+
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_user_me');
+        }
+
         return $this->render('user/me.html.twig', [
             'user' => $user,
+            'avatarForm' => $avatarForm,
         ]);
     }
 
@@ -72,7 +86,7 @@ final class UserController extends AbstractController
     }
 
     #[Route('/user/new', name: 'app_user_new')]
-    public function new(EntityManagerInterface $entityManager, Request $request, Security $security, UserPasswordHasherInterface $userPasswordHasher): Response
+    public function new(EntityManagerInterface $entityManager, Request $request, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         if ($this->isGranted('ROLE_USER')) {
             throw $this->createAccessDeniedException('You are already logged in.');
