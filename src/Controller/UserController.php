@@ -127,7 +127,9 @@ final class UserController extends AbstractController
         }
 
         if (!$this->isGranted('ROLE_ADMIN') && $user !== $this->getUser()) {
-            throw $this->createAccessDeniedException('You do not have permission to delete this user.');
+            $this->addFlash('error', 'Vous n\'êtes pas autorisé à supprimer cet utilisateur.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         if ($this->isCsrfTokenValid('user_delete_'.$user->getId(), (string) $request->request->get('_token'))) {
