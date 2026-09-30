@@ -2,38 +2,86 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TeamRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
+#[ApiResource(
+    operations: [
+        new Get(
+            openapi: new Operation(
+                summary: 'Retrieves a team',
+                description: 'Retrieves a team',
+            ),
+            normalizationContext: ['groups' => ['team_read']]
+        ),
+        new GetCollection(
+            openapi: new Operation(
+                summary: 'Retrieves the list of team',
+                description: 'Retrieves the list of team',
+            ),
+            normalizationContext: ['groups' => ['team_read']]
+        ),
+        new Patch(
+            openapi: new Operation(
+                summary: 'Modify a team',
+                description: 'Modify a team',
+            ),
+            normalizationContext: ['groups' => ['team_read']],
+            denormalizationContext: ['groups' => ['team_write']],
+            security: 'is_granted("ROLE_USER") and object.getOwner() == user',
+            securityMessage: 'Seul le propriétaire de l\'équipe peut la modifier.',
+        ),
+        new Delete(
+            openapi: new Operation(
+                summary: 'Delete a team',
+                description: 'Delete a team',
+            ),
+            security: 'is_granted("ROLE_USER") and object.getOwner() == user',
+            securityMessage: 'Seul le propriétaire de l\'équipe peut la supprimer.',
+        ),
+    ]
+)]
 class Team
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['team_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Groups(['team_read', 'team_write'])]
     private ?string $name = null;
 
     #[ORM\ManyToOne(inversedBy: 'ownedTeams')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['team_read', 'team_write'])]
     private ?User $owner = null;
 
     /**
      * @var Collection<int, User>
      */
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'teams')]
+    #[Groups(['team_read', 'team_write'])]
     private Collection $teamates;
 
     /**
      * @var Collection<int, TreasureHunt>
      */
     #[ORM\OneToMany(targetEntity: TreasureHunt::class, mappedBy: 'createdBy', orphanRemoval: true)]
+    #[Groups(['team_read'])]
     private Collection $treasureHunts;
 
     public function __construct()
