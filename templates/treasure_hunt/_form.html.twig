@@ -19,6 +19,12 @@
     </div>
 
     {{ include('enigma/_dynamic_list.html.twig') }}
+
+    <div class="flex justify-center mt-8 mb-4">
+        <button type="submit" class="btn btn-primary text-primary-content btn-lg font-black text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform border-2 border-black">
+            <i class="fa-solid fa-flag-checkered mr-2"></i> CRÉER LA GOOFY HUNT
+        </button>
+    </div>
     {{ form_end(form) }}
     {{ include('enigma/_modal_form.html.twig') }}
 </div>
