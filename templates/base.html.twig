@@ -64,7 +64,7 @@
                 <div class="dropdown dropdown-end">
                     <div tabindex="0" role="button" class="avatar cursor-pointer transition hover:opacity-80">
                         <div class="w-12 avatar rounded-full ring-2 ring-secondary/30 ring-offset-2 ring-offset-base-100 hover:scale-90 transition-transform duration-200">
-                            <img alt="Avatar utilisateur" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                            <img alt="Avatar utilisateur" src="{{ app.user.avatarName ? vich_uploader_asset(app.user, 'avatarFile') : asset('img/default_avatar.png') }}" />
                         </div>
                     </div>
                     <ul tabindex="0" class="menu menu-sm dropdown-content mt-5 z-50 p-2 shadow bg-base-200 rounded-xl w-52">
