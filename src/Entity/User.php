@@ -8,8 +8,10 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\OpenApi\Model\Operation;
+use App\Dto\UserAvatar;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
+use App\State\UserAvatarProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -43,6 +45,12 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
             normalizationContext: ['groups' => ['user_read', 'user_me']],
             security: "is_granted('ROLE_USER')",
             provider: MeProvider::class,
+        ),
+        new Get(
+            uriTemplate: '/me/avatarName',
+            security: "is_granted('ROLE_USER')",
+            output: UserAvatar::class,
+            provider: UserAvatarProvider::class,
         ),
         new GetCollection(
             openapi: new Operation(
@@ -142,7 +150,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user_read'])]
+    #[Groups(['user_read', 'user_me'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]
