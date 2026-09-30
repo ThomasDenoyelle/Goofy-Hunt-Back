@@ -8,7 +8,7 @@
             {{ team.name|upper }}
         </h1>
         <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('app_team_' ~ team.owner.id) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('team_delete_' ~ team.id) }}">
             <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 text-base-100">
                 SUPPRIMER
             </button>
