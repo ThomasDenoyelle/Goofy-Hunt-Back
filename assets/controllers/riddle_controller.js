@@ -99,6 +99,7 @@ export default class extends Controller {
 
         const newRiddle = {
             type: type,
+            id: (this.editIndexValue !== -1) ? this.itemsValue[this.editIndexValue].id : null,
             question: this.element.querySelector('#riddle_question').value,
             penality: this.element.querySelector('#riddle_penality').value,
             address: this.element.querySelector('#riddle_address').value,

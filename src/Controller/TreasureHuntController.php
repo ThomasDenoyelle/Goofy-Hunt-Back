@@ -32,7 +32,7 @@ final class TreasureHuntController extends AbstractController
         ]);
     }
 
-    #[Route('/treasure_hunt/create', name: 'app_treasure_hunt_create')]
+    #[Route('/treasure_hunt/new', name: 'app_treasure_hunt_new')]
     public function create(EntityManagerInterface $entityManager, Request $request): Response
     {
         $hunt = new TreasureHunt();
@@ -79,9 +79,124 @@ final class TreasureHuntController extends AbstractController
             return $this->redirectToRoute('app_treasure_hunt');
         }
 
-        return $this->render('treasure_hunt/create.html.twig', [
+        return $this->render('treasure_hunt/new.html.twig', [
             'form' => $form->createView(),
         ]);
     }
 
+    #[Route('/treasure_hunt/{id}/edit', name: 'app_treasure_hunt_edit')]
+    public function edit(TreasureHunt $hunt, EntityManagerInterface $entityManager, Request $request, #[CurrentUser] User $user): Response
+    {
+        $riddlesArray = [];
+        foreach ($hunt->getRiddles() as $riddle) {
+            $type = 'textfield';
+            if ($riddle instanceof MultipleChoiceRiddle) {
+                $type = 'multiple';
+            }
+            if ($riddle instanceof QrCodeRiddle) {
+                $type = 'qr';
+            }
+
+            $data = [
+                'id' => $riddle->getId(),
+                'type' => $type,
+                'question' => $riddle->getQuestion(),
+                'penality' => $riddle->getPenalityValue(),
+                'address' => $riddle->getAddress(),
+                'city' => $riddle->getCity(),
+                'postal' => $riddle->getPostalCode(),
+                'description' => $riddle->getPlaceDescription(),
+            ];
+
+            if ($riddle instanceof TextFieldRiddle) {
+                $data['answer'] = $riddle->getAnswer();
+            } elseif ($riddle instanceof MultipleChoiceRiddle) {
+                $data['choices'] = [];
+                foreach ($riddle->getChoices() as $choice) {
+                    $data['choices'][] = ['label' => $choice->getLabel(), 'isTrue' => $choice->isTrue()];
+                }
+            }
+            $riddlesArray[] = $data;
+        }
+
+        $form = $this->createForm(TreasureHuntType::class, $hunt, ['user' => $user]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $jsonData = $request->request->get('riddles_json');
+
+            if ($jsonData) {
+                $riddlesData = json_decode($jsonData, true);
+
+                $existingRiddles = [];
+                foreach ($hunt->getRiddles() as $r) {
+                    $existingRiddles[$r->getId()] = $r;
+                }
+                $processedIds = [];
+
+                foreach ($riddlesData as $index => $riddleData) {
+                    $riddleId = $riddleData['id'] ?? null;
+                    $riddle = null;
+
+                    if ($riddleId && isset($existingRiddles[$riddleId])) {
+                        $riddle = $existingRiddles[$riddleId];
+                        $processedIds[] = $riddleId;
+
+                        if ($riddle instanceof MultipleChoiceRiddle) {
+                            $riddle->getChoices()->clear();
+                        }
+                    } else {
+                        if ('textfield' === $riddleData['type']) {
+                            $riddle = new TextFieldRiddle();
+                        } elseif ('multiple' === $riddleData['type']) {
+                            $riddle = new MultipleChoiceRiddle();
+                        } elseif ('qr' === $riddleData['type']) {
+                            $riddle = new QrCodeRiddle();
+                        }
+
+                        if ($riddle) {
+                            $hunt->addRiddle($riddle);
+                        }
+                    }
+
+                    if ($riddle) {
+                        $riddle->setQuestion($riddleData['question']);
+                        $riddle->setAddress($riddleData['address']);
+                        $riddle->setPostalCode($riddleData['postal']);
+                        $riddle->setCity($riddleData['city']);
+                        $riddle->setPlaceDescription($riddleData['description'] ?? null);
+                        $riddle->setPenalityValue((float) $riddleData['penality']);
+                        $riddle->setOrderNum($index + 1);
+
+                        if ($riddle instanceof TextFieldRiddle) {
+                            $riddle->setAnswer($riddleData['answer']);
+                        } elseif ($riddle instanceof MultipleChoiceRiddle && isset($riddleData['choices'])) {
+                            foreach ($riddleData['choices'] as $choiceData) {
+                                $choice = new Choice();
+                                $choice->setLabel($choiceData['label']);
+                                $choice->setIsTrue($choiceData['isTrue']);
+                                $riddle->addChoice($choice);
+                            }
+                        }
+                    }
+                }
+
+                foreach ($existingRiddles as $id => $r) {
+                    if (!in_array($id, $processedIds)) {
+                        $hunt->removeRiddle($r);
+                    }
+                }
+            }
+
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_treasure_hunt');
+        }
+
+        return $this->render('treasure_hunt/edit.html.twig', [
+            'form' => $form->createView(),
+            'hunt' => $hunt,
+            'initial_riddles' => json_encode($riddlesArray),
+        ]);
+    }
 }
