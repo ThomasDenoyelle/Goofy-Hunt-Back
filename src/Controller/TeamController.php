@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Team;
 use App\Entity\User;
 use App\Repository\TeamRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,6 +19,14 @@ final class TeamController extends AbstractController
 
         return $this->render('team/list.html.twig', [
             'current_user_team_list' => $CurrentUserTeamList,
+        ]);
+    }
+
+    #[Route('/team/{team}/show', name: 'app_team_show')]
+    public function show(?Team $team): Response
+    {
+        return $this->render('team/show.html.twig', [
+            'team' => $team,
         ]);
     }
 }
