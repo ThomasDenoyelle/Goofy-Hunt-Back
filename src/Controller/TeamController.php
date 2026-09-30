@@ -23,7 +23,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
-    #[Route('/team/{team}/show', name: 'app_team_show')]
+    #[Route('/team/{team}/show', name: 'app_team_show', requirements: ['team' => '\d+'])]
     public function show(?Team $team, UserRepository $userRepository): Response
     {
         $members = $userRepository->findByIsMemberOfTeam($team);
