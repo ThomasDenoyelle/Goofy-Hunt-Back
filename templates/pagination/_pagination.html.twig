@@ -1,61 +1,55 @@
 {% set pagination = userList.getPaginationData() %}
 
 {% if pagination.pageCount > 1 %}
-    <div class="flex justify-center mt-6">
-        <div class="join">
-            {% if pagination.current > 1 %}
-                <a href="{{ path(
-                        app.request.attributes.get('_route'),
-                        app.request.query.all|merge({page: pagination.previous}),
-                    ) }}"
-                    class="join-item btn"
-                >
-                    «
-                </a>
+    <div class="join shadow-sm">
+        {% if pagination.current > 1 %}
+            <button
+                type="button"
+                class="join-item btn btn-sm btn-outline border-base-300"
+                data-action="live#action"
+                data-live-action-param="prevent|changePage"
+                data-live-page-param="{{ pagination.previous }}"
+            >
+                «
+            </button>
+        {% else %}
+            <button type="button" class="join-item btn btn-sm btn-disabled" disabled>
+                «
+            </button>
+        {% endif %}
+
+        {% for page in pagination.startPage..pagination.endPage %}
+            {% if page == pagination.current %}
+                <button type="button" class="join-item btn btn-sm btn-secondary font-bold">
+                    {{ page }}
+                </button>
             {% else %}
-                <button class="join-item btn btn-disabled" disabled >
-                    «
+                <button
+                    type="button"
+                    class="join-item btn btn-sm btn-outline border-base-300"
+                    data-action="live#action"
+                    data-live-action-param="prevent|changePage"
+                    data-live-page-param="{{ page }}"
+                >
+                    {{ page }}
                 </button>
             {% endif %}
+        {% endfor %}
 
-            {% for page in pagination.startPage..pagination.endPage %}
-
-                {% if page == pagination.current %}
-
-                    <button class="join-item btn btn-primary">
-                        {{ page }}
-                    </button>
-
-                {% else %}
-
-                    <a href="{{ path(
-                            app.request.attributes.get('_route'),
-                            app.request.query.all|merge({page: page}),
-                        ) }}"
-                        class="join-item btn"
-                    >
-                        {{ page }}
-                    </a>
-
-                {% endif %}
-
-            {% endfor %}
-
-            {% if pagination.current < pagination.pageCount %}
-                <a href="{{ path(
-                        app.request.attributes.get('_route'),
-                        app.request.query.all|merge({page: pagination.next}),
-                    ) }}"
-                    class="join-item btn"
-                >
-                    »
-                </a>
-            {% else %}
-                <button class="join-item btn btn-disabled" disabled>
-                    »
-                </button>
-            {% endif %}
-
-        </div>
+        {% if pagination.current < pagination.pageCount %}
+            <button
+                type="button"
+                class="join-item btn btn-sm btn-outline border-base-300"
+                data-action="live#action"
+                data-live-action-param="prevent|changePage"
+                data-live-page-param="{{ pagination.next }}"
+            >
+                »
+            </button>
+        {% else %}
+            <button type="button" class="join-item btn btn-sm btn-disabled" disabled>
+                »
+            </button>
+        {% endif %}
     </div>
 {% endif %}

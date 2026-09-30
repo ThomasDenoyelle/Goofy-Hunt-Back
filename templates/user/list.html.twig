@@ -9,42 +9,5 @@
         </h1>
     </div>
 
-    <div class="max-w-4xl mx-auto px-4 pb-12">
-        <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
-            <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
-                Utilisateurs inscrits ({{ userList|length }})
-            </li>
-
-            {% for user in userList %}
-                <li class="list-row hover:bg-base-200/50 transition-colors items-center">
-                    <div>
-                        <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
-                    </div>
-
-                    <div class="flex-1 font-bold text-base-content flex items-center gap-2">
-                        {{ user.firstname|capitalize }} {{ user.lastname|upper }}
-                    </div>
-
-                    <div>
-                        <a
-                            href="{{ path('app_user_show', {user: user.id}) }}"
-                            class="btn btn-primary btn-sm border border-primary rounded-xl hover:bg-primary/80 transition"
-                        >
-                            Voir le profil
-                        </a>
-                    </div>
-
-                </li>
-            {% else %}
-                <li class="p-6 text-center text-sm opacity-60">
-                    Aucun utilisateur trouvé.
-                </li>
-            {% endfor %}
-
-            <div class="d-flex justify-content-center mt-5">
-                {{ include('/pagination/_pagination.html.twig', {userList: userList}, with_context: false) }}
-            </div>
-
-        </ul>
-    </div>
+    {{ component('UserSearch') }}
 {% endblock %}

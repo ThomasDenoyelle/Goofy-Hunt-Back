@@ -42,7 +42,9 @@ final class UserController extends AbstractController
     public function me(#[CurrentUser] ?User $user, Request $request, EntityManagerInterface $entityManager): Response
     {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         $avatarForm = $this->createForm(AvatarType::class, $user);
@@ -68,7 +70,9 @@ final class UserController extends AbstractController
     public function edit(?User $user, EntityManagerInterface $entityManager, Request $request): Response
     {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         $form = $this->createForm(UserType::class, $user);
@@ -91,7 +95,9 @@ final class UserController extends AbstractController
     public function new(EntityManagerInterface $entityManager, Request $request, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         if ($this->isGranted('ROLE_USER')) {
-            throw $this->createAccessDeniedException('You are already logged in.');
+            $this->addFlash('error', 'Vous êtes déjà connecté. Vous ne pouvez pas créer un nouveau compte.');
+
+            return $this->redirectToRoute('app_user_me');
         }
         $user = new User();
         $form = $this->createForm(UserType::class, $user);
@@ -123,11 +129,15 @@ final class UserController extends AbstractController
         Security $security,
     ): Response {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         if (!$this->isGranted('ROLE_ADMIN') && $user !== $this->getUser()) {
-            throw $this->createAccessDeniedException('You do not have permission to delete this user.');
+            $this->addFlash('error', 'Vous n\'êtes pas autorisé à supprimer cet utilisateur.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         if ($this->isCsrfTokenValid('user_delete_'.$user->getId(), (string) $request->request->get('_token'))) {
@@ -156,7 +166,9 @@ final class UserController extends AbstractController
     public function show(?User $user): Response
     {
         if (!$user) {
-            throw $this->createNotFoundException('User not found');
+            $this->addFlash('error', 'Utilisateur introuvable.');
+
+            return $this->redirectToRoute('app_user_list');
         }
 
         return $this->render('user/show.html.twig', [
