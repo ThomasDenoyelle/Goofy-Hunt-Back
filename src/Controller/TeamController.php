@@ -6,7 +6,9 @@ use App\Entity\Team;
 use App\Entity\User;
 use App\Repository\TeamRepository;
 use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
@@ -32,5 +34,29 @@ final class TeamController extends AbstractController
             'team' => $team,
             'members' => $members,
         ]);
+    }
+
+    #[Route('/team/{team}/delete', name: 'app_team_delete', requirements: ['team' => '\d+'])]
+    public function delete(
+        ?Team $team,
+        EntityManagerInterface $entityManager,
+        Request $request,
+    ): Response {
+        if (!$team) {
+            throw $this->createNotFoundException('Team not found');
+        }
+
+        if (!$this->isGranted('ROLE_ADMIN') && $team->getOwner() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You do not have permission to delete this team.');
+        }
+
+        if ($this->isCsrfTokenValid('team_delete_'.$team->getId(), (string) $request->request->get('_token'))) {
+            $entityManager->remove($team);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Team supprimé avec succès.');
+        }
+
+        return $this->redirectToRoute('app_team_list');
     }
 }
