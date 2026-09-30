@@ -2,13 +2,21 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\UserRepository;
+use App\State\MeProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
@@ -17,21 +25,66 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 #[ORM\HasLifecycleCallbacks]
 #[Vich\Uploadable]
+#[ApiResource(
+    operations: [
+        new Get(
+            openapi: new Operation(
+                summary: 'Retrieves a user',
+                description: 'Retrieves a user',
+            ),
+            normalizationContext: ['groups' => ['user_read']],
+        ),
+        new Get(
+            uriTemplate: '/me',
+            openapi: new Operation(
+                summary: 'Retrieves the connected user',
+                description: 'Retrieves the connected user',
+            ),
+            normalizationContext: ['groups' => ['user_read', 'user_me']],
+            security: "is_granted('ROLE_USER')",
+            provider: MeProvider::class,
+        ),
+        new GetCollection(
+            openapi: new Operation(
+                summary: 'Retrieves the list of users',
+                description: 'Retrieves the list of users',
+            ),
+            normalizationContext: ['groups' => ['user_read']],
+        ),
+        new Patch(
+            openapi: new Operation(
+                summary: 'Modify a user',
+                description: 'Modify a user',
+            ),
+            normalizationContext: ['groups' => ['user_read', 'user_me']],
+            denormalizationContext: ['groups' => ['user_write']],
+        ),
+        new Delete(
+            openapi: new Operation(
+                summary: 'Delete a user',
+                description: 'Delete a user',
+            ),
+        ),
+    ]
+)]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['user_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
     #[Assert\Email(message: 'The email {{ value }} is not a valid email.')]
+    #[Groups(['user_read', 'user_write', 'user_me'])]
     private ?string $email = null;
 
     /**
      * @var list<string> The user roles
      */
     #[ORM\Column]
+    #[Groups(['user_read'])]
     private array $roles = [];
 
     /**
@@ -43,13 +96,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
+    #[Groups(['user_read', 'user_write', 'user_me'])]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
+    #[Groups(['user_read', 'user_write', 'user_me'])]
     private ?string $lastname = null;
 
     #[ORM\Column]
+    #[Groups(['user_read'])]
     private ?\DateTimeImmutable $createdAt = null;
 
     /**
@@ -86,6 +142,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['user_read'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]
