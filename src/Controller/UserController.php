@@ -76,6 +76,8 @@ final class UserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
+            $this->addFlash('success', 'Vos informations ont bien été mises à jour.');
+
             return $this->redirectToRoute('app_user_me');
         }
 
@@ -101,6 +103,8 @@ final class UserController extends AbstractController
 
             $entityManager->persist($user);
             $entityManager->flush();
+
+            $this->addFlash('success', 'Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.');
 
             return $this->redirectToRoute('app_login');
         }
