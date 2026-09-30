@@ -50,7 +50,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $lastname = null;
 
     #[ORM\Column]
-    #[Assert\Date]
     private ?\DateTimeImmutable $createdAt = null;
 
     /**

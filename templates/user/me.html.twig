@@ -150,7 +150,8 @@
                     Enregistrer
                 </button>
             </div>
-            {{ form_end(avatarForm) }}
+            {{ form_widget(avatarForm._token) }}
+            {{ form_end(avatarForm, {render_rest: false}) }}
         </div>
 
         <form method="dialog" class="modal-backdrop">
