@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Repository\TeamRepository;
+use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -23,10 +24,13 @@ final class TeamController extends AbstractController
     }
 
     #[Route('/team/{team}/show', name: 'app_team_show')]
-    public function show(?Team $team): Response
+    public function show(?Team $team, UserRepository $userRepository): Response
     {
+        $members = $userRepository->findByIsMemberOfTeam($team);
+
         return $this->render('team/show.html.twig', [
             'team' => $team,
+            'members' => $members,
         ]);
     }
 }
