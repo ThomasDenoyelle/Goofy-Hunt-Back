@@ -18,11 +18,7 @@
             {% for user in userList %}
                 <li class="list-row hover:bg-base-200/50 transition-colors items-center">
                     <div>
-                        <img
-                            class="size-10 rounded-full object-cover ring-1 ring-primary/30"
-                            alt="{{ user.firstname }} {{ user.lastname }}"
-                            src="{{ asset('img/default_avatar.png') }}"
-                        />
+                        <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
                     </div>
 
                     <div class="flex-1 font-bold text-base-content flex items-center gap-2">
