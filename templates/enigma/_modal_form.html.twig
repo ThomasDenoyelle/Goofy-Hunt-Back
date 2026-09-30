@@ -1,77 +1,75 @@
 <dialog class="modal" data-riddle-target="riddleModal">
-    <div class="modal-box bg-base-100 border-4 border-secondary rounded-3xl p-6 sm:p-8 shadow-xl max-w-3xl relative overflow-y-auto max-h-[85vh]">
-        <!-- closing button -->
-        <button type="button" class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4" onclick="this.closest('dialog').close()">✕</button>
+    <div class="modal-box bg-base-100 border-4 border-secondary rounded-3xl shadow-xl max-w-3xl p-0 flex flex-col max-h-[85vh] overflow-hidden">
 
-        <h3 class="font-black text-3xl uppercase tracking-wide text-base-content mb-6 pb-4 border-b-2 border-base-200">
-            <i class="fa-solid fa-puzzle-piece text-secondary mr-2"></i> Ajouter une énigme
-        </h3>
+        <div class="px-6 pt-6 pb-4 sm:px-8 relative shrink-0 border-b-2 border-base-200 bg-base-100 z-10">
+            <button type="button" class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4" onclick="this.closest('dialog').close()">✕</button>
 
-        <form data-action="submit->riddle#saveRiddle" class="space-y-5">
+            <h3 class="font-black text-3xl uppercase tracking-wide text-base-content m-0">
+                <i class="fa-solid fa-puzzle-piece text-secondary mr-2"></i> Ajouter une énigme
+            </h3>
+        </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Type -->
+        <form data-action="submit->riddle#saveRiddle" class="flex flex-col flex-1 overflow-hidden">
+
+            <div class="px-6 py-6 sm:px-8 space-y-5 overflow-y-auto flex-1">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="riddleType" class="block text-lg font-bold text-secondary mb-1">Type d'énigme</label>
+                        <select data-riddle-target="riddleType" id="riddleType" class="select w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 text-base-content font-bold focus:outline-none focus:ring-2 focus:ring-secondary transition">
+                            <option value="textfield" selected>Texte libre</option>
+                            <option value="multiple">QCM</option>
+                            <option value="qr">QR code</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="riddle_penality" class="block text-lg font-bold text-secondary mb-1">Pénalité (en sec.)</label>
+                        <input type="number" id="riddle_penality" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="ex: 60">
+                    </div>
+                </div>
+
                 <div>
-                    <label for="riddleType" class="block text-lg font-bold text-secondary mb-1">Type d'énigme</label>
-                    <select data-riddle-target="riddleType" id="riddleType" class="select w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 text-base-content font-bold focus:outline-none focus:ring-2 focus:ring-secondary transition">
-                        <option value="textfield" selected>Texte libre</option>
-                        <option value="multiple">QCM</option>
-                        <option value="qr">QR code</option>
-                    </select>
+                    <label for="riddle_question" class="block text-lg font-bold text-secondary mb-1">Question / Indication</label>
+                    <input type="text" id="riddle_question" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Où se trouve le platypus ?" required>
                 </div>
-                <!-- penality -->
+
+                <div class="bg-base-200/50 p-5 rounded-2xl border-2 border-dashed border-secondary/40">
+                    <div class="textfield_block">
+                        <label for="riddle_answer" class="block text-lg font-bold text-secondary mb-1">Réponse attendue</label>
+                        <input type="text" id="riddle_answer" class="w-full bg-base-100 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Saisir la réponse exacte">
+                    </div>
+
+                    <div class="multiple_block hidden">
+                        <label class="block text-lg font-bold text-secondary mb-3">Propositions du QCM</label>
+                        <div id="multiple_answers_container" class="space-y-3 mb-4"></div>
+                        <button type="button" class="btn btn-outline btn-secondary btn-sm rounded-xl font-bold border-2" id="add_choice_button">
+                            <i class="fa-solid fa-plus"></i> Ajouter une réponse
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+                    <div class="sm:col-span-3">
+                        <label for="riddle_address" class="block text-lg font-bold text-secondary mb-1">Adresse</label>
+                        <input type="text" id="riddle_address" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="12 rue de la Paix">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="riddle_ville" class="block text-lg font-bold text-secondary mb-1">Ville</label>
+                        <input type="text" id="riddle_ville" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Reims">
+                    </div>
+                    <div class="sm:col-span-1">
+                        <label for="riddle_postal" class="block text-lg font-bold text-secondary mb-1">CP</label>
+                        <input type="text" id="riddle_postal" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="51100">
+                    </div>
+                </div>
+
                 <div>
-                    <label for="riddle_penality" class="block text-lg font-bold text-secondary mb-1">Pénalité (en sec.)</label>
-                    <input type="number" id="riddle_penality" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="60 sec">
+                    <label for="place_description" class="block text-lg font-bold text-secondary mb-1">Description du lieu (optionnel)</label>
+                    <textarea id="place_description" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition min-h-[100px] resize-none" placeholder="Un petit mot sur cet endroit..."></textarea>
                 </div>
             </div>
 
-            <!-- question -->
-            <div>
-                <label for="riddle_question" class="block text-lg font-bold text-secondary mb-1">Question / Indication</label>
-                <input type="text" id="riddle_question" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Où se trouve le platypus ?" required>
-            </div>
-
-            <div class="bg-base-200/50 p-5 rounded-2xl border-2 border-dashed border-secondary/40">
-                <!-- textfield -->
-                <div class="textfield_block">
-                    <label for="riddle_answer" class="block text-lg font-bold text-secondary mb-1">Réponse attendue</label>
-                    <input type="text" id="riddle_answer" class="w-full bg-base-100 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Saisir la réponse exacte">
-                </div>
-
-                <!-- multiple -->
-                <div class="multiple_block hidden">
-                    <label class="block text-lg font-bold text-secondary mb-3">Propositions du QCM</label>
-                    <div id="multiple_answers_container" class="space-y-3 mb-4"></div>
-                    <button type="button" class="btn btn-outline btn-secondary btn-sm rounded-xl font-bold border-2" id="add_choice_button">
-                        <i class="fa-solid fa-plus"></i> Ajouter une réponse
-                    </button>
-                </div>
-            </div>
-
-            <!-- place -->
-            <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
-                <div class="sm:col-span-3">
-                    <label for="riddle_address" class="block text-lg font-bold text-secondary mb-1">Adresse</label>
-                    <input type="text" id="riddle_address" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="12 rue de la Paix">
-                </div>
-                <div class="sm:col-span-2">
-                    <label for="riddle_ville" class="block text-lg font-bold text-secondary mb-1">Ville</label>
-                    <input type="text" id="riddle_ville" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Reims">
-                </div>
-                <div class="sm:col-span-1">
-                    <label for="riddle_postal" class="block text-lg font-bold text-secondary mb-1">CP</label>
-                    <input type="text" id="riddle_postal" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="51100">
-                </div>
-            </div>
-
-            <!-- place description -->
-            <div>
-                <label for="place_description" class="block text-lg font-bold text-secondary mb-1">Description du lieu (optionnel)</label>
-                <textarea id="place_description" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition min-h-[100px] resize-none" placeholder="Un petit mot sur cet endroit..."></textarea>
-            </div>
-
-            <div class="modal-action pt-4 flex justify-between items-center border-t border-base-200 mt-6">
+            <div class="px-6 py-4 sm:px-8 border-t border-base-200 bg-base-100 shrink-0 flex justify-between items-center mt-auto">
                 <button type="button" class="btn btn-ghost font-bold text-lg rounded-xl" onclick="this.closest('dialog').close()">
                     Annuler
                 </button>
@@ -79,6 +77,7 @@
                     <i class="fa-solid fa-check mr-1"></i> Valider l'énigme
                 </button>
             </div>
+
         </form>
     </div>
 
