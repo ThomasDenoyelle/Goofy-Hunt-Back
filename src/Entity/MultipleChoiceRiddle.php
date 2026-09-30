@@ -13,7 +13,7 @@ class MultipleChoiceRiddle extends Riddle
     /**
      * @var Collection<int, Choice>
      */
-    #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddle', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddle', cascade: ['persist'], orphanRemoval: true)]
     private Collection $choices;
 
     public function __construct()
