@@ -97,4 +97,18 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @param Team $team
+     * @return User[]
+     */
+    public function findByIsOwnerOfTeam(Team $team): array
+    {
+        return $this->createQueryBuilder('u')
+            ->innerJoin('u.ownedTeams', 't')
+            ->andWhere('t.id = :id')
+            ->setParameter('id', $team->getId())
+            ->getQuery()
+            ->getResult();
+    }
 }
