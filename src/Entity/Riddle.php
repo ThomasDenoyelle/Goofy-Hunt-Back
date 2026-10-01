@@ -14,12 +14,21 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\DiscriminatorMap;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ORM\InheritanceType('JOINED')]
 #[ORM\DiscriminatorMap(['qrCode' => QrCodeRiddle::class, 'textField' => TextFieldRiddle::class, 'multipleChoice' => MultipleChoiceRiddle::class])]
+#[DiscriminatorMap(
+    typeProperty: 'type',
+    mapping: [
+        'qrCode' => QrCodeRiddle::class,
+        'textField' => TextFieldRiddle::class,
+        'multipleChoice' => MultipleChoiceRiddle::class,
+    ]
+)]
 #[ApiResource(
     operations: [
         new Get(
