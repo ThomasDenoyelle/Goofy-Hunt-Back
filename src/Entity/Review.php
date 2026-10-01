@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\ReviewRepository;
+use App\State\ReviewCreateProcessor;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -41,6 +42,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['review_read']],
             denormalizationContext: ['groups' => ['review_create', 'review_update']],
             security: 'is_granted("ROLE_USER")',
+            processor: ReviewCreateProcessor::class,
         ),
         new Patch(
             openapi: new Operation(
