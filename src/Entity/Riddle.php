@@ -79,12 +79,12 @@ abstract class Riddle
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['treasure_hunt_read', 'riddle_read'])]
+    #[Groups(['treasure_hunt_read', 'riddle_attempt_read', 'riddle_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['treasure_hunt_read', 'riddle_read', 'riddle_create', 'riddle_update'])]
+    #[Groups(['treasure_hunt_read', 'riddle_read', 'riddle_create', 'riddle_update', 'riddle_attempt_read'])]
     private ?string $question = null;
 
     #[ORM\Column]
