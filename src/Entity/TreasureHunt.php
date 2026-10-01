@@ -2,6 +2,13 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -11,42 +18,89 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TreasureHuntRepository::class)]
+#[ApiResource(
+    operations: [
+        new Get(
+            openapi: new Operation(
+                summary: 'Retrieves a treasureHunt',
+                description: 'Retrieves a treasureHunt',
+            ),
+            normalizationContext: ['groups' => ['treasure_hunt_read']],
+        ),
+        new GetCollection(
+            openapi: new Operation(
+                summary: 'Retrieves the list of treasureHunts',
+                description: 'Retrieves the list of treasureHunts',
+            ),
+            normalizationContext: ['groups' => ['treasure_hunt_read']],
+        ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Create a treasureHunt',
+                description: 'Create a treasureHunt',
+            ),
+            normalizationContext: ['groups' => ['treasure_hunt_read']],
+            denormalizationContext: ['groups' => ['treasure_hunt_write', 'treasure_hunt_create']],
+        ),
+        new Patch(
+            openapi: new Operation(
+                summary: 'Modify a treasureHunt',
+                description: 'Modify a treasureHunt',
+            ),
+            normalizationContext: ['groups' => ['treasure_hunt_read']],
+            denormalizationContext: ['groups' => ['treasure_hunt_write']],
+        ),
+        new Delete(
+            openapi: new Operation(
+                summary: 'Delete a treasureHunt',
+                description: 'Delete a treasureHunt',
+            ),
+        ),
+    ]
+)]
 class TreasureHunt
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['treasure_hunt_read'])]
     #[Groups(['review_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'treasure_hunt_create'])]
     #[Groups(['review_read'])]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'treasure_hunt_create'])]
     private ?string $description = null;
 
     #[ORM\ManyToOne(inversedBy: 'treasureHunts')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['treasure_hunt_read'])]
     private ?Team $createdBy = null;
 
     /**
      * @var Collection<int, Review>
      */
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'treasureHunts', orphanRemoval: true)]
+    #[Groups(['treasure_hunt_read'])]
     private Collection $reviews;
 
     /**
      * @var Collection<int, TreasureHuntAttempt>
      */
     #[ORM\OneToMany(targetEntity: TreasureHuntAttempt::class, mappedBy: 'treasureHunt', orphanRemoval: true)]
+    #[Groups(['treasure_hunt_read'])]
     private Collection $treasureHuntAttempts;
 
     /**
      * @var Collection<int, Riddle>
      */
     #[ORM\OneToMany(targetEntity: Riddle::class, mappedBy: 'treasureHunt', orphanRemoval: true)]
+    #[Groups(['treasure_hunt_read'])]
     private Collection $riddles;
 
     public function __construct()
