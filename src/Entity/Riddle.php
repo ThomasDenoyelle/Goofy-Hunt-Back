@@ -2,6 +2,13 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\RiddleRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -13,42 +20,90 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ORM\InheritanceType('JOINED')]
 #[ORM\DiscriminatorMap(['qrCode' => QrCodeRiddle::class, 'textField' => TextFieldRiddle::class, 'multipleChoice' => MultipleChoiceRiddle::class])]
+#[ApiResource(
+    operations: [
+        new Get(
+            openapi: new Operation(
+                summary: 'Retrieves a riddle',
+                description: 'Retrieves a riddle',
+            ),
+            normalizationContext: ['groups' => ['riddle_read']]
+        ),
+        new GetCollection(
+            openapi: new Operation(
+                summary: 'Retrieves a collection of riddles',
+                description: 'Retrieves a collection of riddles',
+            ),
+            normalizationContext: ['groups' => ['riddle_read']]
+        ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Creates a new riddle',
+                description: 'Creates a new riddle',
+            ),
+            normalizationContext: ['groups' => ['riddle_read']],
+            denormalizationContext: ['groups' => ['riddle_create', 'riddle_update']],
+        ),
+        new Patch(
+            openapi: new Operation(
+                summary: 'Updates a riddle',
+                description: 'Partially updates an existing riddle',
+            ),
+            normalizationContext: ['groups' => ['riddle_read']],
+            denormalizationContext: ['groups' => ['riddle_update']],
+        ),
+        new Delete(
+            openapi: new Operation(
+                summary: 'Deletes a riddle',
+                description: 'Deletes a riddle',
+            ),
+        ),
+    ]
+)]
 class Riddle
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['treasure_hunt_read'])]
+    #[Groups(['treasure_hunt_read', 'riddle_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['treasure_hunt_read'])]
+    #[Groups(['treasure_hunt_read', 'riddle_read', 'riddle_create', 'riddle_update'])]
     private ?string $question = null;
 
     #[ORM\Column]
     #[Assert\PositiveOrZero]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?float $penalityValue = null;
 
     #[ORM\Column]
     #[Assert\Positive]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?int $orderNum = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?string $address = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?string $city = null;
 
     #[ORM\Column(length: 5)]
     #[Assert\NotBlank]
-    #[Assert\Regex(pattern: '/^\d{5}$/',
-        message: 'Format de code postal invalide !')]
+    #[Assert\Regex(
+        pattern: '/^\d{5}$/',
+        message: 'Format de code postal invalide !'
+    )]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?string $postalCode = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?string $placeDescription = null;
 
     /**
@@ -59,6 +114,7 @@ class Riddle
 
     #[ORM\ManyToOne(inversedBy: 'riddles')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['riddle_read', 'riddle_create'])]
     private ?TreasureHunt $treasureHunt = null;
 
     public function __construct()
