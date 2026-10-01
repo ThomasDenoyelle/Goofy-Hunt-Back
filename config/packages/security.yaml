@@ -16,6 +16,11 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler|_wdt|assets|build)/
             security: false
+        api_refresh:
+            pattern: ^/auth/refresh
+            stateless: true
+            refresh_jwt:
+                check_path: /auth/refresh
         api_login:
             pattern: ^/auth
             stateless: true
@@ -49,6 +54,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        - { path: ^/auth/refresh, roles: PUBLIC_ACCESS }
         - { path: ^/auth, roles: PUBLIC_ACCESS }
         - { path: ^/api/docs, roles: PUBLIC_ACCESS }
         # - { path: ^/admin, roles: ROLE_ADMIN }
