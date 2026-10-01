@@ -20,13 +20,21 @@
 
     {{ include('enigma/_dynamic_list.html.twig') }}
 
-    <div class="flex justify-center mt-8 mb-4">
-        <button type="submit" class="btn btn-primary text-primary-content btn-lg font-black text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform border-2 border-black">
-            <i class="fa-solid fa-flag-checkered mr-2"></i> Valider la Goofy Hunt
+    <div class="flex justify-center mt-8 mb-4 gap-6">
+        {% if app.request.attributes.get('_route') == 'app_treasure_hunt_edit' %}
+            <button type="button" class="btn btn-error text-primary-content  btn-lg text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform" onclick="delete_modal_{{ hunt.id }}.showModal()">
+                <i class="fa-solid fa-trash"></i> Supprimer
+            </button>
+        {% endif %}
+        <button type="submit" class="btn btn-success text-primary-content btn-lg font-black text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform">
+            <i class="fa-solid fa-flag-checkered mr-2"></i> Valider
         </button>
     </div>
     {{ form_end(form) }}
     {{ include('enigma/_modal_form.html.twig') }}
+    {% if app.request.attributes.get('_route') == 'app_treasure_hunt_edit' %}
+        {{ include('treasure_hunt/_delete_modal.html.twig') }}
+    {% endif %}
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
