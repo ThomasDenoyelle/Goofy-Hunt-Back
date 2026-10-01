@@ -30,8 +30,12 @@
                         <a href="{{ path('app_treasure_hunt_edit', {id: hunt.id}) }}" class="hover:text-secondary transition-colors">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
+                        <button type="button" class="hover:text-error transition-colors" onclick="delete_modal_{{ hunt.id }}.showModal()">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </span>
                 </li>
+                {{ include('treasure_hunt/_delete_modal.html.twig', {hunt: hunt}) }}
             {% else %}
             <li class="text-center text-sm opacity-60">
                 Aucune Goofy Hunt trouvée.
