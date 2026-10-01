@@ -2,17 +2,72 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\ReviewRepository;
+use App\State\ReviewCreateProcessor;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
+#[ORM\HasLifecycleCallbacks]
+#[ApiResource(
+    operations: [
+        new Get(
+            openapi: new Operation(
+                summary: 'Retrieves a review',
+                description: 'Retrieves a review',
+            ),
+            normalizationContext: ['groups' => ['review_read']]
+        ),
+        new GetCollection(
+            openapi: new Operation(
+                summary: 'Retrieves a collection of reviews',
+                description: 'Retrieves a collection of reviews',
+            ),
+            normalizationContext: ['groups' => ['review_read']]
+        ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Creates a new review',
+                description: 'Creates a new review',
+            ),
+            normalizationContext: ['groups' => ['review_read']],
+            denormalizationContext: ['groups' => ['review_create', 'review_update']],
+            security: 'is_granted("ROLE_USER")',
+            processor: ReviewCreateProcessor::class,
+        ),
+        new Patch(
+            openapi: new Operation(
+                summary: 'Updates a review',
+                description: 'Partially updates an existing review',
+            ),
+            normalizationContext: ['groups' => ['review_read']],
+            denormalizationContext: ['groups' => ['review_update']],
+            security: 'is_granted("ROLE_USER") and object.getReviewer() == user',
+        ),
+        new Delete(
+            openapi: new Operation(
+                summary: 'Deletes a review',
+                description: 'Deletes a review',
+            ),
+            security: 'is_granted("ROLE_USER") and object.getReviewer() == user',
+        ),
+    ]
+)]
 class Review
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['review_read', 'treasure_hunt_read'])]
     private ?int $id = null;
 
     #[ORM\Column]
@@ -21,22 +76,26 @@ class Review
         min: 1,
         max: 5,
     )]
+    #[Groups(['review_read', 'review_create', 'review_update', 'treasure_hunt_read'])]
     private ?float $rating = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\NotBlank]
+    #[Groups(['review_read', 'review_create', 'review_update', 'treasure_hunt_read'])]
     private ?string $comment = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    #[Assert\NotBlank]
+    #[Groups(['review_read', 'treasure_hunt_read'])]
     private ?\DateTime $reviewDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['review_read'])]
     private ?User $reviewer = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['review_read', 'review_create'])]
     private ?TreasureHunt $treasureHunts = null;
 
     public function getId(): ?int
@@ -102,5 +161,11 @@ class Review
         $this->treasureHunts = $treasureHunts;
 
         return $this;
+    }
+
+    #[ORM\PrePersist]
+    public function setReviewDateValue(): void
+    {
+        $this->reviewDate = new \DateTime();
     }
 }
