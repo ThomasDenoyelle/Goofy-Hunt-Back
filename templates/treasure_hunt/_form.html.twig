@@ -8,14 +8,15 @@
         <div class="text-base-content text-center mb-3">
             {{ form_widget(form.description, {attr: {class: 'textarea textarea-secondary w-full max-w-2xl', placeholder: 'Description', rows: '2'}}) }}
         </div>
-
-        <div class="flex justify-center mt-1 mb-2">
-            <button type="button" class="btn btn-outline btn-secondary btn-sm" onclick="document.getElementById('team_modal').showModal()">
-                <i class="fa-solid fa-users"></i>
-                <span id="team_button_text">Choisir l'équipe organisatrice</span>
-            </button>
+        <div data-controller="team-modal">
+            <div class="flex justify-center mt-1 mb-2">
+                <button type="button" class="btn btn-outline btn-secondary btn-sm" onclick="document.getElementById('team_modal').showModal()">
+                    <i class="fa-solid fa-users"></i>
+                    <span id="team_button_text" data-team-modal-target="buttonText">Choisir l'équipe organisatrice</span>
+                </button>
+            </div>
+            {{ include('treasure_hunt/_team_modal.html.twig') }}
         </div>
-        {{ include('treasure_hunt/_team_modal.html.twig') }}
     </div>
 
     {{ include('enigma/_dynamic_list.html.twig') }}
@@ -36,23 +37,3 @@
         {{ include('treasure_hunt/_delete_modal.html.twig') }}
     {% endif %}
 </div>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const buttonText = document.getElementById('team_button_text');
-        const radios = document.querySelectorAll('.team-radio');
-
-        const updateButtonName = () => {
-            const selectedRadio = Array.from(radios).find(radio => radio.checked);
-
-            if (selectedRadio) {
-                const teamName = selectedRadio.closest('label').querySelector('.team-name').textContent;
-                buttonText.textContent = teamName;
-            }
-        };
-
-        radios.forEach(radio => {
-            radio.addEventListener('change', updateButtonName);
-        });
-        updateButtonName();
-    });
-</script>
