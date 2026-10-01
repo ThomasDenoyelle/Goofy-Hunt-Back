@@ -57,4 +57,10 @@ class MultipleChoiceRiddle extends Riddle
     {
         return $this->getQuestion();
     }
+
+    #[Groups(['riddle_read', 'treasure_hunt_read'])]
+    public function getType(): string
+    {
+        return 'multipleChoice';
+    }
 }
