@@ -52,6 +52,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             ),
             normalizationContext: ['groups' => ['riddle_read']],
             denormalizationContext: ['groups' => ['riddle_create', 'riddle_update']],
+            security: 'is_granted("ROLE_USER")',
         ),
         new Patch(
             openapi: new Operation(
@@ -60,12 +61,14 @@ use Symfony\Component\Validator\Constraints as Assert;
             ),
             normalizationContext: ['groups' => ['riddle_read']],
             denormalizationContext: ['groups' => ['riddle_update']],
+            security: 'is_granted("ROLE_USER") and object.getTreasureHunt().getCreatedBy().getOwner() == user',
         ),
         new Delete(
             openapi: new Operation(
                 summary: 'Deletes a riddle',
                 description: 'Deletes a riddle',
             ),
+            security: 'is_granted("ROLE_USER") and object.getTreasureHunt().getCreatedBy().getOwner() == user',
         ),
     ]
 )]
