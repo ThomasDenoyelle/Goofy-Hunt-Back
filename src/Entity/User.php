@@ -85,7 +85,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 180)]
     #[Assert\Email(message: 'The email {{ value }} is not a valid email.')]
-    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read'])]
+    #[Groups(['user_read', 'user_write', 'user_me', 'team_read'])]
     private ?string $email = null;
 
     /**
@@ -150,7 +150,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user_read', 'user_me'])]
+    #[Groups(['user_read', 'user_me', 'review_read'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]
