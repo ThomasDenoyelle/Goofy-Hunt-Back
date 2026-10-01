@@ -6,6 +6,7 @@ use App\Repository\TreasureHuntAttemptRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TreasureHuntAttemptRepository::class)]
@@ -14,16 +15,20 @@ class TreasureHuntAttempt
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['treasure_hunt_read'])]
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['treasure_hunt_read'])]
     private ?float $totalTime = null;
 
     #[ORM\Column]
     #[Assert\Date]
+    #[Groups(['treasure_hunt_read'])]
     private ?\DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['treasure_hunt_read'])]
     private ?\DateTimeImmutable $completedAt = null;
 
     #[ORM\Column(length: 20)]
@@ -34,10 +39,12 @@ class TreasureHuntAttempt
             'COMPLETED',
         ]
     )]
+    #[Groups(['treasure_hunt_read'])]
     private ?string $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['treasure_hunt_read'])]
     private ?User $player = null;
 
     /**

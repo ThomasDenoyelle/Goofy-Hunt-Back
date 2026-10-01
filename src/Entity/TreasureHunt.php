@@ -49,12 +49,14 @@ use Symfony\Component\Validator\Constraints as Assert;
             ),
             normalizationContext: ['groups' => ['treasure_hunt_read']],
             denormalizationContext: ['groups' => ['treasure_hunt_write']],
+            security: "is_granted('ROLE_USER') and object.getCreatedBy().getOwner() == user",
         ),
         new Delete(
             openapi: new Operation(
                 summary: 'Delete a treasureHunt',
                 description: 'Delete a treasureHunt',
             ),
+            security: "is_granted('ROLE_USER') and object.getCreatedBy().getOwner() == user",
         ),
     ]
 )]
