@@ -74,7 +74,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
     ]
 )]
-class Riddle
+abstract class Riddle
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -266,4 +266,7 @@ class Riddle
 
         return $this;
     }
+
+    #[Groups(['riddle_read', 'treasure_hunt_read'])]
+    abstract public function getType(): string;
 }
