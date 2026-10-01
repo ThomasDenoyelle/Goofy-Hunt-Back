@@ -11,6 +11,7 @@ use App\Entity\User;
 use App\Form\TreasureHuntType;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -84,8 +85,8 @@ final class TreasureHuntController extends AbstractController
         ]);
     }
 
-    #[Route('/treasure_hunt/{id}/edit', name: 'app_treasure_hunt_edit')]
-    public function edit(TreasureHunt $hunt, EntityManagerInterface $entityManager, Request $request, #[CurrentUser] User $user): Response
+    #[Route('/treasure_hunt/{id<\d+>}/edit', name: 'app_treasure_hunt_edit')]
+    public function edit(#[MapEntity(expr: 'repository.find(id)')] TreasureHunt $hunt, EntityManagerInterface $entityManager, Request $request, #[CurrentUser] User $user): Response
     {
         $riddlesArray = [];
         foreach ($hunt->getRiddles() as $riddle) {
@@ -199,5 +200,18 @@ final class TreasureHuntController extends AbstractController
             'hunt' => $hunt,
             'initial_riddles' => json_encode($riddlesArray),
         ]);
+    }
+
+    #[Route('/treasure_hunt/{id<\d+>}/delete', name: 'app_treasure_hunt_delete', methods: ['POST'])]
+    public function delete(#[MapEntity(expr: 'repository.find(id)')] TreasureHunt $hunt, EntityManagerInterface $entityManager, #[CurrentUser] User $user, Request $request): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$hunt->getId(), $request->request->get('_token'))) {
+            $entityManager->remove($hunt);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_treasure_hunt');
+        }
+
+        return $this->redirectToRoute('app_treasure_hunt_edit', ['id' => $hunt->getId()]);
     }
 }
