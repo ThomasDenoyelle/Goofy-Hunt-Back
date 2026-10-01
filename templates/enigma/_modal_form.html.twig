@@ -36,7 +36,7 @@
                 <div class="bg-base-200/50 p-5 rounded-2xl border-2 border-dashed border-secondary/40">
                     <div class="textfield_block">
                         <label for="riddle_answer" class="block text-lg font-bold text-secondary mb-1">Réponse attendue</label>
-                        <input maxlength="255" type="text" id="riddle_answer" class="w-full bg-base-100 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Saisir la réponse exacte">
+                        <input required maxlength="255" type="text" id="riddle_answer" class="w-full bg-base-100 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Saisir la réponse exacte">
                     </div>
 
                     <div class="multiple_block hidden">
@@ -51,15 +51,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
                     <div class="sm:col-span-3">
                         <label for="riddle_address" class="block text-lg font-bold text-secondary mb-1">Adresse</label>
-                        <input type="text" id="riddle_address" maxlength="255" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="12 rue de la Paix">
+                        <input required type="text" id="riddle_address" maxlength="255" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="12 rue de la Paix">
                     </div>
                     <div class="sm:col-span-2">
                         <label for="riddle_ville" class="block text-lg font-bold text-secondary mb-1">Ville</label>
-                        <input type="text" id="riddle_ville" maxlength="255" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Reims">
+                        <input required type="text" id="riddle_ville" maxlength="255" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="Reims">
                     </div>
                     <div class="sm:col-span-1">
                         <label for="riddle_postal" class="block text-lg font-bold text-secondary mb-1">CP</label>
-                        <input type="text" id="riddle_postal" maxlength="5" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="51100">
+                        <input required type="text" id="riddle_postal" maxlength="5" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition" placeholder="51100">
                     </div>
                 </div>
 
