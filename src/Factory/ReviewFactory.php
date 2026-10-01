@@ -23,7 +23,7 @@ final class ReviewFactory extends PersistentObjectFactory
             'rating' => self::faker()->randomFloat(1, 1, 5),
             'comment' => self::faker()->sentence(7),
             'reviewDate' => self::faker()->dateTime(),
-            'reviewer' => UserFactory::createOne(),
+            'reviewer' => UserFactory::random(),
             'treasureHunts' => TreasureHuntFactory::random(),
         ];
     }
