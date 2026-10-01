@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\RiddleAttemptRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleAttemptRepository::class)]
@@ -12,6 +13,7 @@ class RiddleAttempt
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['treasure_hunt_attempt_read'])]
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
@@ -19,15 +21,18 @@ class RiddleAttempt
 
     #[ORM\Column]
     #[Assert\NotBlank]
+    #[Groups(['treasure_hunt_attempt_read'])]
     private ?bool $isValid = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $answer = null;
 
     #[ORM\Column]
+    #[Groups(['treasure_hunt_attempt_read'])]
     private ?\DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['treasure_hunt_attempt_read'])]
     private ?\DateTimeImmutable $finishedAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'riddleAttempts')]
