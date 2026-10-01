@@ -2,12 +2,16 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Repository\TextFieldRiddleRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TextFieldRiddleRepository::class)]
+#[ApiResource(
+    normalizationContext: ['groups' => ['riddle_read']]
+)]
 class TextFieldRiddle extends Riddle
 {
     #[ORM\Column(length: 255)]
