@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\RiddleRepository;
+use App\State\RiddleCreateProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -53,6 +54,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['riddle_read']],
             denormalizationContext: ['groups' => ['riddle_create', 'riddle_update']],
             security: 'is_granted("ROLE_USER")',
+            processor: RiddleCreateProcessor::class,
         ),
         new Patch(
             openapi: new Operation(
