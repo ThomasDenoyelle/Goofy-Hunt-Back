@@ -6,6 +6,7 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\ReviewRepository;
@@ -37,13 +38,24 @@ use Symfony\Component\Validator\Constraints as Assert;
                 description: 'Creates a new review',
             ),
             normalizationContext: ['groups' => ['review_read']],
-            denormalizationContext: ['groups' => ['review_write']],
+            denormalizationContext: ['groups' => ['review_create', 'review_update']],
+            security: 'is_granted("ROLE_USER")',
+        ),
+        new Patch(
+            openapi: new Operation(
+                summary: 'Updates a review',
+                description: 'Partially updates an existing review',
+            ),
+            normalizationContext: ['groups' => ['review_read']],
+            denormalizationContext: ['groups' => ['review_update']],
+            security: 'is_granted("ROLE_USER") and object.getReviewer() == user',
         ),
         new Delete(
             openapi: new Operation(
                 summary: 'Deletes a review',
                 description: 'Deletes a review',
-            )
+            ),
+            security: 'is_granted("ROLE_USER") and object.getReviewer() == user',
         ),
     ]
 )]
@@ -52,7 +64,7 @@ class Review
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['review_read'])]
+    #[Groups(['review_read', 'treasure_hunt_read'])]
     private ?int $id = null;
 
     #[ORM\Column]
@@ -61,17 +73,17 @@ class Review
         min: 1,
         max: 5,
     )]
-    #[Groups(['review_read', 'review_write'])]
+    #[Groups(['review_read', 'review_create', 'review_update', 'treasure_hunt_read'])]
     private ?float $rating = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\NotBlank]
-    #[Groups(['review_read', 'review_write'])]
+    #[Groups(['review_read', 'review_create', 'review_update', 'treasure_hunt_read'])]
     private ?string $comment = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     #[Assert\NotBlank]
-    #[Groups(['review_read'])]
+    #[Groups(['review_read', 'treasure_hunt_read'])]
     private ?\DateTime $reviewDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
@@ -81,7 +93,7 @@ class Review
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['review_read'])]
+    #[Groups(['review_read', 'review_create'])]
     private ?TreasureHunt $treasureHunts = null;
 
     public function getId(): ?int
