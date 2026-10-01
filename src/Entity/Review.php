@@ -16,6 +16,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
         new Get(
@@ -82,7 +83,6 @@ class Review
     private ?string $comment = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    #[Assert\NotBlank]
     #[Groups(['review_read', 'treasure_hunt_read'])]
     private ?\DateTime $reviewDate = null;
 
@@ -159,5 +159,11 @@ class Review
         $this->treasureHunts = $treasureHunts;
 
         return $this;
+    }
+
+    #[ORM\PrePersist]
+    public function setReviewDateValue(): void
+    {
+        $this->reviewDate = new \DateTime();
     }
 }
