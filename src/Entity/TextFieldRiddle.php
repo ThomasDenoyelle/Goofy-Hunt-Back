@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\TextFieldRiddleRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TextFieldRiddleRepository::class)]
@@ -11,6 +12,7 @@ class TextFieldRiddle extends Riddle
 {
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
+    #[Groups(['riddle_create', 'riddle_update'])]
     private ?string $answer = null;
 
     public function getAnswer(): ?string

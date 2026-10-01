@@ -6,6 +6,7 @@ use App\Repository\MultipleChoiceRiddleRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: MultipleChoiceRiddleRepository::class)]
 class MultipleChoiceRiddle extends Riddle
@@ -14,6 +15,7 @@ class MultipleChoiceRiddle extends Riddle
      * @var Collection<int, Choice>
      */
     #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddle', orphanRemoval: true)]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private Collection $choices;
 
     public function __construct()
