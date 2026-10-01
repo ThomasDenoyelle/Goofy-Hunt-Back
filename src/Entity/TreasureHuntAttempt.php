@@ -35,7 +35,8 @@ use Symfony\Component\Validator\Constraints as Assert;
             openapi: new Operation(
                 summary: 'Delete a treasureHuntAttempt',
                 description: 'Delete a treasureHuntAttempt',
-            )
+            ),
+            security: "is_granted('ROLE_ADMIN')",
         ),
     ]
 )]
