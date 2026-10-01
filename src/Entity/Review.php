@@ -2,17 +2,57 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\ReviewRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
+#[ApiResource(
+    operations: [
+        new Get(
+            openapi: new Operation(
+                summary: 'Retrieves a review',
+                description: 'Retrieves a review',
+            ),
+            normalizationContext: ['groups' => ['review_read']]
+        ),
+        new GetCollection(
+            openapi: new Operation(
+                summary: 'Retrieves a collection of reviews',
+                description: 'Retrieves a collection of reviews',
+            ),
+            normalizationContext: ['groups' => ['review_read']]
+        ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Creates a new review',
+                description: 'Creates a new review',
+            ),
+            normalizationContext: ['groups' => ['review_read']],
+            denormalizationContext: ['groups' => ['review_write']],
+        ),
+        new Delete(
+            openapi: new Operation(
+                summary: 'Deletes a review',
+                description: 'Deletes a review',
+            )
+        ),
+    ]
+)]
 class Review
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['review_read'])]
     private ?int $id = null;
 
     #[ORM\Column]
@@ -21,22 +61,27 @@ class Review
         min: 1,
         max: 5,
     )]
+    #[Groups(['review_read', 'review_write'])]
     private ?float $rating = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\NotBlank]
+    #[Groups(['review_read', 'review_write'])]
     private ?string $comment = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     #[Assert\NotBlank]
+    #[Groups(['review_read'])]
     private ?\DateTime $reviewDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['review_read'])]
     private ?User $reviewer = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['review_read'])]
     private ?TreasureHunt $treasureHunts = null;
 
     public function getId(): ?int
