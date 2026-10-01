@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ChoiceRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ChoiceRepository::class)]
@@ -12,14 +13,15 @@ class Choice
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['riddle_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private ?string $label = null;
 
     #[ORM\Column]
-    #[Assert\NotBlank]
     private ?bool $isTrue = null;
 
     #[ORM\ManyToOne(inversedBy: 'choices')]

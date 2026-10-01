@@ -121,7 +121,7 @@ final class UserController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/user/{user}/delete', name: 'app_user_delete', requirements: ['user' => '\d+'])]
+    #[Route('/user/{user}/delete', name: 'app_user_delete', requirements: ['user' => '\d+'], methods: ['POST'])]
     public function delete(
         ?User $user,
         EntityManagerInterface $entityManager,

@@ -2,22 +2,29 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Repository\MultipleChoiceRiddleRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: MultipleChoiceRiddleRepository::class)]
+#[ApiResource(
+    normalizationContext: ['groups' => ['riddle_read']]
+)]
 class MultipleChoiceRiddle extends Riddle
 {
     /**
      * @var Collection<int, Choice>
      */
-    #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddle', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddle', cascade: ['persist'], orphanRemoval: true)]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
     private Collection $choices;
 
     public function __construct()
     {
+        parent::__construct();
         $this->choices = new ArrayCollection();
     }
 
@@ -54,5 +61,11 @@ class MultipleChoiceRiddle extends Riddle
     public function __toString(): string
     {
         return $this->getQuestion();
+    }
+
+    #[Groups(['riddle_read', 'treasure_hunt_read'])]
+    public function getType(): string
+    {
+        return 'multipleChoice';
     }
 }

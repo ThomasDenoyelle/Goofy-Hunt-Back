@@ -12,10 +12,16 @@ class ChoiceFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        $riddles = MultipleChoiceRiddleFactory::repository()->findAll();
+        $riddles = MultipleChoiceRiddleFactory::all();
 
         foreach ($riddles as $riddle) {
-            ChoiceFactory::createMany(4, [
+            ChoiceFactory::createMany(3, [
+                'isTrue' => false,
+                'riddle' => $riddle,
+            ]);
+
+            ChoiceFactory::createOne([
+                'isTrue' => true,
                 'riddle' => $riddle,
             ]);
         }
