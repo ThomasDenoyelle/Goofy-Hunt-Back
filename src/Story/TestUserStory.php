@@ -11,7 +11,7 @@ use App\Factory\TreasureHuntFactory;
 use App\Factory\UserFactory;
 use Zenstruck\Foundry\Story;
 
-final class CustomUserStory extends Story
+final class TestUserStory extends Story
 {
     public function build(): void
     {
