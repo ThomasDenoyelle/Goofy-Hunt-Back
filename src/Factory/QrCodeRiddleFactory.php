@@ -29,7 +29,7 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
             'penalityValue' => $penality,
             'postalCode' => self::faker()->numerify('#####'),
             'qrCodeValue' => self::faker()->text(),
-            'question' => 'Question QR CODE N°'.self::faker()->numerify('##'),
+            'question' => 'Question QR CODE N°'.self::faker()->unique()->numerify('##'),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),
         ];
