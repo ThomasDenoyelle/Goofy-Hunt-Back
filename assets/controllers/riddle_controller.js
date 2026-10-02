@@ -60,13 +60,21 @@ export default class extends Controller {
         const textBlock = this.element.querySelector('.textfield_block');
         const multipleBlock = this.element.querySelector('.multiple_block');
 
+        const riddleAnswer = this.element.querySelector('#riddle_answer');
+        const qcmInputs = this.element.querySelectorAll('.qcm-label');
+
         textBlock.classList.add('hidden');
         multipleBlock.classList.add('hidden');
 
+        if (riddleAnswer) riddleAnswer.required = false;
+        qcmInputs.forEach(input => input.required = false);
+
         if (type === 'textfield') {
             textBlock.classList.remove('hidden');
+            if (riddleAnswer) riddleAnswer.required = true;
         } else if (type === 'multiple') {
             multipleBlock.classList.remove('hidden');
+            qcmInputs.forEach(input => input.required = true);
         }
     }
 
