@@ -15,7 +15,9 @@ class TeamType extends AbstractType
         $builder
             ->add('name', TextType::class, [
                 'label' => 'Nom',
-                'placeholder' => 'Nom de votre Team',
+                'attr' => [
+                    'placeholder' => 'Nom de votre Team',
+                ],
             ]);
     }
 
