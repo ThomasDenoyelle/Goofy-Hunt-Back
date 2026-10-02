@@ -21,7 +21,7 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
     {
         $penality = self::faker()->randomNumber(1);
         $penality = $penality * 5 / 10;
-        $count = TextFieldRiddleFactory::count();
+        $count = self::count();
 
         return [
             'address' => self::faker()->address(),
@@ -30,7 +30,7 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
             'penalityValue' => $penality,
             'postalCode' => self::faker()->numerify('#####'),
             'answer' => self::faker()->text(),
-            'question' => 'Question Texte Libre N°'.($count + 1),
+            'question' => 'Question TEXTE N°'.($count + 1),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),
         ];
