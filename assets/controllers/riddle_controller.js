@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import Sortable from 'sortablejs';
 
 export default class extends Controller {
     static targets = [
@@ -147,12 +148,36 @@ export default class extends Controller {
         currentItems.splice(index, 1);
         this.itemsValue = currentItems;
     }
+    initSortable() {
+        if (this.sortableInstance) {
+            this.sortableInstance.destroy();
+        }
+
+        this.sortableInstance = new Sortable(this.riddlesListTarget, {
+            animation: 150,
+            handle: '.drag-handle',
+            filter: '.no-drag',
+            preventOnFilter: false,
+            onEnd: (evt) => {
+                const oldIdx = evt.oldIndex - 1;
+                const newIdx = evt.newIndex - 1;
+
+                if (oldIdx === newIdx || oldIdx < 0 || newIdx < 0)
+                    return;
+
+                let currentItems = [...this.itemsValue];
+                const [movedItem] = currentItems.splice(oldIdx, 1);
+                currentItems.splice(newIdx, 0, movedItem);
+
+                this.itemsValue = currentItems;
+            }
+        });
+    }
 
     itemsValueChanged() {
         this.riddlesJsonTarget.value = JSON.stringify(this.itemsValue);
-
         this.riddlesListTarget.innerHTML = `
-            <li class="p-4 pb-2">
+            <li class="p-4 pb-2 no-drag">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Énigmes (${this.itemsValue.length})</span>
                     <button type="button" class="btn btn-secondary gap-3" data-action="click->riddle#openModal">
@@ -163,24 +188,34 @@ export default class extends Controller {
         `;
 
         if (this.itemsValue.length === 0) {
-            this.riddlesListTarget.insertAdjacentHTML('beforeend', '<li class="text-center text-sm opacity-60 pb-4">Aucune énigme ajoutée</li>');
+            this.riddlesListTarget.insertAdjacentHTML('beforeend', '<li class="text-center text-sm opacity-60 pb-4 no-drag">Aucune énigme ajoutée</li>');
             return;
         }
 
         this.itemsValue.forEach((riddle, index) => {
             const typeLabel = riddle.type === 'multiple' ? 'QCM' : (riddle.type === 'qr' ? 'QR Code' : 'Texte');
+            const isFirst = index === 0;
+            const isLast = index === this.itemsValue.length - 1;
 
             const html = `
-                <li class="list-row flex justify-between items-center bg-base-200 p-4 mx-4 mb-2 rounded-lg">
-                    <div>
-                        <span class="badge badge-primary mr-2">${typeLabel}</span>
-                        <span class="font-bold">${riddle.question}</span>
+                <li class="list-row flex justify-between items-center bg-base-200 p-4 mx-4 mb-2 rounded-xl shadow-sm transition-all" data-id="${index}">
+                    <div class="flex items-center gap-3">
+                        <span class="drag-handle cursor-grab active:cursor-grabbing text-base-content/40 hover:text-base-content px-1">
+                            <i class="fa-solid fa-grip-vertical"></i>
+                        </span>
+
+                        <div class="flex items-center gap-2">
+                            <span class="badge badge-neutral font-bold">${index + 1}</span>
+                            <span class="badge badge-primary">${typeLabel}</span>
+                            <span class="font-bold text-base-content">${riddle.question}</span>
+                        </div>
                     </div>
+
                     <div class="flex gap-2">
-                        <button type="button" class="btn btn-sm btn-ghost text-primary" data-action="click->riddle#openModal" data-index="${index}">
+                        <button type="button" class="btn btn-sm btn-ghost text-primary" data-action="click->riddle#openModal" data-index="${index}" title="Modifier">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <button type="button" class="btn btn-sm btn-ghost text-error" data-action="click->riddle#deleteRiddle" data-index="${index}">
+                        <button type="button" class="btn btn-sm btn-ghost text-error" data-action="click->riddle#deleteRiddle" data-index="${index}" title="Supprimer">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -188,5 +223,7 @@ export default class extends Controller {
             `;
             this.riddlesListTarget.insertAdjacentHTML('beforeend', html);
         });
+
+        this.initSortable();
     }
 }

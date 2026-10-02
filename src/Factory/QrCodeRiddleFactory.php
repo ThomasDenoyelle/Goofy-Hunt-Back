@@ -24,11 +24,11 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
         $count = self::count();
 
         return [
-            'address' => self::faker()->address(),
+            'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
             'orderNum' => self::faker()->numberBetween(1, 10),
             'penalityValue' => $penality,
-            'postalCode' => self::faker()->numerify('#####'),
+            'postalCode' => self::faker()->postcode(),
             'qrCodeValue' => self::faker()->text(),
             'question' => 'Question QR CODE N°'.($count + 1),
             'placeDescription' => self::faker()->paragraph(2),
