@@ -27,6 +27,11 @@ class TreasureHuntType extends AbstractType
                 'multiple' => false,
                 'label' => false,
                 'query_builder' => function (EntityRepository $er) use ($user) {
+                    if (in_array('ROLE_ADMIN', $user->getRoles(), true)) {
+                        return $er->createQueryBuilder('t')
+                            ->orderBy('t.name', 'ASC');
+                    }
+
                     return $er->createQueryBuilder('t')
                         ->join('t.teamates', 'u')
                         ->andWhere('u = :user')

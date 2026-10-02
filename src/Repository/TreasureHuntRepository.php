@@ -28,6 +28,7 @@ class TreasureHuntRepository extends ServiceEntityRepository
             ->leftJoin('h.riddles', 'r')->addSelect('r')
             ->andWhere(':userId IN(u.id)')
             ->setParameter('userId', $userId)
+            ->orderBy('h.title', 'ASC')
             ->getQuery()
         ;
     }
@@ -41,6 +42,7 @@ class TreasureHuntRepository extends ServiceEntityRepository
             ->leftJoin('h.createdBy', 't')->addSelect('t')
             ->leftJoin('t.teamates', 'u')->addSelect('u')
             ->leftJoin('h.riddles', 'r')->addSelect('r')
+            ->orderBy('h.title', 'ASC')
             ->getQuery()
         ;
     }
