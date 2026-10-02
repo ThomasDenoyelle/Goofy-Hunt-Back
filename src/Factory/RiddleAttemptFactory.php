@@ -35,15 +35,15 @@ final class RiddleAttemptFactory extends PersistentObjectFactory
     {
         return [
             'isValid' => self::faker()->boolean(),
-            'startedAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
+            'startedAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('-6 months', 'now')),
             'treasureHuntAttempt' => TreasureHuntAttemptFactory::random(),
             'riddle' => self::faker()->randomElement([
                 QrCodeRiddleFactory::random(),
                 TextFieldRiddleFactory::random(),
                 MultipleChoiceRiddleFactory::random(),
             ]),
-            'answer' => self::faker()->sentence(8),
-            'solvingTime' => self::faker()->randomFloat(),
+            'answer' => self::faker()->word(),
+            'solvingTime' => self::faker()->randomFloat(2, 0, 300),
             'finishedAt' => null,
         ];
     }

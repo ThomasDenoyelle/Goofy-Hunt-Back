@@ -21,6 +21,7 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
     {
         $penality = self::faker()->randomNumber(1);
         $penality = $penality * 5 / 10;
+        $count = self::count();
 
         return [
             'address' => self::faker()->address(),
@@ -29,7 +30,7 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
             'penalityValue' => $penality,
             'postalCode' => self::faker()->numerify('#####'),
             'qrCodeValue' => self::faker()->text(),
-            'question' => 'Question QR CODE N°'.self::faker()->numerify('##'),
+            'question' => 'Question QR CODE N°'.($count + 1),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),
         ];
