@@ -10,7 +10,7 @@
         {% if is_granted('ROLE_ADMIN') or app.user.id == team.owner.id %}
         <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
             <input type="hidden" name="_token" value="{{ csrf_token('team_delete_' ~ team.id) }}">
-            <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 text-base-100">
+            <button type="submit" class="btn text-primary-content bg-red-400 btn-lg font-bold border border-red-400 rounded-xl hover:bg-red-400/80 transition">
                 SUPPRIMER
             </button>
         </form>
@@ -18,7 +18,7 @@
         {% if app.user in members %}
             <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
                 <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
-                <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 text-base-100">
+                <button type="submit" class="btn text-primary-content bg-red-400 btn-lg font-bold border border-red-400 rounded-xl hover:bg-red-400/80 transition">
                     QUITTER
                 </button>
             </form>
