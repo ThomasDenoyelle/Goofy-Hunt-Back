@@ -2,11 +2,15 @@
 
 namespace App\DataFixtures;
 
-use App\Factory\TeamFactory;
+use App\Factory\MultipleChoiceRiddleFactory;
+use App\Factory\QrCodeRiddleFactory;
+use App\Factory\TextFieldRiddleFactory;
 use App\Factory\TreasureHuntFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+
+use function Zenstruck\Foundry\faker;
 
 class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
 {
@@ -15,39 +19,12 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
         $file = __DIR__.'/data/hunt.json';
         $data = json_decode(file_get_contents($file, true), true);
 
-        $awesomeTeam = TeamFactory::createOne([
-            'name' => 'Awesome Team',
-        ]);
-
-        $betryTeam = TeamFactory::createOne([
-            'name' => 'Betry Eliott Team',
-        ]);
-
-        $goofyTeam = TeamFactory::createOne([
-            'name' => 'Les Goofys',
-        ]);
-
-        TreasureHuntFactory::createOne([
-            'title' => 'Crazy Hunt',
-            'description' => 'Une chasse pleine de défis et de découvertes.',
-            'createdBy' => $awesomeTeam,
-        ]);
-
-        TreasureHuntFactory::createOne([
-            'title' => 'Fantastic Hunt',
-            'description' => 'Une aventure étrange à travers la ville.',
-            'createdBy' => $betryTeam,
-        ]);
-
-        TreasureHuntFactory::createOne([
-            'title' => 'Hunt de Reims',
-            'description' => 'Une chasse complètement goofy dans les rues de Reims.',
-            'createdBy' => $goofyTeam,
-        ]);
-
-        TreasureHuntFactory::createSequence(
+        $hunts = TreasureHuntFactory::createSequence(
             $data
         );
+        foreach ($hunts as $hunt) {
+            $this->addRiddlesToHunt($hunt);
+        }
     }
 
     public function getDependencies(): array
@@ -55,5 +32,23 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
         return [
             TeamFixtures::class,
         ];
+    }
+
+    public static function addRiddlesToHunt(mixed $hunt): void
+    {
+        $order = [1, 2, 3];
+        $order = faker()->shuffle($order);
+        $qr = QrCodeRiddleFactory::createOne([
+            'orderNum' => array_pop($order),
+        ]);
+        $multiple = MultipleChoiceRiddleFactory::createOne([
+            'orderNum' => array_pop($order),
+        ]);
+        $text = TextFieldRiddleFactory::createOne([
+            'orderNum' => array_pop($order),
+        ]);
+        $hunt->addRiddle($qr)
+            ->addRiddle($multiple)
+            ->addRiddle($text);
     }
 }

@@ -18,27 +18,12 @@ class TeamFixtures extends Fixture implements DependentFixtureInterface
             'email' => 'thomas.denoyelle@example.com',
             'roles' => ['ROLE_USER'],
         ]);
-        $anthony = UserFactory::createOne([
-            'firstname' => 'Anthony',
-            'lastname' => 'Lor',
-            'email' => 'anthony.lor@example.com',
-            'roles' => ['ROLE_USER'],
-        ]);
 
         $userRandom = UserFactory::createOne();
 
         TeamFactory::createOne([
             'name' => 'Awesome Team',
             'owner' => $thomas,
-            'teamates' => [
-                $anthony,
-                $userRandom,
-            ],
-        ]);
-
-        TeamFactory::createOne([
-            'name' => 'Awesome Team',
-            'owner' => $anthony,
             'teamates' => [
                 $userRandom,
             ],
