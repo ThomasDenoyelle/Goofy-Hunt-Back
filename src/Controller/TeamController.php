@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Form\TeamType;
-use App\Repository\TeamRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +16,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class TeamController extends AbstractController
 {
     #[Route('/teams', name: 'app_team_list')]
-    public function index(TeamRepository $teamRepository, #[CurrentUser] User $currentUser): Response
+    public function index(): Response
     {
         return $this->render('team/list.html.twig');
     }
