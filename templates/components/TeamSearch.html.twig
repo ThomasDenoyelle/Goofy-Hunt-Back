@@ -51,7 +51,7 @@
                 placeholder="Cherchez une team ..."
             >
         </label>
-        <button class="btn" onclick="new_team_modal.showModal()">Créer une Team</button>
+        <button class="btn btn-primary border border-primary rounded-xl hover:bg-primary/80 transition mr-3 ml-3" onclick="new_team_modal.showModal()">Créer une Team</button>
         <dialog id="new_team_modal" class="modal">
             <div class="modal-box">
                 {{ render(controller('App\\Controller\\TeamController::new')) }}
