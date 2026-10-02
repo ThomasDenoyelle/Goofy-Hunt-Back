@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\TreasureHunt;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,7 +17,10 @@ class TreasureHuntRepository extends ServiceEntityRepository
         parent::__construct($registry, TreasureHunt::class);
     }
 
-    public function findAllUserHunts(int $userId): mixed
+    /**
+     * @return Query<int, TreasureHunt>
+     */
+    public function queryFindAllUserHunts(int $userId): Query
     {
         return $this->createQueryBuilder('h')
             ->leftJoin('h.createdBy', 't')->addSelect('t')
@@ -25,7 +29,19 @@ class TreasureHuntRepository extends ServiceEntityRepository
             ->andWhere(':userId IN(u.id)')
             ->setParameter('userId', $userId)
             ->getQuery()
-            ->getResult()
+        ;
+    }
+
+    /**
+     * @return Query<int, TreasureHunt>
+     */
+    public function queryFindAll(): Query
+    {
+        return $this->createQueryBuilder('h')
+            ->leftJoin('h.createdBy', 't')->addSelect('t')
+            ->leftJoin('t.teamates', 'u')->addSelect('u')
+            ->leftJoin('h.riddles', 'r')->addSelect('r')
+            ->getQuery()
         ;
     }
 
