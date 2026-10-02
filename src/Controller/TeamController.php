@@ -17,13 +17,10 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class TeamController extends AbstractController
 {
     #[Route('/teams', name: 'app_team_list')]
-    public function index(TeamRepository $teamRepository, #[CurrentUser] User $currentUser): Response
+    public function index(TeamRepository $teamRepository, #[CurrentUser] User $currentUser,): Response
     {
-        $CurrentUserTeamList = $teamRepository->findByUserMemberOf($currentUser);
 
-        return $this->render('team/list.html.twig', [
-            'current_user_team_list' => $CurrentUserTeamList,
-        ]);
+        return $this->render('team/list.html.twig');
     }
 
     #[Route('/team/{team}/show', name: 'app_team_show', requirements: ['team' => '\d+'])]
