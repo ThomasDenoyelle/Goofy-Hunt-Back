@@ -15,6 +15,14 @@
             </button>
         </form>
         {% endif %}
+        {% if app.user in members %}
+            <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
+                <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 text-base-100">
+                    QUITTER
+                </button>
+            </form>
+        {% endif %}
     </div>
 
 <div class="max-w-4xl mx-auto px-4 pb-12">
