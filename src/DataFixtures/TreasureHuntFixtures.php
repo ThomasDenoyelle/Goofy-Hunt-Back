@@ -12,6 +12,9 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
+        $file = __DIR__.'/data/hunt.json';
+        $data = json_decode(file_get_contents($file, true), true);
+
         $awesomeTeam = TeamFactory::createOne([
             'name' => 'Awesome Team',
         ]);
@@ -42,13 +45,8 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
             'createdBy' => $goofyTeam,
         ]);
 
-        TreasureHuntFactory::createMany(
-            30,
-            function (): array {
-                return [
-                    'createdBy' => TeamFactory::random(),
-                ];
-            }
+        TreasureHuntFactory::createSequence(
+            $data
         );
     }
 

@@ -24,11 +24,14 @@ final class MultipleChoiceRiddleFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $penality = self::faker()->randomNumber(1);
+        $penality = $penality * 5 / 10;
+
         return [
             'address' => self::faker()->address(),
             'city' => self::faker()->city(),
             'orderNum' => self::faker()->numberBetween(1, 10),
-            'penalityValue' => self::faker()->randomFloat(),
+            'penalityValue' => $penality,
             'postalCode' => self::faker()->numerify('#####'),
             'question' => 'Question QCM N°'.self::faker()->numerify('##'),
             'placeDescription' => self::faker()->paragraph(2),
