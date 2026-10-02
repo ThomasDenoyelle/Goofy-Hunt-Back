@@ -62,12 +62,12 @@ class Team
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
-    #[Groups(['team_read', 'team_write'])]
+    #[Groups(['team_read', 'team_write', 'treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private ?string $name = null;
 
     #[ORM\ManyToOne(inversedBy: 'ownedTeams')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['team_read', 'team_write'])]
+    #[Groups(['team_read', 'team_write', 'treasure_hunt_read'])]
     private ?User $owner = null;
 
     /**

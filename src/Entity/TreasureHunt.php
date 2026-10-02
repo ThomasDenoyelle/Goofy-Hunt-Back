@@ -65,28 +65,28 @@ class TreasureHunt
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['treasure_hunt_read', 'review_read', 'riddle_read'])]
+    #[Groups(['treasure_hunt_read', 'review_read', 'riddle_read', 'treasure_hunt_attempt_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'review_read', 'riddle_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'review_read', 'riddle_read', 'treasure_hunt_attempt_read'])]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'treasure_hunt_create'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'treasure_hunt_create', 'treasure_hunt_attempt_read'])]
     private ?string $description = null;
 
     #[ORM\ManyToOne(inversedBy: 'treasureHunts')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['treasure_hunt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private ?Team $createdBy = null;
 
     /**
      * @var Collection<int, Review>
      */
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'treasureHunts', orphanRemoval: true)]
-    #[Groups(['treasure_hunt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private Collection $reviews;
 
     /**
@@ -100,7 +100,7 @@ class TreasureHunt
      * @var Collection<int, Riddle>
      */
     #[ORM\OneToMany(targetEntity: Riddle::class, mappedBy: 'treasureHunt', orphanRemoval: true)]
-    #[Groups(['treasure_hunt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private Collection $riddles;
 
     public function __construct()
