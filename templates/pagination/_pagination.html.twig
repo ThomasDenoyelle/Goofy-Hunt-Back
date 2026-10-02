@@ -1,54 +1,33 @@
-{% set pagination = userList.getPaginationData() %}
-
+{% set pagination = list.getPaginationData() %}
 {% if pagination.pageCount > 1 %}
     <div class="join shadow-sm">
         {% if pagination.current > 1 %}
-            <button
-                type="button"
-                class="join-item btn btn-sm btn-outline border-base-300"
-                data-action="live#action"
-                data-live-action-param="prevent|changePage"
-                data-live-page-param="{{ pagination.previous }}"
-            >
-                «
-            </button>
+            <a href="{{ path(app.request.attributes.get('_route'), app.request.query.all|merge({page: pagination.previous})) }}" class="join-item btn btn-sm btn-outline border-base-300">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
         {% else %}
-            <button type="button" class="join-item btn btn-sm btn-disabled" disabled>
-                «
+            <button class="join-item btn btn-sm btn-disabled" disabled>
+                <i class="fa-solid fa-chevron-left"></i>
             </button>
         {% endif %}
 
         {% for page in pagination.startPage..pagination.endPage %}
             {% if page == pagination.current %}
-                <button type="button" class="join-item btn btn-sm btn-secondary font-bold">
-                    {{ page }}
-                </button>
+                <button class="join-item btn btn-sm btn-secondary font-bold">{{ page }}</button>
             {% else %}
-                <button
-                    type="button"
-                    class="join-item btn btn-sm btn-outline border-base-300"
-                    data-action="live#action"
-                    data-live-action-param="prevent|changePage"
-                    data-live-page-param="{{ page }}"
-                >
+                <a href="{{ path(app.request.attributes.get('_route'), app.request.query.all|merge({page: page})) }}" class="join-item btn btn-sm btn-outline border-base-300">
                     {{ page }}
-                </button>
+                </a>
             {% endif %}
         {% endfor %}
 
         {% if pagination.current < pagination.pageCount %}
-            <button
-                type="button"
-                class="join-item btn btn-sm btn-outline border-base-300"
-                data-action="live#action"
-                data-live-action-param="prevent|changePage"
-                data-live-page-param="{{ pagination.next }}"
-            >
-                »
-            </button>
+            <a href="{{ path(app.request.attributes.get('_route'), app.request.query.all|merge({page: pagination.next})) }}" class="join-item btn btn-sm btn-outline border-base-300">
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
         {% else %}
-            <button type="button" class="join-item btn btn-sm btn-disabled" disabled>
-                »
+            <button class="join-item btn btn-sm btn-disabled" disabled>
+                <i class="fa-solid fa-chevron-right"></i>
             </button>
         {% endif %}
     </div>
