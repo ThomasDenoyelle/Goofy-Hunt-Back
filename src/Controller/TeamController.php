@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Team;
 use App\Entity\User;
+use App\Form\TeamType;
 use App\Repository\TeamRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -36,6 +37,24 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    #[Route('/team/new', name: 'app_team_new', requirements: ['team' => '\d+'])]
+    public function new(EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $team = new Team();
+        $form = $this->createForm(TeamType::class, $team);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($team);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_team_show', ['id' => $team->getId()]);
+        }
+
+        return $this->render('team/new.html.twig', [
+            'form' => $form,
+        ]);
+    }
     #[Route('/team/{team}/delete', name: 'app_team_delete', requirements: ['team' => '\d+'])]
     public function delete(
         ?Team $team,
