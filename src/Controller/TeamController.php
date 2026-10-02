@@ -41,6 +41,7 @@ final class TeamController extends AbstractController
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $team->setOwner($this->getUser());
             $entityManager->persist($team);
             $entityManager->flush();
 
