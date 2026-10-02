@@ -16,6 +16,20 @@ class RiddleRepository extends ServiceEntityRepository
         parent::__construct($registry, Riddle::class);
     }
 
+    /**
+     * @return Riddle[] Returns an array of Riddle objects
+     */
+    public function findInOrderForOneHunt(int $treasureHuntId): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.treasureHunt = :id')
+            ->setParameter('id', $treasureHuntId)
+            ->orderBy('r.orderNum', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
     //    /**
     //     * @return Riddle[] Returns an array of Riddle objects
     //     */
