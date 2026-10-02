@@ -17,9 +17,8 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class TeamController extends AbstractController
 {
     #[Route('/teams', name: 'app_team_list')]
-    public function index(TeamRepository $teamRepository, #[CurrentUser] User $currentUser,): Response
+    public function index(TeamRepository $teamRepository, #[CurrentUser] User $currentUser): Response
     {
-
         return $this->render('team/list.html.twig');
     }
 
@@ -34,7 +33,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
-    #[Route('/team/new', name: 'app_team_new', requirements: ['team' => '\d+'])]
+    #[Route('/team/new', name: 'app_team_new')]
     public function new(EntityManagerInterface $entityManager, Request $request): Response
     {
         $team = new Team();
