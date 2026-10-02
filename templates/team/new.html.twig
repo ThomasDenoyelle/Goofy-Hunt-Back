@@ -1,1 +1,10 @@
-{{ form(form) }}
+{{ form_start(form, {action: path('app_team_new')}) }}
+<h1>Créer votre Team</h1>
+{{ form_errors(form) }}
+{{ form_label(form.name) }}
+{{ form_widget(form.name) }}
+<input type="submit" value="Créer"/>
+{{ form_end(form) }}
+<form method="dialog">
+    <button class="btn">Annuler</button>
+</form>
