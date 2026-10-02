@@ -2,11 +2,8 @@
 
 namespace App\Story;
 
-use App\Factory\ChoiceFactory;
-use App\Factory\MultipleChoiceRiddleFactory;
-use App\Factory\QrCodeRiddleFactory;
+use App\DataFixtures\TreasureHuntFixtures;
 use App\Factory\TeamFactory;
-use App\Factory\TextFieldRiddleFactory;
 use App\Factory\TreasureHuntFactory;
 use App\Factory\UserFactory;
 use Zenstruck\Foundry\Story;
@@ -65,74 +62,8 @@ final class TestUserStory extends Story
             'description' => 'Une chasse pleine de défis et de découvertes. test 3',
             'createdBy' => $testTeam2,
         ]);
-
-        MultipleChoiceRiddleFactory::createOne([
-            'question' => 'What is the capital of France?',
-            'treasureHunt' => $hunt1,
-        ]);
-        ChoiceFactory::createOne([
-            'label' => 'Paris',
-            'isTrue' => true,
-            'riddle' => MultipleChoiceRiddleFactory::last(),
-        ]);
-        ChoiceFactory::createOne([
-            'label' => 'London',
-            'isTrue' => false,
-            'riddle' => MultipleChoiceRiddleFactory::last(),
-        ]);
-        ChoiceFactory::createOne([
-            'label' => 'Berlin',
-            'isTrue' => false,
-            'riddle' => MultipleChoiceRiddleFactory::last(),
-        ]);
-        MultipleChoiceRiddleFactory::createOne([
-            'question' => 'What is the capital of Spain?',
-            'treasureHunt' => $hunt2,
-        ]);
-        ChoiceFactory::createOne([
-            'label' => 'Madrid',
-            'isTrue' => true,
-            'riddle' => MultipleChoiceRiddleFactory::last(),
-        ]);
-        ChoiceFactory::createOne([
-            'label' => 'Barcelona',
-            'isTrue' => false,
-            'riddle' => MultipleChoiceRiddleFactory::last(),
-        ]);
-        ChoiceFactory::createOne([
-            'label' => 'Seville',
-            'isTrue' => false,
-            'riddle' => MultipleChoiceRiddleFactory::last(),
-        ]);
-        QrCodeRiddleFactory::createOne([
-            'question' => 'Scan this QR code to find the answer.',
-            'qrCodeValue' => 'QR Code Answer',
-            'treasureHunt' => $hunt1,
-        ]);
-        QrCodeRiddleFactory::createOne([
-            'question' => 'Scan this QR code to find the answer.',
-            'qrCodeValue' => 'QR Code Answer',
-            'treasureHunt' => $hunt2,
-        ]);
-        QrCodeRiddleFactory::createOne([
-            'question' => 'Scan this QR code to find the answer.',
-            'qrCodeValue' => 'QR Code Answer',
-            'treasureHunt' => $hunt3,
-        ]);
-        TextFieldRiddleFactory::createOne([
-            'question' => 'What is the capital of Italy?',
-            'answer' => 'Rome',
-            'treasureHunt' => $hunt1,
-        ]);
-        TextFieldRiddleFactory::createOne([
-            'question' => 'What is the capital of Portugal?',
-            'answer' => 'Lisbon',
-            'treasureHunt' => $hunt2,
-        ]);
-        TextFieldRiddleFactory::createOne([
-            'question' => 'What is the capital of Greece?',
-            'answer' => 'Athens',
-            'treasureHunt' => $hunt3,
-        ]);
+        TreasureHuntFixtures::addRiddlesToHunt($hunt1);
+        TreasureHuntFixtures::addRiddlesToHunt($hunt2);
+        TreasureHuntFixtures::addRiddlesToHunt($hunt3);
     }
 }
