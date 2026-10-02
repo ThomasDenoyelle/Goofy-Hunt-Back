@@ -29,12 +29,12 @@ final class MultipleChoiceRiddleFactory extends PersistentObjectFactory
         $count = self::count();
 
         return [
-            'address' => self::faker()->address(),
+            'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
             'orderNum' => self::faker()->numberBetween(1, 10),
             'penalityValue' => $penality,
-            'postalCode' => self::faker()->numerify('#####'),
             'question' => 'Question QCM N°'.($count + 1),
+            'postalCode' => self::faker()->postcode(),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),
         ];
