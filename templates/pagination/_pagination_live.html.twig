@@ -1,0 +1,55 @@
+{% set pagination = list.getPaginationData() %}
+
+{% if pagination.pageCount > 1 %}
+    <div class="join shadow-sm">
+        {% if pagination.current > 1 %}
+            <button
+                type="button"
+                class="join-item btn btn-sm btn-outline border-base-300"
+                data-action="live#action"
+                data-live-action-param="prevent|changePage"
+                data-live-page-param="{{ pagination.previous }}"
+            >
+                «
+            </button>
+        {% else %}
+            <button type="button" class="join-item btn btn-sm btn-disabled" disabled>
+                «
+            </button>
+        {% endif %}
+
+        {% for page in pagination.startPage..pagination.endPage %}
+            {% if page == pagination.current %}
+                <button type="button" class="join-item btn btn-sm btn-secondary font-bold">
+                    {{ page }}
+                </button>
+            {% else %}
+                <button
+                    type="button"
+                    class="join-item btn btn-sm btn-outline border-base-300"
+                    data-action="live#action"
+                    data-live-action-param="prevent|changePage"
+                    data-live-page-param="{{ page }}"
+                >
+                    {{ page }}
+                </button>
+            {% endif %}
+        {% endfor %}
+
+        {% if pagination.current < pagination.pageCount %}
+            <button
+                type="button"
+                class="join-item btn btn-sm btn-outline border-base-300"
+                data-action="live#action"
+                data-live-action-param="prevent|changePage"
+                data-live-page-param="{{ pagination.next }}"
+            >
+                »
+            </button>
+        {% else %}
+            <button type="button" class="join-item btn btn-sm btn-disabled" disabled>
+                »
+            </button>
+        {% endif %}
+    </div>
+{% endif %}
