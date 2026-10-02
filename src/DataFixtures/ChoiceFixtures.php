@@ -30,7 +30,7 @@ class ChoiceFixtures extends Fixture implements DependentFixtureInterface
     public function getDependencies(): array
     {
         return [
-            MultipleChoiceRiddleFixtures::class,
+            TreasureHuntFixtures::class,
         ];
     }
 }

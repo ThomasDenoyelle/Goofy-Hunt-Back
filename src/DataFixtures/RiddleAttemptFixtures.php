@@ -18,7 +18,6 @@ class RiddleAttemptFixtures extends Fixture implements DependentFixtureInterface
     {
         return [
             TreasureHuntAttemptFixtures::class,
-            RiddleFixtures::class,
         ];
     }
 }
