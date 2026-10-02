@@ -75,4 +75,28 @@ final class TeamController extends AbstractController
 
         return $this->redirectToRoute('app_team_list');
     }
+
+    #[Route('/team/{team}/quit', name: 'app_team_quit', requirements: ['team' => '\d+'])]
+    public function quit(
+        ?Team $team,
+        EntityManagerInterface $entityManager,
+        Request $request,
+        #[CurrentUser] User $currentUser,
+    ): Response {
+        if (!$team) {
+            throw $this->createNotFoundException('Team not found');
+        }
+
+        if (!in_array($currentUser, $team->getTeamates()->toArray())) {
+            throw $this->createAccessDeniedException("You're not in this team");
+        }
+        if ($this->isCsrfTokenValid('team_quit_'.$team->getId().'_'.$currentUser->getId(), (string) $request->request->get('_token'))) {
+            $team->removeTeamate($currentUser);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Team quitté avec succès.');
+        }
+
+        return $this->redirectToRoute('app_team_list');
+    }
 }
