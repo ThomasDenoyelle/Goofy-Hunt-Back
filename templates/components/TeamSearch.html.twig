@@ -53,7 +53,7 @@
         </label>
         <button class="btn btn-primary border border-primary rounded-xl hover:bg-primary/80 transition mr-3 ml-3" onclick="new_team_modal.showModal()">Créer une Team</button>
         <dialog id="new_team_modal" class="modal">
-            <div class="modal-box">
+            <div class="modal-box rounded-xl px-3">
                 {{ render(controller('App\\Controller\\TeamController::new')) }}
             </div>
         </dialog>
