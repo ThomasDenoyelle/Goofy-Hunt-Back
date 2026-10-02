@@ -71,4 +71,17 @@ class TeamRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return Team[]
+     */
+    public function findByUserOwnerOf(User $user): array
+    {
+        return $this->createQueryBuilder('t')
+            ->innerJoin('t.owner', 'u')
+            ->andWhere('u.id = :id')
+            ->setParameter('id', $user->getId())
+            ->getQuery()
+            ->getResult();
+    }
 }
