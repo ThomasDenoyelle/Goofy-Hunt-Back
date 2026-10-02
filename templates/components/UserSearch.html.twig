@@ -50,7 +50,7 @@
             </ul>
 
             <div class="p-4 border-t border-base-200 flex justify-center">
-                {{ include('pagination/_pagination.html.twig', {userList: this.users}, with_context: false) }}
+                {{ include('pagination/_pagination_live.html.twig', {list: this.users}, with_context: false) }}
             </div>
 
         </div>

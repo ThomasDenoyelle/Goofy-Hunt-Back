@@ -11,25 +11,33 @@ use App\Entity\User;
 use App\Form\TreasureHuntType;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class TreasureHuntController extends AbstractController
 {
     #[Route('/treasure_hunt', name: 'app_treasure_hunt')]
-    public function index(TreasureHuntRepository $treasureHuntRepository, #[CurrentUser] User $user): Response
+    public function index(TreasureHuntRepository $treasureHuntRepository, #[CurrentUser] User $user, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
     {
-        $treasureHunts = $treasureHuntRepository->findAllUserHunts($user->getId());
+        $treasureHunts = $treasureHuntRepository->queryFindAllUserHunts($user->getId());
         if ($this->isGranted('ROLE_ADMIN')) {
-            $treasureHunts = $treasureHuntRepository->findAll();
+            $treasureHunts = $treasureHuntRepository->queryFindAll();
         }
 
+        $pagination = $paginator->paginate(
+            $treasureHunts,
+            $page,
+            10
+        );
+
         return $this->render('treasure_hunt/index.html.twig', [
-            'treasureHunts' => $treasureHunts,
+            'treasureHunts' => $pagination,
         ]);
     }
 

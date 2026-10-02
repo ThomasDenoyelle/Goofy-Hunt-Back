@@ -45,5 +45,9 @@
             </li>
             {% endfor %}
         </ul>
+
+        <div class="p-4 border-t border-base-200 flex justify-center">
+            {{ include('pagination/_pagination.html.twig', {list: treasureHunts}, with_context: false) }}
+        </div>
     </div>
 {% endblock %}
