@@ -1,0 +1,39 @@
+<div data-controller="riddle" data-riddle-items-value="{{ initial_riddles|default('[]') }}">
+    {{ form_start(form, {attr: {class: 'px-3'}}) }}
+    <div class="w-full bg-base-200 border-b border-base-300 py-4 px-4 sm:px-8 mb-4 shadow-sm">
+        <h1 class="font-extrabold tracking-tight text-base-content text-center mb-2">
+            {{ form_widget(form.title, {attr: {class: 'input input-ghost text-3xl text-center w-full max-w-xl', placeholder: 'Titre de la Goofy Hunt'}}) }}
+        </h1>
+
+        <div class="text-base-content text-center mb-3">
+            {{ form_widget(form.description, {attr: {class: 'textarea textarea-secondary w-full max-w-2xl', placeholder: 'Description', rows: '2'}}) }}
+        </div>
+        <div data-controller="team-modal">
+            <div class="flex justify-center mt-1 mb-2">
+                <button type="button" class="btn btn-outline btn-secondary btn-sm" onclick="team_modal.showModal()">
+                    <i class="fa-solid fa-users"></i>
+                    <span id="team_button_text" data-team-modal-target="buttonText">Choisir l'équipe organisatrice</span>
+                </button>
+            </div>
+            {{ include('treasure_hunt/_team_modal.html.twig') }}
+        </div>
+    </div>
+
+    {{ include('enigma/_dynamic_list.html.twig') }}
+
+    <div class="flex justify-center mt-8 mb-4 gap-6">
+        {% if app.request.attributes.get('_route') == 'app_treasure_hunt_edit' %}
+            <button type="button" class="btn btn-error text-primary-content  btn-lg text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform" onclick="delete_modal_{{ hunt.id }}.showModal()">
+                <i class="fa-solid fa-trash"></i> Supprimer
+            </button>
+        {% endif %}
+        <button type="submit" class="btn btn-success text-primary-content btn-lg font-black text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform">
+            <i class="fa-solid fa-flag-checkered mr-2"></i> Valider
+        </button>
+    </div>
+    {{ form_end(form) }}
+    {{ include('enigma/_modal_form.html.twig') }}
+    {% if app.request.attributes.get('_route') == 'app_treasure_hunt_edit' %}
+        {{ include('treasure_hunt/_delete_modal.html.twig') }}
+    {% endif %}
+</div>

@@ -99,7 +99,7 @@ class TreasureHunt
     /**
      * @var Collection<int, Riddle>
      */
-    #[ORM\OneToMany(targetEntity: Riddle::class, mappedBy: 'treasureHunt', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Riddle::class, mappedBy: 'treasureHunt', cascade: ['persist'], orphanRemoval: true)]
     #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private Collection $riddles;
 

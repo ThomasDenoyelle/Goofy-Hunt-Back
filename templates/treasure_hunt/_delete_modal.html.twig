@@ -1,0 +1,29 @@
+<dialog id="delete_modal_{{ hunt.id }}" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box bg-base-100 border-2 border-error rounded-3xl">
+        <h3 class="font-bold text-2xl text-error uppercase">
+            <i class="fa-solid fa-triangle-exclamation mr-2"></i> Supprimer la chasse ?
+        </h3>
+
+        <p class="py-4 text-base-content/80">
+            Êtes-vous sûr de vouloir supprimer la Goofy Hunt <strong>"{{ hunt.title }}"</strong> ?
+            Cette action supprimera également toutes les énigmes associées et est irréversible.
+        </p>
+
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-ghost rounded-xl">Annuler</button>
+            </form>
+
+            <form method="post" action="{{ path('app_treasure_hunt_delete', {id: hunt.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ hunt.id) }}">
+                <button type="submit" class="btn btn-error text-error-content font-bold px-6 rounded-xl shadow-md hover:scale-105 transition-transform">
+                    Confirmer la suppression
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <form method="dialog" class="modal-backdrop">
+        <button>Fermer</button>
+    </form>
+</dialog>

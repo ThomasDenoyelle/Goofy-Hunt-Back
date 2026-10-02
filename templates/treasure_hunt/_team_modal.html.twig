@@ -1,0 +1,34 @@
+<dialog id="team_modal" class="modal" data-team-modal-target="modal">
+    <div class="modal-box">
+        <h3 class="font-bold text-2xl text-primary font-title mb-2">
+            <i class="fa-solid fa-users mr-2"></i> À quelle équipe ?
+        </h3>
+        <p class="text-base-content/80 mb-6">Sélectionnez l'équipe qui organise cette Goofy Hunt.</p>
+
+        <div class="text-error text-sm mb-4">{{ form_errors(form.createdBy) }}</div>
+
+        <div class="form-control space-y-3 max-h-60 overflow-y-auto pr-2">
+            {% for child in form.createdBy %}
+                <label class="label cursor-pointer justify-start gap-4 bg-base-200 p-4 rounded-xl border-2 border-transparent hover:border-primary transition-all">
+                    {{ form_widget(child, {attr: {
+                        class: 'radio radio-primary',
+                        'data-team-modal-target': 'radio',
+                        'data-action': 'change->team-modal#updateName',
+                    }}) }}
+                    <span class="label-text font-bold text-lg team-name">{{ form_label(child) }}</span>
+                </label>
+            {% else %}
+                <div class="alert alert-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Vous devez d'abord rejoindre ou créer une équipe.</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="modal-action mt-6">
+            <button type="button" class="btn btn-primary w-full" onclick="this.closest('dialog').close()">
+                Confirmer et continuer
+            </button>
+        </div>
+    </div>
+</dialog>
