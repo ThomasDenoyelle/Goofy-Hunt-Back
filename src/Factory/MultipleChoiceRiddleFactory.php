@@ -26,6 +26,7 @@ final class MultipleChoiceRiddleFactory extends PersistentObjectFactory
     {
         $penality = self::faker()->randomNumber(1);
         $penality = $penality * 5 / 10;
+        $count = self::count();
 
         return [
             'address' => self::faker()->address(),
@@ -33,7 +34,7 @@ final class MultipleChoiceRiddleFactory extends PersistentObjectFactory
             'orderNum' => self::faker()->numberBetween(1, 10),
             'penalityValue' => $penality,
             'postalCode' => self::faker()->numerify('#####'),
-            'question' => 'Question QCM N°'.self::faker()->unique()->numerify('##'),
+            'question' => 'Question QCM N°'.($count + 1),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),
         ];
