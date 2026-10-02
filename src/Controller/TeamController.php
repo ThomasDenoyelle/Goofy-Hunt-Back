@@ -45,13 +45,14 @@ final class TeamController extends AbstractController
             $entityManager->persist($team);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_team_show', ['id' => $team->getId()]);
+            return $this->redirectToRoute('app_team_show', ['team' => $team->getId()]);
         }
 
         return $this->render('team/new.html.twig', [
             'form' => $form,
         ]);
     }
+
     #[Route('/team/{team}/delete', name: 'app_team_delete', requirements: ['team' => '\d+'])]
     public function delete(
         ?Team $team,
