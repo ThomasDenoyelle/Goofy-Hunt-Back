@@ -12,7 +12,7 @@
         <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300 gap-6 p-6">
             <li class="p-4 pb-2">
                 <div class="flex justify-between items-center">
-                    <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Liste des Goofy Hunts ({{ treasureHunts|length }})</span>
+                    <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Liste des Goofy Hunts ({{ treasureHunts.getTotalItemCount() }})</span>
                     <a href="{{ path('app_treasure_hunt_new') }}" class="btn btn-secondary gap-3">
                         <i class="fa-solid fa-plus"></i>
                         Créer une Goofy Hunt

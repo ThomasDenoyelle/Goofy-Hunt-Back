@@ -29,7 +29,7 @@ final class UserController extends AbstractController
         $pagination = $paginator->paginate(
             $userList,
             $page,
-            8
+            10
         );
 
         return $this->render('user/list.html.twig', [
