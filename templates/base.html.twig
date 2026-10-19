@@ -111,5 +111,15 @@
         {# Flashbag End #}
 
         {% block body %}{% endblock %}
+
+        <script>
+            setTimeout(() => {
+                const flashMessages = document.querySelectorAll('.flash-message');
+                flashMessages.forEach((message) => {
+                    message.remove();
+                });
+            }, 5000);
+        </script>
+
     </body>
 </html>
