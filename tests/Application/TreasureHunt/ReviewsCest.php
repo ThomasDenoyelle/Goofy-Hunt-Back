@@ -8,6 +8,7 @@ use App\Entity\Review;
 use App\Entity\Team;
 use App\Entity\TreasureHunt;
 use App\Entity\User;
+use App\Factory\ReviewFactory;
 use App\Factory\TeamFactory;
 use App\Factory\TreasureHuntFactory;
 use App\Factory\UserFactory;
@@ -61,5 +62,45 @@ final class ReviewsCest
         $I->click('button:has(.fa-comment)');
         $I->see('Avis pour « '.$treasureHunt->getTitle().' »');
         $I->see('Aucun avis déposé pour le moment.');
+    }
+
+    public function showTreasureHuntWithTwoReviews(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'email' => 'user@user.com',
+            'password' => $plainPassword,
+        ]);
+
+        $team = TeamFactory::createOne([
+            'name' => 'Team Test',
+            'teamates' => [$user],
+        ]);
+
+        $treasureHunt = TreasureHuntFactory::createOne([
+            'title' => 'Treasure Hunt',
+            'createdBy' => $team,
+        ]);
+
+        ReviewFactory::createMany(2, [
+            'treasureHunts' => $treasureHunt,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->seeResponseCodeIs(200);
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_treasure_hunt');
+        $I->seeResponseCodeIs(200);
+
+        $I->see('Treasure Hunt');
+        $I->click('button:has(.fa-comment)');
+        $I->see('Avis pour « '.$treasureHunt->getTitle().' »');
+        $I->dontSee('Aucun avis déposé pour le moment.');
+        $I->seeNumberOfElements('div.card', 2);
     }
 }
