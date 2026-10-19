@@ -38,8 +38,17 @@ final class TreasureHuntController extends AbstractController
         );
 
         $reviewForms = [];
+        $editReviewForms = [];
+
         foreach ($treasureHunts as $hunt) {
             $reviewForms[$hunt->getId()] = $this->createForm(ReviewType::class)->createView();
+
+            foreach ($hunt->getReviews() as $review) {
+                if ($review->getReviewer() === $user) {
+                    $editReviewForms[$hunt->getId()] = $this->createForm(ReviewType::class, $review)->createView();
+                    break;
+                }
+            }
         }
 
         return $this->render('treasure_hunt/index.html.twig', [
