@@ -25,7 +25,7 @@
         {% endif %}
         <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
     </head>
-    <body>
+    <body class="flex flex-col min-h-screen">
         {# Navbar Start #}
         {% if app.user %}
         <div class="navbar bg-primary shadow-sm p-3 sticky top-0 z-50">
@@ -112,6 +112,16 @@
         {# Flashbag End #}
 
         {% block body %}{% endblock %}
+
+        {# Footer Start #}
+        <footer class="bg-primary text-base-100 py-3 sm:py-4 mt-auto">
+            <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-bold text-sm sm:text-base font-body tracking-wide">
+                <a href="{{ path('app_faq') }}" class="hover:underline hover:opacity-80 transition-all">FAQ</a>
+                <a href="#" class="hover:underline hover:opacity-80 transition-all">RGP</a>
+                <span>DROIT © 2026 GOOFY HUNT Français</span>
+            </div>
+        </footer>
+        {# Footer End #}
 
         <script>
             setTimeout(() => {
