@@ -63,4 +63,39 @@ final class CRUDCest
         $I->seeCurrentRouteIs('app_treasure_hunt');
         $I->see('Nouveau Titre');
     }
+
+    public function deleteTresureHunt(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'email' => 'user@user.com',
+            'password' => $plainPassword,
+        ]);
+
+        $team = TeamFactory::createOne([
+            'name' => 'Team Test',
+            'teamates' => [$user],
+        ]);
+
+        TreasureHuntFactory::createOne([
+            'title' => 'Treasure Hunt',
+            'createdBy' => $team,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->seeResponseCodeIs(200);
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_treasure_hunt');
+        $I->seeResponseCodeIs(200);
+        $I->click('button:has(.fa-trash)');
+
+        $I->click('Confirmer la suppression');
+        $I->seeCurrentRouteIs('app_treasure_hunt');
+        $I->dontSee('Treasure Hunt');
+    }
 }
