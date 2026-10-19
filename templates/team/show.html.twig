@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ team.name }}{% endblock %}
+
+{% block body %}
+    <div class="w-full bg-base-200 border-b border-base-300 py-8 px-4 sm:px-8 mb-8 shadow-sm">
+        <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center">
+            {{ team.name|upper }}
+        </h1>
+    </div>
+
+<div class="max-w-4xl mx-auto px-4 pb-12">
+    {% if is_granted('ROLE_ADMIN') or app.user.id == team.owner.id %}
+        <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('team_delete_' ~ team.id) }}">
+            <button type="submit" class="btn text-primary-content bg-red-400 font-bold border border-red-400 rounded-xl hover:bg-red-400/80 mb-1 transition">
+                SUPPRIMER
+            </button>
+        </form>
+    {% endif %}
+    {% if app.user in members %}
+        <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
+            <button type="submit" class="btn text-primary-content bg-red-400  font-bold border border-red-400 rounded-xl hover:bg-red-400/80 mb-1 transition">
+                QUITTER
+            </button>
+        </form>
+    {% endif %}
+    <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
+        <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
+            Propriétaire
+        </li>
+        <li class="list-row hover:bg-base-200/50 transition-colors items-center">
+            <div>
+                <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ team.owner.firstname }} {{ team.owner.lastname }}" src="{{ team.owner.avatarName ? vich_uploader_asset(team.owner, 'avatarFile') : asset('img/default_avatar.png') }}" />
+            </div>
+            <div class="flex-1 font-bold text-base-content flex items-center gap-2">
+                {{ team.owner.firstname }} {{ team.owner.lastname|upper }}
+            </div>
+            <a
+                href="{{ path('app_user_show', {user: team.owner.id}) }}"
+                class="btn btn-primary btn-sm border border-primary rounded-xl hover:bg-primary/80 transition"
+            >
+                Voir le profil
+            </a>
+        </li>
+        <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
+            Membres ({{ members|length }})
+        </li>
+        {% for user in members %}
+            <li class="list-row hover:bg-base-200/50 transition-colors items-center">
+                <div>
+                    <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                </div>
+                <div class="flex-1 font-bold text-base-content flex items-center gap-2">
+                    {{ user.firstname }} {{ user.lastname|upper }}
+                </div>
+                <a
+                    href="{{ path('app_user_show', {user: user.id}) }}"
+                    class="btn btn-primary btn-sm border border-primary rounded-xl hover:bg-primary/80 transition"
+                >
+                    Voir le profil
+                </a>
+            </li>
+        {% else %}
+            <li class="p-6 text-center text-sm opacity-60">
+                Aucun membre trouvé.
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Team;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -40,4 +41,51 @@ class TeamRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    /**
+     * @return Team[]
+     */
+    public function teamSearch(string $query): array
+    {
+        if (!$query) {
+            return $this->findAll();
+        }
+
+        return $this->createQueryBuilder('t')
+            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
+            ->setParameter('name', '%'.$query.'%')
+            ->orderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * @return Team[]
+     */
+    public function userTeamSearch(string $query, User $user): array
+    {
+        // Teams where user is owner
+        $ownedTeams = $this->createQueryBuilder('t')
+            ->innerJoin('t.owner', 'u')
+            ->andWhere('u.id = :id')
+            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
+            ->setParameter('name', '%'.$query.'%')
+            ->setParameter('id', $user->getId())
+            ->orderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        // Teams where user is member
+        $teamsMemberOf = $this->createQueryBuilder('t')
+            ->innerJoin('t.teamates', 'u')
+            ->andWhere('u.id = :id')
+            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
+            ->setParameter('name', '%'.$query.'%')
+            ->setParameter('id', $user->getId())
+            ->orderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return array_merge($ownedTeams, $teamsMemberOf);
+    }
 }

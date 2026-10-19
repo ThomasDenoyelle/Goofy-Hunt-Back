@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Team;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
@@ -82,4 +83,32 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    /**
+     * @param Team $team
+     * @return User[]
+     */
+    public function findByIsMemberOfTeam(Team $team): array
+    {
+        return $this->createQueryBuilder('u')
+            ->innerJoin('u.teams', 't')
+            ->andWhere('t.id = :id')
+            ->setParameter('id', $team->getId())
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * @param Team $team
+     * @return User[]
+     */
+    public function findByIsOwnerOfTeam(Team $team): array
+    {
+        return $this->createQueryBuilder('u')
+            ->innerJoin('u.ownedTeams', 't')
+            ->andWhere('t.id = :id')
+            ->setParameter('id', $team->getId())
+            ->getQuery()
+            ->getResult();
+    }
 }
