@@ -88,4 +88,31 @@ final class CRUDCest
         $I->seeElement('input', ['value' => 'Smith']);
         $I->seeElement('input', ['value' => 'jane@smith.com']);
     }
+
+    public function deleteUser(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'firstname' => 'John',
+            'lastname' => 'Doe',
+            'email' => 'john@doe.com',
+            'password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_user_me');
+        $I->seeResponseCodeIs(200);
+
+        $I->see('SUPPRIMER', 'button.btn-error');
+        $I->submitForm(sprintf('form[action$="/user/%d/delete"]', $user->getId()), []);
+        $I->seeResponseCodeIs(200);
+
+        $I->seeCurrentRouteIs('app_login');
+    }
 }
