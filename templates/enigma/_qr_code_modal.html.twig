@@ -1,0 +1,22 @@
+<dialog class="modal" data-riddle-target="qrViewModal">
+    <div class="modal-box bg-base-100 border-4 border-secondary rounded-3xl shadow-xl max-w-sm text-center p-6">
+        <h3 class="font-black text-2xl uppercase text-base-content mb-2" data-riddle-target="qrViewTitle">
+            QR Code
+        </h3>
+        <div class="flex justify-center bg-white p-4 rounded-2xl border-2 border-base-200 mb-6">
+            <canvas data-riddle-target="qrViewCanvas"></canvas>
+        </div>
+
+        <div class="flex justify-center gap-3">
+            <a data-riddle-target="qrDownloadBtn" download="qrcode-enigme.png" class="btn btn-secondary rounded-xl font-bold flex-1">
+                <i class="fa-solid fa-download mr-1"></i> Télécharger
+            </a>
+            <button type="button" class="btn btn-ghost rounded-xl" onclick="this.closest('dialog').close()">
+                Fermer
+            </button>
+        </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+        <button>Fermer</button>
+    </form>
+</dialog>

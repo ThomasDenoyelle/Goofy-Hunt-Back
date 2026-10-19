@@ -46,6 +46,28 @@
                             <i class="fa-solid fa-plus"></i> Ajouter une réponse
                         </button>
                     </div>
+
+                    <div class="qr_block hidden space-y-4">
+                        <div>
+                            <label for="riddle_qr_value" class="block text-lg font-bold text-secondary mb-1">Valeur / Code du QR Code</label>
+                            <div class="flex gap-2">
+                                <input type="hidden" id="riddle_qr_value" data-riddle-target="qrInput">
+                                <button
+                                    type="button"
+                                    data-action="click->riddle#regenerateQrValue"
+                                    class="btn btn-secondary rounded-xl px-4"
+                                    title="Générer un code aléatoire"
+                                >
+                                    <i class="fa-solid fa-dice"></i> Générer un QR code
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center bg-base-100 p-4 rounded-2xl border border-base-300 shadow-inner">
+                            <span class="text-xs font-bold uppercase opacity-60 mb-2">Aperçu en direct</span>
+                            <canvas data-riddle-target="qrCanvas" class="rounded-lg shadow-sm"></canvas>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
@@ -85,3 +107,5 @@
         <button>Fermer</button>
     </form>
 </dialog>
+
+{{ include('enigma/_qr_code_modal.html.twig') }}
