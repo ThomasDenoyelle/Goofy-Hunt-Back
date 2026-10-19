@@ -19,7 +19,7 @@
                 </button>
             </form>
         {% elseif app.user in members %}
-            <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
+            <form method="post" id="jtr_form" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
                 <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
                 <button type="submit" class="btn text-primary-content bg-red-400  font-bold border border-red-400 rounded-xl hover:bg-red-400/80 ml-1 mb-1 transition">
                     QUITTER
@@ -41,20 +41,24 @@
                         Demandes de rejoindre votre Team
                     </li>
                     {% for user in jtrUsers %}
-                        <li class="list-row hover:bg-base-200/50 transition-colors items-center">
+                        <li id="jtr_user_{{ user.id }}" class="list-row hover:bg-base-200/50 transition-colors items-center">
                             <div>
                                 <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
                             </div>
                             <div class="flex-1 font-bold text-base-content flex items-center gap-2">
                                 {{ user.firstname }} {{ user.lastname|upper }}
                             </div>
-                            <form method="post" action="{{ path('app_jtr_deny', {user: user.id, team: team.id}) }}" class="d-inline">
+                            <form method="post" action="{{ path('app_jtr_deny', {user: user.id, team: team.id}) }}"
+                                  onsubmit="document.getElementById('jtr_user_{{ user.id }}').remove();"
+                                  class="d-inline">
                                 <input type="hidden" name="_token" value="{{ csrf_token('jtr_deny_' ~ user.id ~ '_' ~ team.id) }}">
                                 <button type="submit" class="btn text-primary-content bg-red-400 font-bold border border-red-400 rounded-xl hover:bg-red-400/80 ml-1 mb-1 transition">
                                     Refuser
                                 </button>
                             </form>
-                            <form method="post" action="{{ path('app_jtr_accept', {user: user.id, team: team.id}) }}" class="d-inline">
+                            <form method="post" action="{{ path('app_jtr_accept', {user: user.id, team: team.id}) }}"
+                                  onsubmit="document.getElementById('jtr_user_{{ user.id }}').remove();"
+                                  class="d-inline">
                                 <input type="hidden" name="_token" value="{{ csrf_token('jtr_accept_' ~ user.id ~ '_' ~ team.id) }}">
                                 <button type="submit" class="btn text-primary-content btn-success font-bold border rounded-xl ml-1 mb-1 transition">
                                     Accepter
