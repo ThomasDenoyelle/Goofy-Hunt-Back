@@ -7,25 +7,25 @@
         <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center">
             {{ team.name|upper }}
         </h1>
-        {% if is_granted('ROLE_ADMIN') or app.user.id == team.owner.id %}
-        <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('team_delete_' ~ team.id) }}">
-            <button type="submit" class="btn text-primary-content bg-red-400 btn-lg font-bold border border-red-400 rounded-xl hover:bg-red-400/80 transition">
-                SUPPRIMER
-            </button>
-        </form>
-        {% endif %}
-        {% if app.user in members %}
-            <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
-                <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
-                <button type="submit" class="btn text-primary-content bg-red-400 btn-lg font-bold border border-red-400 rounded-xl hover:bg-red-400/80 transition">
-                    QUITTER
-                </button>
-            </form>
-        {% endif %}
     </div>
 
 <div class="max-w-4xl mx-auto px-4 pb-12">
+    {% if is_granted('ROLE_ADMIN') or app.user.id == team.owner.id %}
+        <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('team_delete_' ~ team.id) }}">
+            <button type="submit" class="btn text-primary-content bg-red-400 font-bold border border-red-400 rounded-xl hover:bg-red-400/80 mb-1 transition">
+                SUPPRIMER
+            </button>
+        </form>
+    {% endif %}
+    {% if app.user in members %}
+        <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
+            <button type="submit" class="btn text-primary-content bg-red-400  font-bold border border-red-400 rounded-xl hover:bg-red-400/80 mb-1 transition">
+                QUITTER
+            </button>
+        </form>
+    {% endif %}
     <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
         <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
             Propriétaire
@@ -35,7 +35,7 @@
                 <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ team.owner.firstname }} {{ team.owner.lastname }}" src="{{ team.owner.avatarName ? vich_uploader_asset(team.owner, 'avatarFile') : asset('img/default_avatar.png') }}" />
             </div>
             <div class="flex-1 font-bold text-base-content flex items-center gap-2">
-                {{ team.owner.firstname }} {{team.owner.lastname|upper }}
+                {{ team.owner.firstname }} {{ team.owner.lastname|upper }}
             </div>
             <a
                 href="{{ path('app_user_show', {user: team.owner.id}) }}"
@@ -53,7 +53,7 @@
                     <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
                 </div>
                 <div class="flex-1 font-bold text-base-content flex items-center gap-2">
-                    {{ user.firstname }} {{user.lastname|upper }}
+                    {{ user.firstname }} {{ user.lastname|upper }}
                 </div>
                 <a
                     href="{{ path('app_user_show', {user: user.id}) }}"
