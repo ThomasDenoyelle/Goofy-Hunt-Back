@@ -24,7 +24,7 @@ final class JoinTeamRequestController extends AbstractController
             throw $this->createAccessDeniedException('You do not have permission to create this request');
         }
 
-        if ($this->isCsrfTokenValid('jtr_'.$user->getId().'_'.$team->getId(), (string) $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('jtr_new_'.$user->getId().'_'.$team->getId(), (string) $request->request->get('_token'))) {
             $joinTeamRequest = new JoinTeamRequest();
             $joinTeamRequest->setMember($user);
             $joinTeamRequest->setTeam($team);
