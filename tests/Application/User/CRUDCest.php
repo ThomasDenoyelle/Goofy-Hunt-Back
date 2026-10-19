@@ -26,7 +26,7 @@ final class CRUDCest
         $user = UserFactory::createOne([
             'firstname' => 'John',
             'lastname' => 'Doe',
-            'email' => 'John@Doe.com',
+            'email' => 'john@doe.com',
             'password' => $plainPassword,
         ]);
 
@@ -45,7 +45,7 @@ final class CRUDCest
 
         $I->seeElement('input', ['value' => 'John']);
         $I->seeElement('input', ['value' => 'Doe']);
-        $I->seeElement('input', ['value' => 'John@Doe.com']);
+        $I->seeElement('input', ['value' => 'john@doe.com']);
 
         $I->see('MODIFIER', 'a.btn-primary');
         $I->see('SUPPRIMER', 'button.btn-error');
@@ -114,5 +114,43 @@ final class CRUDCest
         $I->seeResponseCodeIs(200);
 
         $I->seeCurrentRouteIs('app_login');
+    }
+
+    public function showUserProfile(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'firstname' => 'John',
+            'lastname' => 'Doe',
+            'email' => 'john@doe.com',
+            'password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $user2 = UserFactory::createOne([
+            'firstname' => 'Anne',
+            'lastname' => 'Marie',
+            'email' => 'amme@marie.com',
+            'password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_user_list');
+        $I->seeResponseCodeIs(200);
+
+        $I->see('Anne');
+        $I->see('MARIE');
+
+        $I->click('Voir le profil', 'li.list-row:contains("Anne")');
+
+        $I->seeCurrentRouteIs('app_user_show', ['user' => strval($user2->getId())]);
+        $I->seeResponseCodeIs(200);
+
+        $I->see('PROFIL DE ANNE MARIE');
     }
 }
