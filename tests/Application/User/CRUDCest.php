@@ -50,4 +50,42 @@ final class CRUDCest
         $I->see('MODIFIER', 'a.btn-primary');
         $I->see('SUPPRIMER', 'button.btn-error');
     }
+
+    public function updateUserProfile(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'firstname' => 'John',
+            'lastname' => 'Doe',
+            'email' => 'john@doe.com',
+            'password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_user_edit', ['user' => $user->getId()]);
+        $I->seeResponseCodeIs(200);
+
+        $I->seeElement('form#user-edit-form');
+
+        $I->submitForm('#user-edit-form', [
+            'user[firstname]' => 'Jane',
+            'user[lastname]' => 'Smith',
+            'user[email]' => 'jane@smith.com',
+            'user[plainPassword][first]' => 'test',
+            'user[plainPassword][second]' => 'test',
+        ]);
+
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentRouteIs('app_user_me');
+
+        $I->seeElement('input', ['value' => 'Jane']);
+        $I->seeElement('input', ['value' => 'Smith']);
+        $I->seeElement('input', ['value' => 'jane@smith.com']);
+    }
 }
