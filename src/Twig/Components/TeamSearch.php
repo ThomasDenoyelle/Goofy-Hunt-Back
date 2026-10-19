@@ -46,7 +46,7 @@ class TeamSearch
      */
     public function getTeams(): PaginationInterface
     {
-        $teams = $this->teamRepository->search($this->query);
+        $teams = $this->teamRepository->teamSearch($this->query);
 
         return $this->paginator->paginate(
             $teams,
@@ -60,10 +60,7 @@ class TeamSearch
      */
     public function getUserTeams(User $user): PaginationInterface
     {
-        $teams = array_merge(
-            $this->teamRepository->findByUserOwnerOf($user),
-            $this->teamRepository->findByUserMemberOf($user)
-        );
+        $teams = $this->teamRepository->userTeamSearch($this->query, $user);
 
         return $this->paginator->paginate(
             $teams,
