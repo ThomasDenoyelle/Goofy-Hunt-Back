@@ -12,7 +12,7 @@
             <div class="form-control w-full mb-6 mt-4">
                 {{ form_label(editForm.rating) }}
 
-                <div class="rating rating-lg rating-half">
+                <div class="rating rating-xl">
                     {% for child in editForm.rating %}
                         {{ form_widget(child) }}
                     {% endfor %}
