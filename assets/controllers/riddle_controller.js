@@ -40,6 +40,7 @@ export default class extends Controller {
         QRCode.toCanvas(this.qrCanvasTarget, text, {
             width: 180,
             margin: 2,
+            errorCorrectionLevel: 'H'
         });
     }
 
