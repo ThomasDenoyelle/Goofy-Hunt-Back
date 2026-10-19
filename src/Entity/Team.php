@@ -84,10 +84,17 @@ class Team
     #[Groups(['team_read'])]
     private Collection $treasureHunts;
 
+    /**
+     * @var Collection<int, JoinTeamRequest>
+     */
+    #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'team')]
+    private Collection $joinTeamRequests;
+
     public function __construct()
     {
         $this->teamates = new ArrayCollection();
         $this->treasureHunts = new ArrayCollection();
+        $this->joinTeamRequests = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -176,5 +183,35 @@ class Team
     public function __toString(): string
     {
         return $this->name;
+    }
+
+    /**
+     * @return Collection<int, JoinTeamRequest>
+     */
+    public function getJoinTeamRequests(): Collection
+    {
+        return $this->joinTeamRequests;
+    }
+
+    public function addJoinTeamRequest(JoinTeamRequest $joinTeamRequest): static
+    {
+        if (!$this->joinTeamRequests->contains($joinTeamRequest)) {
+            $this->joinTeamRequests->add($joinTeamRequest);
+            $joinTeamRequest->setTeam($this);
+        }
+
+        return $this;
+    }
+
+    public function removeJoinTeamRequest(JoinTeamRequest $joinTeamRequest): static
+    {
+        if ($this->joinTeamRequests->removeElement($joinTeamRequest)) {
+            // set the owning side to null (unless already changed)
+            if ($joinTeamRequest->getTeam() === $this) {
+                $joinTeamRequest->setTeam(null);
+            }
+        }
+
+        return $this;
     }
 }
