@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FAQ - Goofy Hunt{% endblock %}
+
+{% block body %}
+    {# En-tête FAQ (Titre sur fond beige avec bordures noires haut et bas) #}
+    <div class="w-full bg-base-200 border-t-[3px] border-b-[3px] border-black py-4 sm:py-5">
+        <h1 class="font-title text-5xl sm:text-6xl font-bold text-center text-black uppercase tracking-wide">
+            FAQ
+        </h1>
+    </div>
+
+    {# Ligne orange avec bordure noire en dessous #}
+    <div class="w-full h-4 sm:h-5 bg-primary border-b-[3px] border-black"></div>
+
+    {# Contenu principal #}
+    <main class="min-h-screen bg-base-200 px-4 py-10 sm:px-8 sm:py-14">
+        <div class="mx-auto max-w-5xl flex flex-col gap-6 sm:gap-8">
+
+            {# Carte Question 1 #}
+            <div class="bg-base-100 rounded-[2.5rem] px-8 py-8 sm:px-10 sm:py-9">
+                <h2 class="text-xl sm:text-2xl font-bold font-body text-black mb-3">
+                    Comment concevoir une goofy adventure ?
+                </h2>
+                <p class="text-lg sm:text-xl font-body text-black italic font-bold leading-relaxed">
+                    Pour créer une <span class="text-primary">goofy adventure</span>, vous devez d'abord rejoindre ou créer votre <span class="text-primary">goofy team</span>. Ensuite, créer votre goofy hunt avec autant de <span class="text-primary">goofy énigme</span> que vous souhaitez.
+                </p>
+            </div>
+
+            {# Carte Question 2 #}
+            <div class="bg-base-100 rounded-[2.5rem] px-8 py-8 sm:px-10 sm:py-9">
+                <h2 class="text-xl sm:text-2xl font-bold font-body text-black mb-3">
+                    Comment faire une goofy hunt le plus goofy possible ?
+                </h2>
+                <p class="text-lg sm:text-xl font-body text-black italic font-bold leading-relaxed">
+                    Utiliser votre <span class="text-primary">goofy imagination</span>.
+                </p>
+            </div>
+
+        </div>
+    </main>
+{% endblock %}
