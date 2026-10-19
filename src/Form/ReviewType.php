@@ -28,7 +28,7 @@ class ReviewType extends AbstractType
                 'expanded' => true,
                 'multiple' => false,
                 'choice_attr' => function ($choice, $key, $value) {
-                    return ['class' => 'mask mask-star bg-warning'];
+                    return ['class' => 'mask mask-star bg-primary'];
                 },
             ])
             ->add('comment', TextareaType::class, [
