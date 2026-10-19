@@ -125,10 +125,19 @@ final class CRUDCest
 
         $I->click('Créer une Goofy Hunt');
 
-        $I->click('label:has(.team-name:contains("Team Test")) input[type="radio"]');
-        $I->click('Confirmer et continuer');
+        $I->click('label[for="treasure_hunt_createdBy_'.$team->getId().'"]');
 
-        $I->seeCurrentRouteIs('app_treasure_hunt_new');
-        $I->see($team->getName());
+        $teamId = $team->getId();
+
+        $I->submitForm('form', [
+            'treasure_hunt[title]' => 'Nouveau Titre',
+            'treasure_hunt[description]' => 'Nouvelle description',
+            'treasure_hunt[createdBy]' => $teamId,
+        ]);
+
+        $I->seeResponseCodeIs(200);
+
+        $I->seeCurrentRouteIs('app_treasure_hunt');
+        $I->see('Nouveau Titre');
     }
 }
