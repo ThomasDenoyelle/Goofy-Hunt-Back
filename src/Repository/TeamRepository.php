@@ -45,7 +45,7 @@ class TeamRepository extends ServiceEntityRepository
     /**
      * @return Team[]
      */
-    public function search(string $query): array
+    public function teamSearch(string $query): array
     {
         if (!$query) {
             return $this->findAll();
@@ -62,26 +62,30 @@ class TeamRepository extends ServiceEntityRepository
     /**
      * @return Team[]
      */
-    public function findByUserMemberOf(User $user): array
+    public function userTeamSearch(string $query, User $user): array
     {
-        return $this->createQueryBuilder('t')
-            ->innerJoin('t.teamates', 'u')
-            ->andWhere('u.id = :id')
-            ->setParameter('id', $user->getId())
-            ->getQuery()
-            ->getResult();
-    }
-
-    /**
-     * @return Team[]
-     */
-    public function findByUserOwnerOf(User $user): array
-    {
-        return $this->createQueryBuilder('t')
+        // Teams where user is owner
+        $ownedTeams = $this->createQueryBuilder('t')
             ->innerJoin('t.owner', 'u')
             ->andWhere('u.id = :id')
+            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
+            ->setParameter('name', '%'.$query.'%')
             ->setParameter('id', $user->getId())
+            ->orderBy('t.id', 'ASC')
             ->getQuery()
             ->getResult();
+
+        // Teams where user is member
+        $teamsMemberOf = $this->createQueryBuilder('t')
+            ->innerJoin('t.teamates', 'u')
+            ->andWhere('u.id = :id')
+            ->andWhere('UPPER(t.name) LIKE UPPER(:name)')
+            ->setParameter('name', '%'.$query.'%')
+            ->setParameter('id', $user->getId())
+            ->orderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return array_merge($ownedTeams, $teamsMemberOf);
     }
 }
