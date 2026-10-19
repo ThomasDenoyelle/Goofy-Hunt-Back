@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Application\TreasureHunt;
 
+use App\Entity\Team;
 use App\Entity\TreasureHunt;
 use App\Entity\User;
+use App\Factory\TeamFactory;
+use App\Factory\TreasureHuntFactory;
 use App\Factory\UserFactory;
 use App\Tests\Support\ApplicationTester;
 
@@ -18,6 +21,8 @@ final class ListCest
         // Supprime les données pour isoler chaque test
         $em->createQuery('DELETE FROM '.User::class)->execute();
         $em->createQuery('DELETE FROM '.TreasureHunt::class)->execute();
+        $em->createQuery('DELETE FROM '.Team::class)->execute();
+
         $em->clear();
     }
 
@@ -41,5 +46,40 @@ final class ListCest
         $I->seeResponseCodeIs(200);
 
         $I->see('Aucune Goofy Hunt trouvée.');
+    }
+
+    public function showTwentyOneTreasureHuntsWithPagination(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'email' => 'user@user.com',
+            'password' => $plainPassword,
+        ]);
+
+        $team = TeamFactory::createOne([
+            'name' => 'Team Test',
+            'teamates' => [$user],
+        ]);
+
+        TreasureHuntFactory::createMany(21, [
+            'createdBy' => $team,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->seeResponseCodeIs(200);
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->seeCurrentRouteIs('app_home');
+        $I->seeResponseCodeIs(200);
+
+        $I->amOnRoute('app_treasure_hunt');
+        $I->seeResponseCodeIs(200);
+
+        $I->seeNumberOfElements('ul.list .list-row', 10);
+        $I->see('3', '.pagination, .join-item');
     }
 }
