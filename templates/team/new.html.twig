@@ -1,6 +1,6 @@
-{{ form_start(form, {action: path('app_team_new'), attr: {'class': 'flex flex-col items-center gap-5'}}) }}
+{{ form_start(form, {action: path('app_team_new'), attr: {class: 'flex flex-col items-center gap-5'}}) }}
 <h1 class="text-3xl text-center">Créer votre Team</h1>
 {{ form_errors(form) }}
-{{ form_widget(form.name, {attr: {'class': 'input border border-(--color-secondary) rounded-xl outline-(--color-secondary)'}}) }}
+{{ form_widget(form.name, {attr: {class: 'input border border-(--color-secondary) rounded-xl outline-(--color-secondary)'}}) }}
 <input type="submit" value="Valider" class="btn btn-primary text-lg border border-primary rounded-xl hover:bg-primary/80 transition"/>
 {{ form_end(form) }}
