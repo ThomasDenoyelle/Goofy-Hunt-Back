@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\JoinTeamRequest;
 use App\Entity\Team;
 use App\Entity\User;
+use App\Repository\JoinTeamRequestRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,5 +36,43 @@ final class JoinTeamRequestController extends AbstractController
         }
 
         return $this->redirectToRoute('app_team_show', ['team' => $team->getId()]);
+    }
+
+    #[Route('/jtr/{user}/{team}/accept', name: 'app_jtr_accept', methods: 'POST')]
+    public function accept(
+        User $user,
+        Team $team,
+        EntityManagerInterface $entityManager,
+        Request $request,
+        JoinTeamRequestRepository $joinTeamRequestRepository,
+    ): JsonResponse {
+        if (in_array($user, (array) $team->getTeamates())) {
+            return new JsonResponse([
+                'success' => false,
+                'message' => 'User already in team',
+            ], Response::HTTP_BAD_REQUEST);
+        } elseif ($this->getUser() !== $team->getOwner()) {
+            return new JsonResponse([
+                'success' => false,
+                'message' => 'You do not have permission to accept this request',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        if ($this->isCsrfTokenValid('jtr_accept_'.$user->getId().'_'.$team->getId(), (string) $request->request->get('_token'))) {
+            $joinTeamRequest = $joinTeamRequestRepository->findBy(['team' => $team->getId(), 'member' => $user->getId()])[0];
+            $entityManager->remove($joinTeamRequest);
+            $team->addTeamate($user);
+            $entityManager->flush();
+
+            return new JsonResponse([
+                'success' => true,
+                'message' => 'Join Team Request Handled successfully',
+            ]);
+        }
+
+        return new JsonResponse([
+            'success' => false,
+            'message' => 'CsrfToken is not valid',
+        ]);
     }
 }
