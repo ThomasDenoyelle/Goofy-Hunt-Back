@@ -20,12 +20,14 @@
                             </div>
 
                             {% if review.reviewer.id === app.user.id %}
-                            <form method="post" action="{{ path('app_review_delete', {review: review.id}) }}" onsubmit="return confirm('Supprimer cet avis ?');">
-                                <input type="hidden" name="_token" value="{{ csrf_token('delete_review_' ~ review.id) }}">
-                                <button type="submit" class="btn btn-ghost btn-xs text-error">
-                                    <i class="fas fa-trash text-black hover:text-error"></i>
-                                </button>
-                            </form>
+                                <div class="flex">
+                                    <form method="post" action="{{ path('app_review_delete', {review: review.id}) }}" onsubmit="return confirm('Supprimer cet avis ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_review_' ~ review.id) }}">
+                                        <button type="submit" class="btn btn-ghost btn-sm text-black hover:text-error">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
                             {% endif %}
                         </div>
 
@@ -38,10 +40,19 @@
             </div>
         {% endif %}
 
+        {% set hasReviewed = hunt.reviews|filter(r => r.reviewer.id == app.user.id)|length > 0 %}
+        {% set hasAttempted = hunt.treasureHuntAttempts|filter(a => a.player.id == app.user.id)|length > 0 %}
+        {% set isCreatorOrTeammate = (hunt.createdBy.id == app.user.id) or (app.user in hunt.createdBy.teamates) %}
+
         <div class="modal-action">
             <form method="dialog">
                 <button class="btn btn-ghost rounded-xl">Annuler</button>
             </form>
+
+                <button type="button" class="btn btn-error text-error-content font-bold px-6 rounded-xl shadow-md hover:scale-105 transition-transform"
+                        onclick="document.getElementById('reviews_modal_{{ hunt.id }}').close(); document.getElementById('new_review_modal_{{ hunt.id }}').showModal();">
+                    Commenter
+                </button>
         </div>
     </div>
 
