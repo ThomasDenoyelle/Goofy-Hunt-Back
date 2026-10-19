@@ -4,7 +4,7 @@
     {% set editForm = editReviewForms[hunt.id] %}
 
     <dialog id="edit_review_modal_{{ hunt.id }}" class="modal">
-        <div class="modal-box border-2 border-info rounded-3xl">
+        <div class="modal-box border-2 border-warning rounded-3xl">
             <h3 class="font-bold text-2xl font-title mb-4">Modifier votre avis</h3>
 
             {{ form_start(editForm, {action: path('app_review_edit', {review: userReview.id})}) }}
@@ -29,7 +29,7 @@
                         onclick="document.getElementById('edit_review_modal_{{ hunt.id }}').close(); document.getElementById('reviews_modal_{{ hunt.id }}').showModal();">
                     Annuler
                 </button>
-                <button type="submit" class="btn btn-info text-info-content font-bold px-6 rounded-xl shadow-md hover:scale-105 transition-transform">
+                <button type="submit" class="btn btn-warning font-bold px-6 rounded-xl shadow-md hover:scale-105 transition-transform">
                     Mettre à jour
                 </button>
             </div>
