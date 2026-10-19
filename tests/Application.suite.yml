@@ -1,0 +1,12 @@
+actor: ApplicationTester
+suite_namespace: App\Tests\Application
+modules:
+    # enable helpers as array
+    enabled:
+        - Asserts
+        - Symfony:
+              app_path: 'src'
+              environment: 'test'
+        -   Doctrine:
+              depends: Symfony
+              cleanup: false
