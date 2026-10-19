@@ -152,5 +152,7 @@ final class CRUDCest
         $I->seeResponseCodeIs(200);
 
         $I->see('PROFIL DE ANNE MARIE');
+        $I->dontSee('SUPPRIMER');
+        $I->dontSee('MODIFIER');
     }
 }
