@@ -33,6 +33,46 @@ final class CRUDCest
             'password' => $plainPassword,
         ]);
 
+        $user2 = UserFactory::createOne([
+            'firstname' => 'Anne',
+            'lastname' => 'Marie',
+            'email' => 'amme@marie.com',
+            'password' => $plainPassword,
+        ]);
+
+        $team = TeamFactory::createOne([
+            'name' => 'Team Test',
+            'owner' => $user2,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->seeResponseCodeIs(200);
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_team_list');
+        $I->seeResponseCodeIs(200);
+
+        $I->click('Détails', 'li.list-row:contains("TEST")');
+
+        $I->see(strtoupper($team->getName()), 'h1');
+        $I->see('Anne MARIE');
+        $I->dontSee('SUPPRIMER');
+    }
+
+    public function deleteTeam(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'firstname' => 'John',
+            'lastname' => 'Doe',
+            'email' => 'john@doe.com',
+            'password' => $plainPassword,
+        ]);
+
         $team = TeamFactory::createOne([
             'name' => 'Team Test',
             'owner' => $user,
@@ -49,8 +89,9 @@ final class CRUDCest
         $I->seeResponseCodeIs(200);
 
         $I->click('Détails', 'li.list-row:contains("TEST")');
-
-        $I->see('TEAM TEST', 'h1');
-        $I->see('John DOE');
+        $I->see('SUPPRIMER', 'button');
+        $I->submitForm(sprintf('form[action$="/team/%d/delete"]', $team->getId()), []);
+        $I->seeResponseCodeIs(200);
+        $I->dontSee($team->getName());
     }
 }
