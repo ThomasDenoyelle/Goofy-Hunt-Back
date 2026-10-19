@@ -24,6 +24,7 @@ class ReviewType extends AbstractType
                     '4' => 4,
                     '5' => 5,
                 ],
+                'required' => true,
                 'expanded' => true,
                 'multiple' => false,
                 'choice_attr' => function ($choice, $key, $value) {
@@ -31,9 +32,9 @@ class ReviewType extends AbstractType
                 },
             ])
             ->add('comment', TextareaType::class, [
-                'label' => 'Votre commentaire (optionnel)',
+                'label' => 'Votre commentaire',
                 'label_attr' => ['class' => 'label-text font-bold text-base'],
-                'required' => false,
+                'required' => true,
                 'attr' => [
                     'class' => 'textarea textarea-bordered h-24 rounded-xl text-base w-full',
                     'placeholder' => "Qu'avez-vous pensé de cette chasse au trésor ?",
