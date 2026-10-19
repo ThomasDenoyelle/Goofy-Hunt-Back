@@ -89,4 +89,24 @@ final class ReviewController extends AbstractController
 
         return $this->redirectToRoute('app_treasure_hunt');
     }
+
+    #[Route('/{review}/edit', name: 'app_review_edit', methods: ['POST'])]
+    public function edit(#[CurrentUser] User $user, Review $review, EntityManagerInterface $entityManager, Request $request): Response
+    {
+        if ($review->getReviewer() !== $user && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException('Vous ne pouvez modifier que vos propres avis.');
+        }
+
+        $form = $this->createForm(ReviewType::class, $review);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+            $this->addFlash('success', 'Avis modifié avec succès.');
+        } else {
+            $this->addFlash('error', 'Erreur lors de la modification de l\'avis.');
+        }
+
+        return $this->redirectToRoute('app_treasure_hunt');
+    }
 }
