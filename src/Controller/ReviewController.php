@@ -26,7 +26,9 @@ final class ReviewController extends AbstractController
         $isAdmin = $this->isGranted('ROLE_ADMIN');
 
         if (!$isReviewer && !$isTeammate && !$isAdmin) {
-            throw $this->createAccessDeniedException('Vous ne pouvez pas supprimer cet avis.');
+            $this->addFlash('warning', 'Vous n\'avez pas la permission de supprimer cet avis.');
+
+            return $this->redirectToRoute('app_treasure_hunt');
         }
 
         if ($this->isCsrfTokenValid('delete_review_'.$review->getId(), $request->request->get('_token'))) {
@@ -48,7 +50,9 @@ final class ReviewController extends AbstractController
         $isTeammate = null !== $team && $team->getTeamates()->contains($user);
 
         if ($isTeammate && !$isAdmin) {
-            throw $this->createAccessDeniedException('Vous ne pouvez pas évaluer la création de votre propre équipe.');
+            $this->addFlash('warning', 'Vous ne pouvez pas évaluer la création de votre propre équipe.');
+
+            return $this->redirectToRoute('app_treasure_hunt');
         }
 
         $hasPlayed = false;
@@ -60,7 +64,9 @@ final class ReviewController extends AbstractController
         }
 
         if (!$hasPlayed && !$isAdmin) {
-            throw $this->createAccessDeniedException('Vous devez avoir joué à cette chasse au trésor pour laisser un avis.');
+            $this->addFlash('warning', 'Vous devez avoir joué à cette chasse au trésor pour laisser un avis.');
+
+            return $this->redirectToRoute('app_treasure_hunt');
         }
 
         foreach ($hunt->getReviews() as $existingReview) {
@@ -94,7 +100,9 @@ final class ReviewController extends AbstractController
     public function edit(#[CurrentUser] User $user, Review $review, EntityManagerInterface $entityManager, Request $request): Response
     {
         if ($review->getReviewer() !== $user && !$this->isGranted('ROLE_ADMIN')) {
-            throw $this->createAccessDeniedException('Vous ne pouvez modifier que vos propres avis.');
+            $this->addFlash('warning', 'Vous ne pouvez modifier que vos propres avis.');
+
+            return $this->redirectToRoute('app_treasure_hunt');
         }
 
         $form = $this->createForm(ReviewType::class, $review);
