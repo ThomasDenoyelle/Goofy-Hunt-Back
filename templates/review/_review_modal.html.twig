@@ -1,0 +1,51 @@
+<dialog id="reviews_modal_{{ hunt.id }}" class="modal">
+    <div class="modal-box max-w-2xl border-2 border-info rounded-3xl">
+        <h3 class="font-bold text-2xl font-title mb-4">Avis pour « {{ hunt.title }} »</h3>
+
+        {% if hunt.reviews is empty %}
+            <p class="text-base-content italic text-center py-6">Aucun avis déposé pour le moment.</p>
+        {% else %}
+            <div class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                {% for review in hunt.reviews %}
+                    <div class="card bg-base-200 p-4 rounded-box shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <a class="font-semibold" href="{{ path('app_user_show', {user: review.reviewer.id}) }}">
+                                    <div class="w-6 avatar rounded-full ring-2 ring-secondary/30 ring-offset-2 ring-offset-base-100 hover:scale-90 transition-transform duration-200">
+                                        <img alt="Avatar utilisateur" src="{{ review.reviewer.avatarName ? vich_uploader_asset(review.reviewer, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                                    </div>
+                                </a>
+                                <span class="font-semibold px-1">{{ review.reviewer.firstname }} {{ review.reviewer.lastname }}</span>
+                                <span class="badge badge-sm font-bold badge-info">{{ review.rating }}/5</span>
+                            </div>
+
+                            {% if review.reviewer.id === app.user.id %}
+                            <form method="post" action="{{ path('app_review_delete', {review: review.id}) }}" onsubmit="return confirm('Supprimer cet avis ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete_review_' ~ review.id) }}">
+                                <button type="submit" class="btn btn-ghost btn-xs text-error">
+                                    <i class="fas fa-trash text-black hover:text-error"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+
+                        {% if review.comment %}
+                            <p class="text-sm mt-2 text-base-content/80">{{ review.comment }}</p>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-ghost rounded-xl">Annuler</button>
+            </form>
+        </div>
+    </div>
+
+    <form method="dialog" class="modal-backdrop">
+        <button>Fermer</button>
+    </form>
+</dialog>
