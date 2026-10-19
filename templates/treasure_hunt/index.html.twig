@@ -26,7 +26,7 @@
                     </a>
                     <div class="relative z-10 flex gap-2">
                         <span class="badge badge-sm badge-accent">{{ hunt.riddles|length }} énigme(s)</span>
-                        <button class="badge badge-sm badge-info" onclick="reviews_modal_{{ hunt.id }}.showModal()">{{ hunt.reviews|length }} avis</button>
+                        <button class="badge badge-sm badge-info" onclick="reviews_modal_{{ hunt.id }}.showModal()"><i class="fas fa-comment"></i> {{ hunt.reviews|length }} avis</button>
                     </div>
                     <span>Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
                     <span class="relative z-10 flex gap-3">
