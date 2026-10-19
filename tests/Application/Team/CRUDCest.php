@@ -94,4 +94,35 @@ final class CRUDCest
         $I->seeResponseCodeIs(200);
         $I->dontSee($team->getName());
     }
+
+    public function createTeam(ApplicationTester $I): void
+    {
+        $plainPassword = 'test';
+
+        $user = UserFactory::createOne([
+            'email' => 'user.team@test.com',
+            'password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_login');
+        $I->submitForm('form[method="post"]', [
+            '_username' => $user->getEmail(),
+            '_password' => $plainPassword,
+        ]);
+
+        $I->amOnRoute('app_team_list');
+        $I->seeResponseCodeIs(200);
+
+        $I->see('Créer une Team', 'button');
+        $I->see('Créer votre Team', 'h1');
+        $I->submitForm('form[action$="/team/new"]', [
+            'team[name]' => 'Team Test',
+        ]);
+        $I->seeResponseCodeIs(200);
+
+        $I->seeInRepository(Team::class, [
+            'name' => 'Team Test',
+        ]);
+        $I->see('TEAM TEST');
+    }
 }
