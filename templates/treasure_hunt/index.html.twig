@@ -24,7 +24,10 @@
                     <a href="" class="after:absolute after:inset-0">
                         {{ hunt.title }}
                     </a>
-                    <span class="badge badge-sm badge-accent">{{ hunt.riddles|length }} énigme(s)</span>
+                    <div class="relative z-10 flex gap-2">
+                        <span class="badge badge-sm badge-accent">{{ hunt.riddles|length }} énigme(s)</span>
+                        <button class="badge badge-sm badge-info" onclick="reviews_modal_{{ hunt.id }}.showModal()">{{ hunt.reviews|length }} avis</button>
+                    </div>
                     <span>Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
                     <span class="relative z-10 flex gap-3">
                         <a href="{{ path('app_treasure_hunt_edit', {id: hunt.id}) }}" class="hover:text-secondary transition-colors">
@@ -36,6 +39,7 @@
                     </span>
                 </li>
                 {{ include('treasure_hunt/_delete_modal.html.twig', {hunt: hunt}) }}
+                {{ include('review/_review_modal.html.twig', {hunt: hunt}) }}
             {% else %}
             <li class="text-center text-sm opacity-60">
                 Aucune Goofy Hunt trouvée.
