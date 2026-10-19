@@ -40,7 +40,7 @@ final class TreasureHuntController extends AbstractController
         $reviewForms = [];
         $editReviewForms = [];
 
-        foreach ($treasureHunts as $hunt) {
+        foreach ($pagination as $hunt) {
             $reviewForms[$hunt->getId()] = $this->createForm(ReviewType::class)->createView();
 
             foreach ($hunt->getReviews() as $review) {
