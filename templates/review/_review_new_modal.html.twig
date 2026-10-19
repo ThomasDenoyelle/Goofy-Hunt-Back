@@ -1,0 +1,40 @@
+{% set reviewForm = reviewForms[hunt.id] %}
+
+<dialog id="new_review_modal_{{ hunt.id }}" class="modal">
+    <div class="modal-box border-2 border-info rounded-3xl">
+        <h3 class="font-bold text-2xl font-title mb-4">Donner un avis sur « {{ hunt.title }} »</h3>
+
+        {{ form_start(reviewForm, {action: path('app_review_new', {hunt: hunt.id})}) }}
+
+        <div class="form-control w-full mb-6 mt-4">
+            {{ form_label(reviewForm.rating) }}
+
+            <div class="rating rating-xl">
+                {% for child in reviewForm.rating %}
+                    {{ form_widget(child) }}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-control w-full mb-6">
+            {{ form_label(reviewForm.comment) }}
+            {{ form_widget(reviewForm.comment) }}
+        </div>
+
+        <div class="modal-action mt-8">
+            <button type="button" class="btn btn-ghost rounded-xl"
+                    onclick="document.getElementById('new_review_modal_{{ hunt.id }}').close(); document.getElementById('reviews_modal_{{ hunt.id }}').showModal();">
+                Retour
+            </button>
+            <button type="submit" class="btn btn-info font-bold px-6 rounded-xl shadow-md hover:scale-105 transition-transform">
+                Publier l'avis
+            </button>
+        </div>
+
+        {{ form_end(reviewForm) }}
+    </div>
+
+    <form method="dialog" class="modal-backdrop">
+        <button>Fermer</button>
+    </form>
+</dialog>

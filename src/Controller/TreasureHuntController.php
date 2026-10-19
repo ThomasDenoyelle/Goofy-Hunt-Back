@@ -8,6 +8,7 @@ use App\Entity\QrCodeRiddle;
 use App\Entity\TextFieldRiddle;
 use App\Entity\TreasureHunt;
 use App\Entity\User;
+use App\Form\ReviewType;
 use App\Form\TreasureHuntType;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -36,7 +37,22 @@ final class TreasureHuntController extends AbstractController
             10
         );
 
+        $reviewForms = [];
+        $editReviewForms = [];
+
+        foreach ($pagination as $hunt) {
+            $reviewForms[$hunt->getId()] = $this->createForm(ReviewType::class)->createView();
+
+            foreach ($hunt->getReviews() as $review) {
+                if ($review->getReviewer() === $user) {
+                    $editReviewForms[$hunt->getId()] = $this->createForm(ReviewType::class, $review)->createView();
+                    break;
+                }
+            }
+        }
+
         return $this->render('treasure_hunt/index.html.twig', [
+            'reviewForms' => $reviewForms,
             'treasureHunts' => $pagination,
         ]);
     }
