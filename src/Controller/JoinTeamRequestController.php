@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class JoinTeamRequestController extends AbstractController
 {
-    #[Route('/jtr/{user}/{team}', name: 'app_join_team_request', methods: 'POST')]
+    #[Route('/jtr/{user}/{team}', name: 'app_jtr_new', methods: 'POST')]
     public function new(User $user, Team $team, EntityManagerInterface $entityManager, Request $request): Response
     {
         if (
