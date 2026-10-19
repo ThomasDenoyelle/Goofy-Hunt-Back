@@ -20,7 +20,11 @@
                             </div>
 
                             {% if review.reviewer.id === app.user.id %}
-                                <div class="flex">
+                                <div class="flex gap-2">
+                                    <button type="button" class="btn btn-ghost btn-sm text-black hover:text-warning"
+                                            onclick="document.getElementById('reviews_modal_{{ hunt.id }}').close(); document.getElementById('edit_review_modal_{{ hunt.id }}').showModal();">
+                                        <i class="fas fa-pen-to-square"></i>
+                                    </button>
                                     <form method="post" action="{{ path('app_review_delete', {review: review.id}) }}" onsubmit="return confirm('Supprimer cet avis ?');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('delete_review_' ~ review.id) }}">
                                         <button type="submit" class="btn btn-ghost btn-sm text-black hover:text-error">
