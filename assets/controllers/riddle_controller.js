@@ -1,12 +1,20 @@
 import { Controller } from '@hotwired/stimulus';
 import Sortable from 'sortablejs';
+import { ulid } from 'ulid';
 
 export default class extends Controller {
     static targets = [
         'riddlesJson',
         'riddlesList',
         'riddleModal',
-        'riddleType'
+        'riddleType',
+        'qrInput',
+        'qrCanvas',
+        'qrViewModal',
+        'qrViewTitle',
+        'qrViewValue',
+        'qrViewCanvas',
+        'qrDownloadBtn'
     ];
 
     static values = {
@@ -16,24 +24,35 @@ export default class extends Controller {
 
     connect() {
         this.riddleTypeTarget.addEventListener('change', this.changeType.bind(this));
-
         const addChoiceBtn = this.element.querySelector('#add_choice_button');
         if (addChoiceBtn) {
             addChoiceBtn.addEventListener('click', this.addChoice.bind(this));
         }
     }
 
+    regenerateQrValue() {
+        this.qrInputTarget.value = ulid();
+        this.updateQrPreview();
+    }
+
+    updateQrPreview() {
+        const text = this.qrInputTarget.value.trim() || ' ';
+        QRCode.toCanvas(this.qrCanvasTarget, text, {
+            width: 180,
+            margin: 2,
+            errorCorrectionLevel: 'H'
+        });
+    }
+
     openModal(event) {
         const index = event.currentTarget.dataset.index;
         const form = this.riddleModalTarget.querySelector('form');
-
         form.reset();
         this.element.querySelector('#multiple_answers_container').innerHTML = '';
 
         if (index !== undefined) {
             this.editIndexValue = parseInt(index, 10);
             const item = this.itemsValue[this.editIndexValue];
-
             this.riddleTypeTarget.value = item.type;
             this.element.querySelector('#riddle_question').value = item.question;
             this.element.querySelector('#riddle_penality').value = item.penality;
@@ -46,10 +65,13 @@ export default class extends Controller {
                 this.element.querySelector('#riddle_answer').value = item.answer;
             } else if (item.type === 'multiple' && item.choices) {
                 item.choices.forEach(c => this.addChoice(null, c.label, c.isTrue));
+            } else if (item.type === 'qr') {
+                this.qrInputTarget.value = item.qrCodeValue || ulid();
             }
         } else {
             this.editIndexValue = -1;
             this.riddleTypeTarget.value = 'textfield';
+            this.qrInputTarget.value = ulid();
         }
 
         this.changeType();
@@ -60,14 +82,16 @@ export default class extends Controller {
         const type = this.riddleTypeTarget.value;
         const textBlock = this.element.querySelector('.textfield_block');
         const multipleBlock = this.element.querySelector('.multiple_block');
-
+        const qrBlock = this.element.querySelector('.qr_block');
         const riddleAnswer = this.element.querySelector('#riddle_answer');
         const qcmInputs = this.element.querySelectorAll('.qcm-label');
 
         textBlock.classList.add('hidden');
         multipleBlock.classList.add('hidden');
+        qrBlock.classList.add('hidden');
 
         if (riddleAnswer) riddleAnswer.required = false;
+        this.qrInputTarget.required = false;
         qcmInputs.forEach(input => input.required = false);
 
         if (type === 'textfield') {
@@ -76,17 +100,21 @@ export default class extends Controller {
         } else if (type === 'multiple') {
             multipleBlock.classList.remove('hidden');
             qcmInputs.forEach(input => input.required = true);
+        } else if (type === 'qr') {
+            qrBlock.classList.remove('hidden');
+            if (!this.qrInputTarget.value) {
+                this.qrInputTarget.value = ulid();
+            }
+            this.updateQrPreview();
         }
     }
 
     addChoice(event, label = '', isTrue = false) {
         const container = this.element.querySelector('#multiple_answers_container');
         const checkedAttr = isTrue ? 'checked' : '';
-
         const choiceHTML = `
             <div class="flex gap-3 mb-2 qcm-choice-row items-center bg-base-100 p-2 pl-4 rounded-xl border-2 border-secondary/30 shadow-sm focus-within:border-secondary transition">
                 <input type="text" class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-base-content qcm-label font-bold placeholder-base-content/40" placeholder="Nouveau choix" value="${label}" required maxlength="100">
-
                 <div class="flex items-center gap-2 border-l-2 border-base-200 pl-3">
                     <label class="cursor-pointer label flex gap-2">
                         <span class="label-text font-bold text-xs uppercase opacity-70">Correct</span>
@@ -103,9 +131,7 @@ export default class extends Controller {
 
     saveRiddle(event) {
         event.preventDefault();
-
         const type = this.riddleTypeTarget.value;
-
         const newRiddle = {
             type: type,
             id: (this.editIndexValue !== -1) ? this.itemsValue[this.editIndexValue].id : null,
@@ -128,18 +154,46 @@ export default class extends Controller {
                     isTrue: row.querySelector('.qcm-is-true').checked
                 });
             });
+        } else if (type === 'qr') {
+            newRiddle.qrCodeValue = this.qrInputTarget.value;
         }
 
         let currentItems = [...this.itemsValue];
-
         if (this.editIndexValue === -1) {
             currentItems.push(newRiddle);
         } else {
             currentItems[this.editIndexValue] = newRiddle;
         }
-
         this.itemsValue = currentItems;
         this.riddleModalTarget.close();
+    }
+
+    showQrModal(event) {
+        const index = parseInt(event.currentTarget.dataset.index, 10);
+        const riddle = this.itemsValue[index];
+
+        if (!riddle || riddle.type !== 'qr' || !this.hasQrViewModalTarget) return;
+
+        const qrValue = riddle.qrCodeValue;
+
+        if (this.hasQrViewTitleTarget) {
+            this.qrViewTitleTarget.textContent = riddle.question;
+        }
+
+        const self = this;
+        window.QRCode.toCanvas(this.qrViewCanvasTarget, qrValue, {
+            width: 240,
+            margin: 2,
+            errorCorrectionLevel: 'H'
+        }, function (error) {
+            if (error) console.error(error);
+            if (self.hasQrDownloadBtnTarget) {
+                self.qrDownloadBtnTarget.href = self.qrViewCanvasTarget.toDataURL('image/png');
+                self.qrDownloadBtnTarget.download = `qrcode-enigme-${index + 1}.png`;
+            }
+        });
+
+        this.qrViewModalTarget.showModal();
     }
 
     deleteRiddle(event) {
@@ -148,11 +202,11 @@ export default class extends Controller {
         currentItems.splice(index, 1);
         this.itemsValue = currentItems;
     }
+
     initSortable() {
         if (this.sortableInstance) {
             this.sortableInstance.destroy();
         }
-
         this.sortableInstance = new Sortable(this.riddlesListTarget, {
             animation: 150,
             handle: '.drag-handle',
@@ -161,14 +215,11 @@ export default class extends Controller {
             onEnd: (evt) => {
                 const oldIdx = evt.oldIndex - 1;
                 const newIdx = evt.newIndex - 1;
-
                 if (oldIdx === newIdx || oldIdx < 0 || newIdx < 0)
                     return;
-
                 let currentItems = [...this.itemsValue];
                 const [movedItem] = currentItems.splice(oldIdx, 1);
                 currentItems.splice(newIdx, 0, movedItem);
-
                 this.itemsValue = currentItems;
             }
         });
@@ -194,8 +245,13 @@ export default class extends Controller {
 
         this.itemsValue.forEach((riddle, index) => {
             const typeLabel = riddle.type === 'multiple' ? 'QCM' : (riddle.type === 'qr' ? 'QR Code' : 'Texte');
-            const isFirst = index === 0;
-            const isLast = index === this.itemsValue.length - 1;
+
+            const qrButtonHtml = riddle.type === 'qr' ? `
+                <button type="button" class="btn btn-sm btn-outline btn-secondary gap-1" data-action="click->riddle#showQrModal" data-index="${index}" title="Afficher le QR Code">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span class="hidden sm:inline">Afficher le QR code</span>
+                </button>
+            ` : '';
 
             const html = `
                 <li class="list-row flex justify-between items-center bg-base-200 p-4 mx-4 mb-2 rounded-xl shadow-sm transition-all" data-id="${index}">
@@ -203,15 +259,14 @@ export default class extends Controller {
                         <span class="drag-handle cursor-grab active:cursor-grabbing text-base-content/40 hover:text-base-content px-1">
                             <i class="fa-solid fa-grip-vertical"></i>
                         </span>
-
                         <div class="flex items-center gap-2">
                             <span class="badge badge-neutral font-bold">${index + 1}</span>
                             <span class="badge badge-primary">${typeLabel}</span>
                             <span class="font-bold text-base-content">${riddle.question}</span>
                         </div>
                     </div>
-
-                    <div class="flex gap-2">
+                    <div class="flex items-center gap-2">
+                        ${qrButtonHtml}
                         <button type="button" class="btn btn-sm btn-ghost text-primary" data-action="click->riddle#openModal" data-index="${index}" title="Modifier">
                             <i class="fa-solid fa-pen"></i>
                         </button>
@@ -223,7 +278,6 @@ export default class extends Controller {
             `;
             this.riddlesListTarget.insertAdjacentHTML('beforeend', html);
         });
-
         this.initSortable();
     }
 }

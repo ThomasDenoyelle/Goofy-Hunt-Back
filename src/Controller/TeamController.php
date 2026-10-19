@@ -33,14 +33,14 @@ final class TeamController extends AbstractController
     }
 
     #[Route('/team/new', name: 'app_team_new')]
-    public function new(EntityManagerInterface $entityManager, Request $request): Response
+    public function new(EntityManagerInterface $entityManager, Request $request, #[CurrentUser] User $user): Response
     {
         $team = new Team();
         $form = $this->createForm(TeamType::class, $team);
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $team->setOwner($this->getUser());
+            $team->setOwner($user);
             $entityManager->persist($team);
             $entityManager->flush();
 

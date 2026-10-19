@@ -29,4 +29,5 @@ return [
     '@hotwired/turbo' => ['version' => '8.0.23'],
     '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
     'sortablejs' => ['version' => '1.15.7'],
+    'ulid' => ['version' => '3.0.2'],
 ];

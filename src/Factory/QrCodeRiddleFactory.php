@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\QrCodeRiddle;
+use Symfony\Component\Uid\Ulid;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -29,7 +30,7 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
             'orderNum' => self::faker()->numberBetween(1, 10),
             'penalityValue' => $penality,
             'postalCode' => self::faker()->postcode(),
-            'qrCodeValue' => self::faker()->text(),
+            'qrCodeValue' => Ulid::generate(),
             'question' => 'Question QR CODE N°'.($count + 1),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),

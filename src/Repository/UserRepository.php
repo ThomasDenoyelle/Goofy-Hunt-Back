@@ -85,7 +85,6 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     //    }
 
     /**
-     * @param Team $team
      * @return User[]
      */
     public function findByIsMemberOfTeam(Team $team): array
@@ -99,7 +98,6 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     }
 
     /**
-     * @param Team $team
      * @return User[]
      */
     public function findByIsOwnerOfTeam(Team $team): array

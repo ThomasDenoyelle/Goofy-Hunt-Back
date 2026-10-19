@@ -2,5 +2,8 @@
   "devDependencies": {
     "daisyui": "^5.7.43",
     "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "install": "^0.13.0"
   }
 }

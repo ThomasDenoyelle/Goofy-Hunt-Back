@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Uid\Ulid;
 
 final class TreasureHuntController extends AbstractController
 {
@@ -86,7 +87,7 @@ final class TreasureHuntController extends AbstractController
                     }
                     if ('qr' === $riddleData['type']) {
                         $riddle = new QrCodeRiddle();
-                        $riddle->setQrCodeValue('test'); // TODO: Generate QR code value
+                        $riddle->setQrCodeValue(!empty($riddleData['qrCodeValue']) ? $riddleData['qrCodeValue'] : Ulid::generate());
                     }
                     $riddle->setQuestion($riddleData['question']);
                     $riddle->setAddress($riddleData['address']);
@@ -140,6 +141,8 @@ final class TreasureHuntController extends AbstractController
                 foreach ($riddle->getChoices() as $choice) {
                     $data['choices'][] = ['label' => $choice->getLabel(), 'isTrue' => $choice->isTrue()];
                 }
+            } elseif ($riddle instanceof QrCodeRiddle) {
+                $data['qrCodeValue'] = $riddle->getQrCodeValue();
             }
             $riddlesArray[] = $data;
         }
@@ -202,6 +205,8 @@ final class TreasureHuntController extends AbstractController
                                 $choice->setIsTrue($choiceData['isTrue']);
                                 $riddle->addChoice($choice);
                             }
+                        } elseif ($riddle instanceof QrCodeRiddle) {
+                            $riddle->setQrCodeValue(!empty($riddleData['qrCodeValue']) ? $riddleData['qrCodeValue'] : Ulid::generate());
                         }
                     }
                 }
