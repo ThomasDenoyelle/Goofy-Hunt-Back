@@ -21,6 +21,9 @@
                     Aucune équipe trouvée.
                 </li>
             {% endfor %}
+            <div class="p-4 border-t border-base-200 flex justify-center">
+                {{ include('pagination/_pagination_live.html.twig', {list: this.teams}, with_context: false) }}
+            </div>
         </ul>
         <input type="radio" name="my_tabs_2" class="tab checked:text-secondary" aria-label="Mes teams"/>
         <ul class="tab-content list bg-base-100 rounded-xl shadow-md border border-base-300">
@@ -43,6 +46,9 @@
                     Aucune équipe trouvée.
                 </li>
             {% endfor %}
+            <div class="p-4 border-t border-base-200 flex justify-center">
+                {{ include('pagination/_pagination_live.html.twig', {list: this.userTeams(app.user)}, with_context: false) }}
+            </div>
         </ul>
         <label class="input ml-auto border border-(--color-secondary) rounded-xl outline-(--color-secondary)">
             <input
