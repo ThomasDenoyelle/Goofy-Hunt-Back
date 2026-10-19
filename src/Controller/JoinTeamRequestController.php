@@ -18,7 +18,7 @@ final class JoinTeamRequestController extends AbstractController
     {
         if (
             $user !== $this->getUser()
-            || $user !== $team->getOwner()
+            || $user === $team->getOwner()
             || in_array($user, (array) $team->getTeamates())
         ) {
             throw $this->createAccessDeniedException('You do not have permission to create this request');
