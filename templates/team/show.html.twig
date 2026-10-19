@@ -17,15 +17,22 @@
                 SUPPRIMER
             </button>
         </form>
-    {% endif %}
-    {% if app.user in members %}
+    {% elseif app.user in members %}
         <form method="post" action="{{ path('app_team_quit', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment quitter ce groupe ?');">
             <input type="hidden" name="_token" value="{{ csrf_token('team_quit_' ~ team.id ~ '_' ~ app.user.id) }}">
             <button type="submit" class="btn text-primary-content bg-red-400  font-bold border border-red-400 rounded-xl hover:bg-red-400/80 mb-1 transition">
                 QUITTER
             </button>
         </form>
+    {% elseif app.user not in jtrUsers %}
+        <form method="post" action="{{ path('app_jtr_new', {team: team.id, user: app.user.id}) }}" class="d-inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('jtr_new_' ~ app.user.id ~ '_' ~ team.id) }}">
+            <button type="submit" class="btn text-primary-content btn-primary  font-bold border mb-1 rounded-xl transition">
+                Demander a rejoindre
+            </button>
+        </form>
     {% endif %}
+
     <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300">
         <li class="p-4 pb-2 text-xs font-bold uppercase opacity-60 tracking-wider">
             Propriétaire
