@@ -84,6 +84,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
             ),
             denormalizationContext: ['groups' => ['user_write']],
             processor: UserPasswordHasherProcessor::class,
+            security: "is_granted('ROLE_USER') and object == user"
         ),
     ]
 )]
