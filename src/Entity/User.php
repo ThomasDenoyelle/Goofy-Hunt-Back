@@ -83,8 +83,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 description: 'Creates a new user account and hashes the password.',
             ),
             denormalizationContext: ['groups' => ['user_write']],
-            processor: UserPasswordHasherProcessor::class,
-            security: "is_granted('ROLE_USER') and object == user"
+            security: "is_granted('ROLE_USER') and object == user",
+            processor: UserPasswordHasherProcessor::class
         ),
     ]
 )]
