@@ -8,52 +8,66 @@
             VOS GOOFY HUNTS
         </h1>
     </div>
-    <div class="max-w-7xl mx-auto px-4 pb-12">
-        <ul class="list bg-base-100 rounded-xl shadow-md border border-base-300 gap-6 p-6">
-            <li class="p-4 pb-2">
-                <div class="flex justify-between items-center">
-                    <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Liste des Goofy Hunts ({{ treasureHunts.getTotalItemCount() }})</span>
-                    <a href="{{ path('app_treasure_hunt_new') }}" class="btn btn-secondary gap-3">
-                        <i class="fa-solid fa-plus"></i>
-                        Créer une Goofy Hunt
-                    </a>
-                </div>
-            </li>
-            {% for hunt in treasureHunts %}
-                <li class="list-row relative justify-between hover:bg-base-200/50 transition-colors items-center">
-                    <a href="" class="after:absolute after:inset-0">
-                        {{ hunt.title }}
-                    </a>
-                    <div class="relative z-10 flex gap-2">
-                        <span class="badge badge-sm badge-accent">{{ hunt.riddles|length }} énigme(s)</span>
-                        <button class="badge badge-sm badge-info" onclick="reviews_modal_{{ hunt.id }}.showModal()"><i class="fas fa-comment"></i> {{ hunt.reviews|length }} avis</button>
-                    </div>
-                    <span>Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
-                    <span class="relative z-10 flex gap-3">
-                        <a href="{{ path('app_treasure_hunt_edit', {id: hunt.id}) }}" class="hover:text-secondary transition-colors">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </a>
-                        <button type="button" class="hover:text-error transition-colors" onclick="delete_modal_{{ hunt.id }}.showModal()">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </span>
-                </li>
-                {{ include('treasure_hunt/_delete_modal.html.twig', {hunt: hunt}) }}
-                {{ include('review/_review_modal.html.twig', {hunt: hunt}) }}
-                {{ include('review/_review_new_modal.html.twig', {hunt: hunt}) }}
-                {{ include('review/_review_edit_modal.html.twig', {hunt: hunt}) }}
-            {% else %}
-            <li class="text-center text-sm opacity-60">
-                Aucune Goofy Hunt trouvée.
-            </li>
-            <li class="text-center opacity-60">
-                <a href="{{ path('app_treasure_hunt_new') }}" class="btn btn-dash">Créer une Goofy Hunt</a>
-            </li>
-            {% endfor %}
-        </ul>
 
-        <div class="p-4 border-t border-base-200 flex justify-center">
-            {{ include('pagination/_pagination.html.twig', {list: treasureHunts}, with_context: false) }}
+    <div class="max-w-7xl mx-auto px-4 pb-12">
+        {# Le conteneur principal qui englobe le header, la liste ET la pagination #}
+        <div class="bg-base-100 rounded-2xl shadow-md border border-base-300 overflow-hidden">
+
+            {# 1. L'en-tête (Header) #}
+            <div class="p-4 sm:p-6 border-b border-base-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-base-100">
+                <span class="text-xs font-bold uppercase tracking-wider text-base-content/70">
+                    Liste des Goofy Hunts ({{ treasureHunts.getTotalItemCount() }})
+                </span>
+                <a href="{{ path('app_treasure_hunt_new') }}" class="btn btn-secondary gap-3">
+                    <i class="fa-solid fa-plus"></i>
+                    Créer une Goofy Hunt
+                </a>
+            </div>
+
+            {# 2. La liste des éléments (UL) #}
+            <ul class="list divide-base-200">
+                {% for hunt in treasureHunts %}
+                    <li class="list-row relative justify-between hover:bg-base-200/50 transition-colors items-center p-4">
+                        <a href="" class="after:absolute after:inset-0 font-bold text-base-content">
+                            {{ hunt.title }}
+                        </a>
+                        <div class="relative z-10 flex gap-2">
+                            <span class="badge badge-sm badge-accent">{{ hunt.riddles|length }} énigme(s)</span>
+                            <button class="badge badge-sm badge-info hover:scale-95 transition-transform" onclick="reviews_modal_{{ hunt.id }}.showModal()">
+                                <i class="fas fa-comment mr-1"></i> {{ hunt.reviews|length }} avis
+                            </button>
+                        </div>
+                        <span class="text-sm">Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
+                        <span class="relative z-10 flex gap-3">
+                            <a href="{{ path('app_treasure_hunt_edit', {id: hunt.id}) }}" class="btn btn-sm btn-ghost text-secondary hover:bg-secondary/20 transition-colors">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </a>
+                            <button type="button" class="btn btn-sm btn-ghost text-error hover:bg-error/20 transition-colors" onclick="delete_modal_{{ hunt.id }}.showModal()">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </span>
+                    </li>
+
+                    {# Inclusion des modales en dehors du flux visuel direct du <li> #}
+                    {{ include('treasure_hunt/_delete_modal.html.twig', {hunt: hunt}) }}
+                    {{ include('review/_review_modal.html.twig', {hunt: hunt}) }}
+                    {{ include('review/_review_new_modal.html.twig', {hunt: hunt}) }}
+                    {{ include('review/_review_edit_modal.html.twig', {hunt: hunt}) }}
+                {% else %}
+                    <li class="p-8 text-center text-sm font-medium text-base-content/60">
+                        Aucune Goofy Hunt trouvée.
+                        <div class="mt-4">
+                            <a href="{{ path('app_treasure_hunt_new') }}" class="btn btn-outline btn-secondary">Créer une Goofy Hunt</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {# 3. La zone de pagination placée en bas de la carte, en dehors du <ul> #}
+            <div class="p-4 border-t border-base-200 flex justify-center bg-base-100">
+                {{ include('pagination/_pagination.html.twig', {list: treasureHunts}) }}
+            </div>
+
         </div>
     </div>
 {% endblock %}
