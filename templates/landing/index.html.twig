@@ -1,78 +1,35 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="goofy">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>{% block title %}Goofy Hunt{% endblock %}</title>
-
-    <link
-        rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>"
-    >
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Chau+Philomene+One:ital@0;1&family=Lilita+One&display=swap"
-        rel="stylesheet"
-    >
-
-    {% block stylesheets %}
-    {% endblock %}
-
-    {% block javascripts %}
-        {% block importmap %}
-            {{ importmap('app') }}
-        {% endblock %}
-    {% endblock %}
-
-    {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-
-    {% if frankenphp_hot_reload %}
-        <meta
-            name="frankenphp-hot-reload:url"
-            content="{{ frankenphp_hot_reload }}"
-        >
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script
-            src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm"
-            type="module"
-        ></script>
-    {% endif %}
-</head>
+{% extends 'base.html.twig' %}
 
 {% block body %}
-    <main class="min-h-screen px-5 py-8 sm:px-8 lg:px-12">
-        <div class="mx-auto max-w-6xl">
-            <header class="flex items-center gap-4">
+    <main class="fixed inset-0 overflow-hidden flex flex-col justify-center items-center px-6 p-4 bg-base-100">
+        <div class="w-full max-w-6xl mx-auto">
+            <header class="flex items-center justify-center md:justify-start gap-4 mb-6 sm:mb-10">
                 <h1
-                    class="font-title text-5xl font-bold leading-none
-                       sm:text-6xl
-                       xl:text-7xl"
+                    class="font-title text-4xl font-bold leading-none
+                       sm:text-5xl
+                       xl:text-6xl"
                 >
                     GOOFY HUNT
                 </h1>
                 <img
                     src="{{ asset('img/default_avatar.png') }}"
                     alt="Logo Goofy Hunt"
-                    class="w-16 shrink-0
-                       sm:w-18
-                       lg:w-20"
+                    class="w-12 shrink-0
+                       sm:w-16"
                 >
             </header>
+
             <section
-                class="mt-8 grid items-center gap-10
+                class="grid items-center gap-6
                    md:grid-cols-2
-                   lg:gap-16"
+                   lg:gap-12"
             >
-                <div class="order-2 flex flex-col md-order-1">
-                    <div class="font-body text-lg leading-relaxed sm:text-xl lg:text-2xl">
-                        <p class="mb-6">
+                <div class="order-2 flex flex-col md:order-1 text-center md:text-left">
+                    <div class="font-body text-base leading-snug sm:text-lg lg:text-xl">
+                        <p class="mb-4">
                             Bienvenue dans votre goofy hunt.
                         </p>
-                        <p class="mb-6">
+                        <p class="mb-4">
                             En tant que concepteur vous allez créer des chasses
                             et énigmes, tous plus goofy les uns que les autres.
                         </p>
@@ -81,59 +38,71 @@
                             pour amuser les goofy users.
                         </p>
                     </div>
-
                     <div
-                        class="mt-8 flex flex-col gap-4
+                        class="mt-6 flex flex-col gap-4 justify-center md:justify-start
                            sm:flex-row"
                     >
-
+                        {% if not app.user %}
                         <a
                             href="{{ path('app_login') }}"
-                            class="rounded-4xl
+                            class="rounded-full
                                border-2 border-black
                                bg-yellow-custom
-                               px-6 py-2
+                               px-8 py-3
                                text-center
                                font-title
                                text-lg
                                transition
-                               hover:scale-105"
+                               hover:scale-105 shadow-md"
                         >
                             SE CONNECTER
                         </a>
                         <a
                             href="{{ path('app_user_new') }}"
-                            class="rounded-4xl
+                            class="rounded-full
                                border-2 border-black
                                bg-yellow-custom
-                               px-6 py-2
+                               px-8 py-3
                                text-center
                                font-title
                                text-lg
                                transition
-                               hover:scale-105"
+                               hover:scale-105 shadow-md"
                         >
                             S'INSCRIRE
                         </a>
+                        {% else %}
+                            <a
+                                href="{{ path('app_treasure_hunt_new') }}"
+                                class="rounded-full
+                               border-2 border-black
+                               bg-yellow-custom
+                               px-8 py-3
+                               text-center
+                               font-title
+                               text-lg
+                               transition
+                               hover:scale-105 shadow-md"
+                            >
+                                CRÉER VOTRE GOOFY HUNT
+                            </a>
+                        {% endif %}
                     </div>
+
                 </div>
 
                 <div
-                    class="order-1 flex justify-center
+                    class="order-1 flex justify-center items-center
                            md:order-2"
                 >
                     <img
                         src="{{ asset('img/map.png') }}"
                         alt="Carte d'une chasse au trésor"
-                        class="w-full max-w-md
-                               object-contain
-                               md:max-w-lg
-                               lg:max-w-xl"
+                        class="w-full max-w-[16rem] sm:max-w-xs md:max-w-md max-h-[30vh] md:max-h-[45vh]
+                               object-contain drop-shadow-xl"
                     >
                 </div>
             </section>
         </div>
     </main>
 {% endblock %}
-
-</html>
