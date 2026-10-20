@@ -115,25 +115,26 @@
 
        {# Footer Start #}
         <footer class="bg-primary text-base-100 py-4 sm:py-6 mt-auto border-t-[3px] border-black">
-            <div class="mx-auto max-w-6xl px-5 flex flex-col md:flex-row justify-between items-center gap-5 sm:gap-6 font-body tracking-wide">
+            <div class="mx-auto max-w-6xl px-4 w-full flex items-center justify-between gap-2 font-body tracking-wide">
 
-                {# Liens de navigation #}
-                <nav class="flex flex-wrap justify-center md:justify-start items-center gap-3 sm:gap-4 text-base font-bold">
-                    <a href="{{ path('app_faq') }}" class="flex items-center gap-2 px-4 py-2 bg-base-100 text-black border-2 border-black rounded-2xl hover:bg-black hover:text-primary transition-all hover:-translate-y-1 shadow-sm">
+                <div class="flex-1 flex justify-start">
+                    <a href="{{ path('app_faq') }}" class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 bg-base-100 text-black border-2 border-black rounded-2xl hover:bg-black hover:text-primary transition-all hover:-translate-y-1 shadow-sm text-sm sm:text-base font-bold whitespace-nowrap">
                         <i class="fa-solid fa-circle-question"></i> FAQ
                     </a>
-                    <a href="#" class="flex items-center gap-2 px-4 py-2 bg-base-100 text-black border-2 border-black rounded-2xl hover:bg-black hover:text-primary transition-all hover:-translate-y-1 shadow-sm">
-                        <i class="fa-solid fa-scale-balanced"></i> Règles (RGP)
-                    </a>
-                </nav>
+                </div>
 
-                {# Droits & Crédits #}
-                <aside class="text-center md:text-right">
-                    <p class="font-bold text-lg text-black uppercase tracking-widest">© 2026 Goofy Hunt</p>
-                    <p class="text-sm font-bold text-base-100 mt-1">
+                <aside class="flex-none text-center">
+                    <p class="font-bold text-sm sm:text-lg text-black uppercase tracking-widest whitespace-nowrap">© 2026 Goofy Hunt</p>
+                    <p class="text-xs sm:text-sm font-bold text-base-100 mt-1 whitespace-nowrap">
                         Créé avec <i class="fa-solid fa-heart text-black mx-1"></i> par des goofies.
                     </p>
                 </aside>
+
+                <div class="flex-1 flex justify-end">
+                    <a href="#" class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 bg-base-100 text-black border-2 border-black rounded-2xl hover:bg-black hover:text-primary transition-all hover:-translate-y-1 shadow-sm text-sm sm:text-base font-bold whitespace-nowrap">
+                        <i class="fa-solid fa-scale-balanced"></i> Règles (RGP)
+                    </a>
+                </div>
 
             </div>
         </footer>
