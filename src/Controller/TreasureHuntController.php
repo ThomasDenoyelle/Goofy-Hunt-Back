@@ -20,10 +20,12 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Ulid;
 
 final class TreasureHuntController extends AbstractController
 {
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/treasure_hunt', name: 'app_treasure_hunt')]
     public function index(TreasureHuntRepository $treasureHuntRepository, #[CurrentUser] User $user, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
     {
@@ -58,6 +60,7 @@ final class TreasureHuntController extends AbstractController
         ]);
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/treasure_hunt/new', name: 'app_treasure_hunt_new')]
     public function create(EntityManagerInterface $entityManager, Request $request): Response
     {
@@ -110,9 +113,18 @@ final class TreasureHuntController extends AbstractController
         ]);
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/treasure_hunt/{id<\d+>}/edit', name: 'app_treasure_hunt_edit')]
     public function edit(#[MapEntity(expr: 'repository.find(id)')] TreasureHunt $hunt, EntityManagerInterface $entityManager, Request $request, #[CurrentUser] User $user): Response
     {
+        $team = $hunt->getCreatedBy();
+
+        $isOwner = $team->getOwner() === $user;
+        $isTeammate = $team->getTeamates()->contains($user);
+
+        if (!$isOwner && !$isTeammate && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException("Vous n'êtes pas autorisé à modifier cette chasse au trésor.");
+        }
         $riddlesArray = [];
         foreach ($hunt->getRiddles() as $riddle) {
             $type = 'textfield';
@@ -231,9 +243,18 @@ final class TreasureHuntController extends AbstractController
         ]);
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/treasure_hunt/{id<\d+>}/delete', name: 'app_treasure_hunt_delete', methods: ['POST'])]
     public function delete(#[MapEntity(expr: 'repository.find(id)')] TreasureHunt $hunt, EntityManagerInterface $entityManager, #[CurrentUser] User $user, Request $request): Response
     {
+        $team = $hunt->getCreatedBy();
+
+        $isOwner = $team->getOwner() === $user;
+        $isTeammate = $team->getTeamates()->contains($user);
+
+        if (!$isOwner && !$isTeammate && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException("Vous n'êtes pas autorisé à supprimer cette chasse au trésor.");
+        }
         if ($this->isCsrfTokenValid('delete'.$hunt->getId(), $request->request->get('_token'))) {
             $entityManager->remove($hunt);
             $entityManager->flush();

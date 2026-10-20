@@ -12,15 +12,18 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class TeamController extends AbstractController
 {
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/teams', name: 'app_team_list')]
     public function index(): Response
     {
         return $this->render('team/list.html.twig');
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/team/{team}/show', name: 'app_team_show', requirements: ['team' => '\d+'])]
     public function show(?Team $team, UserRepository $userRepository): Response
     {
@@ -32,6 +35,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/team/new', name: 'app_team_new')]
     public function new(EntityManagerInterface $entityManager, Request $request, #[CurrentUser] User $user): Response
     {
@@ -52,6 +56,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/team/{team}/delete', name: 'app_team_delete', requirements: ['team' => '\d+'])]
     public function delete(
         ?Team $team,
@@ -76,6 +81,7 @@ final class TeamController extends AbstractController
         return $this->redirectToRoute('app_team_list');
     }
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/team/{team}/quit', name: 'app_team_quit', requirements: ['team' => '\d+'])]
     public function quit(
         ?Team $team,
