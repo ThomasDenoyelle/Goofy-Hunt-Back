@@ -7,11 +7,13 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Dto\UserAvatar;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
 use App\State\UserAvatarProvider;
+use App\State\UserPasswordHasherProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -73,6 +75,14 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 description: 'Delete a user',
             ),
         ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Creates a user (Register)',
+                description: 'Creates a new user account and hashes the password.',
+            ),
+            denormalizationContext: ['groups' => ['user_write']],
+            processor: UserPasswordHasherProcessor::class,
+        ),
     ]
 )]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
@@ -100,6 +110,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     #[ORM\Column]
     #[Assert\Length(max: 100)]
+    #[Groups(['user_write'])]
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
