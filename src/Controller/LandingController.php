@@ -11,8 +11,6 @@ final class LandingController extends AbstractController
     #[Route('/landing', name: 'app_landing')]
     public function index(): Response
     {
-        return $this->render('landing/index.html.twig', [
-            'controller_name' => 'LandingController',
-        ]);
+        return $this->render('landing/index.html.twig');
     }
 }
