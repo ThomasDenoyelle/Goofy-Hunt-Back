@@ -10,3 +10,8 @@ modules:
         - Doctrine:
               depends: Symfony
               cleanup: false
+        - \App\Tests\Support\Helper\ApiPlatform:
+                url: ''
+                base_path: '/api'
+                depends: Symfony
+
