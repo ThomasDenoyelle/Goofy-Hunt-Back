@@ -156,12 +156,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
+    /**
+     * @var Collection<int, JoinTeamRequest>
+     */
+    #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'member')]
+    private Collection $joinTeamRequests;
+
     public function __construct()
     {
         $this->ownedTeams = new ArrayCollection();
         $this->teams = new ArrayCollection();
         $this->reviews = new ArrayCollection();
         $this->treasureHuntAttempts = new ArrayCollection();
+        $this->joinTeamRequests = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -418,5 +425,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getAvatarName(): ?string
     {
         return $this->avatarName;
+    }
+
+    /**
+     * @return Collection<int, JoinTeamRequest>
+     */
+    public function getJoinTeamRequests(): Collection
+    {
+        return $this->joinTeamRequests;
+    }
+
+    public function addJoinTeamRequest(JoinTeamRequest $joinTeamRequest): static
+    {
+        if (!$this->joinTeamRequests->contains($joinTeamRequest)) {
+            $this->joinTeamRequests->add($joinTeamRequest);
+            $joinTeamRequest->setMember($this);
+        }
+
+        return $this;
+    }
+
+    public function removeJoinTeamRequest(JoinTeamRequest $joinTeamRequest): static
+    {
+        if ($this->joinTeamRequests->removeElement($joinTeamRequest)) {
+            // set the owning side to null (unless already changed)
+            if ($joinTeamRequest->getMember() === $this) {
+                $joinTeamRequest->setMember(null);
+            }
+        }
+
+        return $this;
     }
 }

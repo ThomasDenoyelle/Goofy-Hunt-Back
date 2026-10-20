@@ -25,10 +25,12 @@ final class TeamController extends AbstractController
     public function show(?Team $team, UserRepository $userRepository): Response
     {
         $members = $userRepository->findByIsMemberOfTeam($team);
+        $jtrUsers = $userRepository->findByRequestedToJoinATeam($team);
 
         return $this->render('team/show.html.twig', [
             'team' => $team,
             'members' => $members,
+            'jtrUsers' => $jtrUsers,
         ]);
     }
 

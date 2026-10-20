@@ -109,4 +109,17 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return User[]
+     */
+    public function findByRequestedToJoinATeam(Team $team): array
+    {
+        return $this->createQueryBuilder('u')
+            ->innerJoin('u.joinTeamRequests', 'jtr')
+            ->andWhere('jtr.team = :id')
+            ->setParameter('id', $team->getId())
+            ->getQuery()
+            ->getResult();
+    }
 }
