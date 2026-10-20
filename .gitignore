@@ -42,3 +42,5 @@ phpstan.neon
 ###< lexik/jwt-authentication-bundle ###
 
 reference.php
+
+/node_modules
