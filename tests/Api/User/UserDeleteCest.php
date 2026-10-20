@@ -17,4 +17,19 @@ final class UserDeleteCest
 
         $I->seeResponseCodeIs(401);
     }
+
+    public function authenticatedUserCanDeleteOwnProfile(ApiTester $I): void
+    {
+        $user = UserFactory::createOne();
+
+        $user = $I->grabEntityFromRepository(\App\Entity\User::class, [
+            'id' => $user->getId(),
+        ]);
+
+        $I->amLoggedInAs($user);
+
+        $I->sendDelete('/api/users/'.$user->getId());
+
+        $I->seeResponseCodeIsSuccessful();
+    }
 }
