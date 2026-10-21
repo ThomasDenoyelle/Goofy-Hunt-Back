@@ -16,6 +16,8 @@ class ApiPlatform extends REST
 
     /**
      * Executed before suite.
+     *
+     * @param array<string, mixed> $settings
      */
     public function _beforeSuite(array $settings = []): void
     {
@@ -28,6 +30,9 @@ class ApiPlatform extends REST
     /**
      * {@inheritDoc}
      * Override to send HTTP headers.
+     *
+     * @param array<string, mixed> $params
+     * @param array<string, mixed> $files
      */
     public function sendPatch(string $url, $params = [], array $files = []): ?string
     {
@@ -39,6 +44,9 @@ class ApiPlatform extends REST
     /**
      * {@inheritDoc}
      * Override to send HTTP headers.
+     *
+     * @param array<string, mixed> $params
+     * @param array<string, mixed> $files
      */
     public function sendPost(string $url, $params = [], array $files = []): ?string
     {
@@ -50,6 +58,9 @@ class ApiPlatform extends REST
     /**
      * {@inheritDoc}
      * Override to send HTTP headers.
+     *
+     * @param array<string, mixed> $params
+     * @param array<string, mixed> $files
      */
     public function sendPut(string $url, $params = [], array $files = []): ?string
     {
@@ -68,6 +79,8 @@ class ApiPlatform extends REST
 
     /**
      * Get JSON array as JSON string.
+     *
+     * @param array<string, mixed> $json
      */
     protected static function arrayAsJsonString(array $json): string
     {
@@ -80,20 +93,18 @@ class ApiPlatform extends REST
     protected function getShortClassName(string $className): ?string
     {
         try {
-            return (new \ReflectionClass($className))->getShortName();
+            return new \ReflectionClass($className)->getShortName();
         } catch (\ReflectionException) {
             $this->fail('Unable to get short class name from fully qualified class name '.$className);
-
-            return null;
         }
     }
 
     /**
      * Normalize list of properties to be JSON-LD valid.
      *
-     * @param array $propertiesTypes properties to normalize
+     * @param array<string, mixed> $propertiesTypes
      *
-     * @return array JSON-LD normalized properties
+     * @return array<string, mixed>
      */
     protected static function getJsonLdPropertiesTypes(array $propertiesTypes): array
     {
@@ -120,6 +131,9 @@ class ApiPlatform extends REST
 
     /**
      * Assert that the JSON response is an entity.
+     *
+     * @param array<string, mixed> $propertiesTypes
+     * @param array<string, mixed> $values
      */
     public function seeResponseIsAnItem(array $propertiesTypes, array $values = []): void
     {
@@ -149,6 +163,8 @@ class ApiPlatform extends REST
 
     /**
      * Assert that the JSON response is collection.
+     *
+     * @param array<string, mixed> $propertiesTypes
      */
     public function seeResponseIsACollection(string $className, string $collectionPath, array $propertiesTypes = []): void
     {
@@ -163,6 +179,8 @@ class ApiPlatform extends REST
 
     /**
      * Grab JSON response.
+     *
+     * @return array<string, mixed>|null
      */
     public function grabJsonResponse(): ?array
     {
@@ -170,8 +188,6 @@ class ApiPlatform extends REST
             return $this->grabDataFromResponseByJsonPath('$')[0];
         } catch (\Exception) {
             $this->fail('Response is not JSON');
-
-            return null;
         }
     }
 }
