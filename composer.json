@@ -104,8 +104,11 @@
         "start": [
             "Composer\\Config::disableProcessTimeout",
             "symfony serve:stop",
-            "symfony server:start -d",
+            "symfony server:start -d --no-tls",
             "php bin/console tailwind:build --watch"
+        ],
+        "jwt": [
+            "php bin/console lexik:jwt:generate-keypair --overwrite"
         ],
         "test:csfixer": [
             "php-cs-fixer fix --dry-run"

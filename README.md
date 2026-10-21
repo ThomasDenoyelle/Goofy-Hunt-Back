@@ -33,6 +33,7 @@ docker compose up -d
 - `composer start` : Start the Symfony web server.
 - `composer test` : Runs the tests (PHP CS Fixer, Twig CS Fixer, YAML linting, PHPStan, Codeception)
 - `composer fix` : Fix code errors with PHP CS Fixer
+- `composer jwt` : Generate a JWT key pair for authentication
 
 ## Example of a user
 
