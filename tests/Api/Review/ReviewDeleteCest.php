@@ -45,4 +45,23 @@ final class ReviewDeleteCest
         $I->sendDelete('/api/reviews/'.$review->getId());
         $I->seeResponseCodeIsSuccessful();
     }
+
+    public function authenticatedUserCannotDeleteOtherReview(ApiTester $I): void
+    {
+        $user = UserFactory::createOne();
+        $user2 = UserFactory::createOne();
+
+        $user = $I->grabEntityFromRepository(\App\Entity\User::class, [
+            'id' => $user->getId(),
+        ]);
+        $I->amLoggedInAs($user);
+
+        $review = ReviewFactory::createOne([
+            'reviewer' => $user2,
+        ]);
+
+        $I->sendDelete('/api/reviews/'.$review->getId());
+
+        $I->seeResponseCodeIs(403);
+    }
 }
