@@ -3,8 +3,8 @@ gesdinet_jwt_refresh_token:
     return_expiration: false
     cookie:
         enabled: true
-        same_site: none
+        same_site: lax
         path: /auth
         domain: null
         http_only: true
-        secure: true
+        secure: false
