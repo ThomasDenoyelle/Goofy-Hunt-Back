@@ -37,4 +37,20 @@ final class UserPatchCest
         $I->seeResponseIsAnEntity(User::class, '/api/users/'.$user->getId());
         $I->seeResponseContainsJson(['firstname' => 'Nouveau prénom']);
     }
+
+    public function authenticatedUserCannotPatchOtherUserProfile(ApiTester $I): void
+    {
+        $user = UserFactory::createOne();
+        $user2 = UserFactory::createOne();
+
+        $user2 = $I->grabEntityFromRepository(User::class, [
+            'id' => $user2->getId(),
+        ]);
+        $I->amLoggedInAs($user2);
+
+        $data = ['firstname' => 'Prénom'];
+        $I->sendPatch('/api/users/'.$user->getId(), $data);
+
+        $I->seeResponseCodeIs(403);
+    }
 }
