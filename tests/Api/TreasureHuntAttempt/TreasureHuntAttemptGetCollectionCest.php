@@ -13,6 +13,16 @@ use App\Tests\Support\ApiTester;
 
 final class TreasureHuntAttemptGetCollectionCest
 {
+    public function _before(ApiTester $I): void
+    {
+        $em = $I->grabService('doctrine.orm.entity_manager');
+
+        // Supprime les données pour isoler chaque test
+        $em->createQuery('DELETE FROM '.TreasureHuntAttempt::class)->execute();
+
+        $em->clear();
+    }
+
     public function tryToTest(ApiTester $I): void
     {
         $owner = UserFactory::createOne();

@@ -13,6 +13,15 @@ use App\Tests\Support\ApiTester;
 
 final class ReviewGetCollectionCest
 {
+    public function _before(ApiTester $I): void
+    {
+        $em = $I->grabService('doctrine.orm.entity_manager');
+
+        $em->createQuery('DELETE FROM '.Review::class)->execute();
+
+        $em->clear();
+    }
+
     public function getReviewCollection(ApiTester $I): void
     {
         $owner = UserFactory::createOne();
