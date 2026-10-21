@@ -11,6 +11,16 @@ use App\Tests\Support\ApiTester;
 
 final class TeamGetCollectionCest
 {
+    public function _before(ApiTester $I): void
+    {
+        $em = $I->grabService('doctrine.orm.entity_manager');
+
+        // Supprime les données pour isoler chaque test
+        $em->createQuery('DELETE FROM '.Team::class)->execute();
+
+        $em->clear();
+    }
+
     public function getTeamCollection(ApiTester $I): void
     {
         $user = UserFactory::createOne();

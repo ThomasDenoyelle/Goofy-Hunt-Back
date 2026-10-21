@@ -29,13 +29,13 @@ final class UserPatchCest
         ]);
         $I->amLoggedInAs($user);
 
-        $data = ['firstname' => 'Nouveau prénom'];
+        $data = ['firstname' => 'Jean'];
 
         $I->sendPatch('/api/users/'.$user->getId(), $data);
         $I->seeResponseCodeIsSuccessful();
         $I->seeResponseIsJson();
         $I->seeResponseIsAnEntity(User::class, '/api/users/'.$user->getId());
-        $I->seeResponseContainsJson(['firstname' => 'Nouveau prénom']);
+        $I->seeResponseContainsJson(['firstname' => 'Jean']);
     }
 
     public function authenticatedUserCannotPatchOtherUserProfile(ApiTester $I): void

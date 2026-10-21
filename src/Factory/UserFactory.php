@@ -33,8 +33,12 @@ final class UserFactory extends PersistentObjectFactory
         $firstname = self::faker()->firstName();
         $lastname = self::faker()->lastName();
 
+        // Supprimer les accents et caractères spéciaux pour l'e-mail
+        $emailFirstname = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $firstname);
+        $emailLastname = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $lastname);
+
         return [
-            'email' => strtolower($firstname.'.'.$lastname.'@example.com'),
+            'email' => strtolower($emailFirstname.'.'.$emailLastname.'@example.com'),
             'firstname' => $firstname,
             'lastname' => $lastname,
             'password' => 'test',
