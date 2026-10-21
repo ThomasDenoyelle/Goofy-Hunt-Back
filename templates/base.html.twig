@@ -111,31 +111,29 @@
         </div>
         {# Flashbag End #}
 
-        {% block body %}{% endblock %}
+        <main class="flex-grow min-h-screen flex flex-col">
+            {% block body %}{% endblock %}
+        </main>
 
        {# Footer Start #}
-        <footer class="bg-primary text-base-100 py-4 sm:py-6 mt-auto border-t-[3px] border-black">
-            <div class="mx-auto max-w-5xl px-4 w-full flex items-center justify-between gap-4 sm:gap-6 font-body tracking-wide">
-
-                <div class="flex-1 flex justify-center">
-                    <a href="{{ path('app_faq') }}" class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 bg-base-100 text-black border-2 border-black rounded-2xl hover:bg-base-200 transition-all hover:-translate-y-1 shadow-sm text-sm sm:text-base font-bold whitespace-nowrap">
-                        <i class="fa-solid fa-circle-question"></i> FAQ
-                    </a>
-                </div>
-
-                <aside class="flex-none text-center px-2 sm:px-4">
-                    <p class="font-bold text-sm sm:text-lg text-black uppercase tracking-widest whitespace-nowrap">© 2026 Goofy Hunt</p>
-                    <p class="text-xs sm:text-sm font-bold text-base-100 mt-1 whitespace-nowrap">
-                        Créé avec <i class="fa-solid fa-heart text-black mx-1"></i> par des goofies.
-                    </p>
-                </aside>
-
-                <div class="flex-1 flex justify-center">
-                    <a href="#" class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 bg-base-100 text-black border-2 border-black rounded-2xl hover:bg-base-200 transition-all hover:-translate-y-1 shadow-sm text-sm sm:text-base font-bold whitespace-nowrap">
-                        <i class="fa-solid fa-scale-balanced"></i> RGP
-                    </a>
-                </div>
-
+        <footer class="footer sm:footer-horizontal bg-primary text-neutral-content justify-around p-4">
+            <aside class="flex justify-center items-center">
+                <img src="{{ asset('img/platypus.png') }}" alt="Logo Goofy Hunt" class="w-18 h-auto">
+                <p>
+                    Goofy Hunt &copy; {{ 'now'|date('Y') }}
+                    <br />
+                    Never Stop Wander
+                </p>
+            </aside>
+            <div class="flex justify-around items-center gap-8 max-sm:pb-8 max-sm:gap-12">
+                <nav>
+                    <h3 class="footer-title text-lg">Social</h3>
+                    <a href="{{ path('app_faq') }}" class="link link-hover">FAQ</a>
+                </nav>
+                <nav>
+                    <h3 class="footer-title text-lg">Legal</h3>
+                    <a href="" class="link link-hover">RGPD</a>
+                </nav>
             </div>
         </footer>
         {# Footer End #}
