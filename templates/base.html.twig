@@ -111,7 +111,9 @@
         </div>
         {# Flashbag End #}
 
-        {% block body %}{% endblock %}
+        <main class="flex-grow min-h-screen flex flex-col">
+            {% block body %}{% endblock %}
+        </main>
 
        {# Footer Start #}
         <footer class="bg-primary text-base-100 py-4 sm:py-6 mt-auto border-t-[3px] border-black">
