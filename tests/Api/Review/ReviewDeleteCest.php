@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Api\Review;
 
 use App\Factory\ReviewFactory;
+use App\Factory\TeamFactory;
+use App\Factory\TreasureHuntFactory;
+use App\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
 
 final class ReviewDeleteCest
@@ -16,5 +19,30 @@ final class ReviewDeleteCest
         $I->sendDelete('/api/reviews/'.$review->getId());
 
         $I->seeResponseCodeIs(401);
+    }
+
+    public function authenticatedUserCanDeleteOwnReview(ApiTester $I): void
+    {
+        $user = UserFactory::createOne();
+        $user = $I->grabEntityFromRepository(\App\Entity\User::class, [
+            'id' => $user->getId(),
+        ]);
+        $I->amLoggedInAs($user);
+
+        $team = TeamFactory::createOne([
+            'owner' => $user,
+        ]);
+        $treasureHunt = TreasureHuntFactory::createOne([
+            'createdBy' => $team,
+        ]);
+
+        $review = ReviewFactory::createOne([
+            'rating' => 4,
+            'reviewer' => $user,
+            'treasureHunts' => $treasureHunt,
+        ]);
+
+        $I->sendDelete('/api/reviews/'.$review->getId());
+        $I->seeResponseCodeIsSuccessful();
     }
 }
