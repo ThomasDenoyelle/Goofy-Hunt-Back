@@ -68,12 +68,14 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
             ),
             normalizationContext: ['groups' => ['user_read', 'user_me']],
             denormalizationContext: ['groups' => ['user_write']],
+            security: "is_granted('ROLE_USER') and object == user"
         ),
         new Delete(
             openapi: new Operation(
                 summary: 'Delete a user',
                 description: 'Delete a user',
             ),
+            security: "is_granted('ROLE_USER') and object == user"
         ),
         new Post(
             openapi: new Operation(
@@ -81,7 +83,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 description: 'Creates a new user account and hashes the password.',
             ),
             denormalizationContext: ['groups' => ['user_write']],
-            processor: UserPasswordHasherProcessor::class,
+            security: "is_granted('ROLE_USER') and object == user",
+            processor: UserPasswordHasherProcessor::class
         ),
     ]
 )]
