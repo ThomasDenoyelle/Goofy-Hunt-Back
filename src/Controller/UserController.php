@@ -200,4 +200,18 @@ final class UserController extends AbstractController
 
         return $this->json(['avatarName' => $user->getAvatarName()]);
     }
+
+    #[Route('/api/me/avatar', name: 'api_me_avatar_delete', methods: ['DELETE'])]
+    public function deleteAvatar(EntityManagerInterface $em): JsonResponse
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        $user->setAvatarFile(null);
+        $user->setAvatarName(null);
+
+        $em->flush();
+
+        return $this->json(['message' => 'Avatar supprimé avec succès']);
+    }
 }
