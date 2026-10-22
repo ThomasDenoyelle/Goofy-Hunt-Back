@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -17,6 +18,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class UserController extends AbstractController
 {
@@ -174,5 +176,42 @@ final class UserController extends AbstractController
         return $this->render('user/show.html.twig', [
             'user' => $user,
         ]);
+    }
+
+    #[Route('/api/me/avatar', name: 'api_me_avatar_upload', methods: ['POST'])]
+    public function uploadAvatar(Request $request, ValidatorInterface $validator, EntityManagerInterface $em): JsonResponse
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+        $file = $request->files->get('avatarFile');
+
+        if (!$file) {
+            return $this->json(['error' => 'Fichier manquant'], 400);
+        }
+
+        $user->setAvatarFile($file);
+
+        $errors = $validator->validateProperty($user, 'avatarFile');
+        if (count($errors) > 0) {
+            return $this->json(['error' => $errors[0]->getMessage()], 422);
+        }
+
+        $em->flush();
+
+        return $this->json(['avatarName' => $user->getAvatarName()]);
+    }
+
+    #[Route('/api/me/avatar', name: 'api_me_avatar_delete', methods: ['DELETE'])]
+    public function deleteAvatar(EntityManagerInterface $em): JsonResponse
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        $user->setAvatarFile(null);
+        $user->setAvatarName(null);
+
+        $em->flush();
+
+        return $this->json(['message' => 'Avatar supprimé avec succès']);
     }
 }

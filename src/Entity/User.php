@@ -62,6 +62,10 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
             normalizationContext: ['groups' => ['user_read']],
         ),
         new Patch(
+            inputFormats: [
+                'json' => ['application/merge-patch+json', 'application/json'],
+                'multipart' => ['multipart/form-data'],
+            ],
             openapi: new Operation(
                 summary: 'Modify a user',
                 description: 'Modify a user',
@@ -161,10 +165,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         maxSizeMessage: 'Votre image est trop lourde ({{ size }} {{ suffix }}). La taille maximum autorisée est de {{ limit }} {{ suffix }}.',
         mimeTypesMessage: 'Veuillez uploader une image valide (JPEG, PNG, WEBP).'
     )]
+    #[Groups(['user_write'])]
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user_read', 'user_me', 'review_read'])]
+    #[Groups(['user_read', 'user_me', 'review_read', 'user_write'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]
