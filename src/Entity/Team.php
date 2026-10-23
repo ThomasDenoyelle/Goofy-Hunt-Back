@@ -87,7 +87,7 @@ class Team
     /**
      * @var Collection<int, JoinTeamRequest>
      */
-    #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'team')]
+    #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'team', orphanRemoval: true)]
     private Collection $joinTeamRequests;
 
     public function __construct()
