@@ -7,10 +7,6 @@ test:
         - php8.4
         - composer
     before_script:
-        - php -v
-        - composer --version
-        - php bin/console about --env=test
-        - php bin/console debug:dotenv DATABASE_URL --env=test
         - composer install
     script:
         - composer test
