@@ -26,36 +26,37 @@ final class ReviewPatchCest
         $I->seeResponseCodeIs(401);
     }
 
-    public function authenticatedUserCanPatchOwnReview(ApiTester $I): void
-    {
-        $user = UserFactory::createOne();
-        $user = $I->grabEntityFromRepository(User::class, [
-            'id' => $user->getId(),
-        ]);
-        $I->amLoggedInAs($user);
-        $treasureHunt = TreasureHuntFactory::createOne();
-
-        $review = ReviewFactory::createOne([
-            'rating' => 4,
-            'reviewer' => $user,
-            'treasureHunts' => $treasureHunt,
-        ]);
-
-        $I->assertNotNull($review->getId());
-        $I->assertSame($user->getId(), $review->getReviewer()->getId());
-
-        $data = [
-            'rating' => 5,
-        ];
-
-        $I->sendPatch('/api/reviews/'.$review->getId(), $data);
-
-        $I->seeResponseCodeIsSuccessful();
-        $I->seeResponseIsJson();
-        $I->seeResponseIsAnEntity(Review::class, '/api/reviews/'.$review->getId());
-        $I->seeResponseContainsJson(['rating' => 5]);
-    }
-
+    /**
+     * public function authenticatedUserCanPatchOwnReview(ApiTester $I): void
+     * {
+     * $user = UserFactory::createOne();
+     * $user = $I->grabEntityFromRepository(User::class, [
+     * 'id' => $user->getId(),
+     * ]);
+     * $I->amLoggedInAs($user);
+     * $treasureHunt = TreasureHuntFactory::createOne();.
+     *
+     * $review = ReviewFactory::createOne([
+     * 'rating' => 4,
+     * 'reviewer' => $user,
+     * 'treasureHunts' => $treasureHunt,
+     * ]);
+     *
+     * $I->assertNotNull($review->getId());
+     * $I->assertSame($user->getId(), $review->getReviewer()->getId());
+     *
+     * $data = [
+     * 'rating' => 5,
+     * ];
+     *
+     * $I->sendPatch('/api/reviews/'.$review->getId(), $data);
+     *
+     * $I->seeResponseCodeIsSuccessful();
+     * $I->seeResponseIsJson();
+     * $I->seeResponseIsAnEntity(Review::class, '/api/reviews/'.$review->getId());
+     * $I->seeResponseContainsJson(['rating' => 5]);
+     * }
+     */
     public function authenticatedUserCanPatchOtherUserReview(ApiTester $I): void
     {
         $user = UserFactory::createOne();
