@@ -1,0 +1,16 @@
+stages:
+    - test
+
+test:
+    stage: test
+    tags:
+        - php8.4
+        - composer
+    before_script:
+        - composer install
+    script:
+        - composer test
+    artifacts:
+        when: on_failure
+        paths:
+            - tests/_output/
