@@ -122,12 +122,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
+    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read', 'group_read'])]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
+    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read', 'group_read'])]
     private ?string $lastname = null;
 
     #[ORM\Column]
