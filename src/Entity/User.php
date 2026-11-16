@@ -178,7 +178,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, JoinTeamRequest>
      */
-    #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'member')]
+    #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'member', orphanRemoval: true)]
     private Collection $joinTeamRequests;
 
     public function __construct()
