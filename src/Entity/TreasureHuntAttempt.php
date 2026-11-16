@@ -97,6 +97,9 @@ class TreasureHuntAttempt
     #[Groups(['treasure_hunt_attempt_read', 'treasure_hunt_attempt_write'])]
     private ?TreasureHunt $treasureHunt = null;
 
+    #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
+    private ?PlayerGroup $playerGroup = null;
+
     public function __construct()
     {
         $this->riddleAttempts = new ArrayCollection();
@@ -212,5 +215,17 @@ class TreasureHuntAttempt
     public function __toString(): string
     {
         return $this->treasureHunt;
+    }
+
+    public function getPlayerGroup(): ?PlayerGroup
+    {
+        return $this->playerGroup;
+    }
+
+    public function setPlayerGroup(?PlayerGroup $playerGroup): static
+    {
+        $this->playerGroup = $playerGroup;
+
+        return $this;
     }
 }

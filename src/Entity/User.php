@@ -181,6 +181,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'member', orphanRemoval: true)]
     private Collection $joinTeamRequests;
 
+    /**
+     * @var Collection<int, PlayerGroup>
+     */
+    #[ORM\OneToMany(targetEntity: PlayerGroup::class, mappedBy: 'owner', orphanRemoval: true)]
+    private Collection $playerOwnedGroups;
+
+    /**
+     * @var Collection<int, JoinGroupRequest>
+     */
+    #[ORM\OneToMany(targetEntity: JoinGroupRequest::class, mappedBy: 'member', orphanRemoval: true)]
+    private Collection $joinGroupRequests;
+
+    /**
+     * @var Collection<int, PlayerGroup>
+     */
+    #[ORM\ManyToMany(targetEntity: PlayerGroup::class, mappedBy: 'players')]
+    private Collection $playerGroups;
+
     public function __construct()
     {
         $this->ownedTeams = new ArrayCollection();
@@ -188,6 +206,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->reviews = new ArrayCollection();
         $this->treasureHuntAttempts = new ArrayCollection();
         $this->joinTeamRequests = new ArrayCollection();
+        $this->playerOwnedGroups = new ArrayCollection();
+        $this->joinGroupRequests = new ArrayCollection();
+        $this->playerGroups = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -471,6 +492,93 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             if ($joinTeamRequest->getMember() === $this) {
                 $joinTeamRequest->setMember(null);
             }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PlayerGroup>
+     */
+    public function getPlayerOwnedGroups(): Collection
+    {
+        return $this->playerOwnedGroups;
+    }
+
+    public function addPlayerOwnedGroup(PlayerGroup $playerOwnedGroups): static
+    {
+        if (!$this->playerOwnedGroups->contains($playerOwnedGroups)) {
+            $this->playerOwnedGroups->add($playerOwnedGroups);
+            $playerOwnedGroups->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlayerOwnedGroup(PlayerGroup $playerOwnedGroups): static
+    {
+        if ($this->playerOwnedGroups->removeElement($playerOwnedGroups)) {
+            // set the owning side to null (unless already changed)
+            if ($playerOwnedGroups->getOwner() === $this) {
+                $playerOwnedGroups->setOwner(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, JoinGroupRequest>
+     */
+    public function getJoinGroupRequests(): Collection
+    {
+        return $this->joinGroupRequests;
+    }
+
+    public function addJoinGroupRequest(JoinGroupRequest $joinGroupRequest): static
+    {
+        if (!$this->joinGroupRequests->contains($joinGroupRequest)) {
+            $this->joinGroupRequests->add($joinGroupRequest);
+            $joinGroupRequest->setMember($this);
+        }
+
+        return $this;
+    }
+
+    public function removeJoinGroupRequest(JoinGroupRequest $joinGroupRequest): static
+    {
+        if ($this->joinGroupRequests->removeElement($joinGroupRequest)) {
+            // set the owning side to null (unless already changed)
+            if ($joinGroupRequest->getMember() === $this) {
+                $joinGroupRequest->setMember(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PlayerGroup>
+     */
+    public function getPlayerGroups(): Collection
+    {
+        return $this->playerGroups;
+    }
+
+    public function addPlayerGroup(PlayerGroup $playerGroup): static
+    {
+        if (!$this->playerGroups->contains($playerGroup)) {
+            $this->playerGroups->add($playerGroup);
+            $playerGroup->addPlayer($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlayerGroup(PlayerGroup $playerGroup): static
+    {
+        if ($this->playerGroups->removeElement($playerGroup)) {
+            $playerGroup->removePlayer($this);
         }
 
         return $this;
