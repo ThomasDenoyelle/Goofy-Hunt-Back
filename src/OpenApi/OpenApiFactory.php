@@ -19,6 +19,20 @@ final readonly class OpenApiFactory implements OpenApiFactoryInterface
     {
         $openApi = ($this->decorated)($context);
 
+        $components = $openApi->getComponents();
+
+        $components = $components->withSecuritySchemes(
+            new \ArrayObject([
+                'JWT' => new Model\SecurityScheme(
+                    type: 'http',
+                    scheme: 'bearer',
+                    bearerFormat: 'JWT',
+                ),
+            ])
+        );
+
+        $openApi = $openApi->withComponents($components);
+
         $openApi->getPaths()->addPath(
             '/auth/refresh',
             new Model\PathItem(
