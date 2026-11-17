@@ -109,6 +109,11 @@ class RiddleAttempt
         return $this->isValid;
     }
 
+    public function getIsValid(): ?bool
+    {
+        return $this->isValid;
+    }
+
     public function setIsValid(bool $isValid): static
     {
         $this->isValid = $isValid;
