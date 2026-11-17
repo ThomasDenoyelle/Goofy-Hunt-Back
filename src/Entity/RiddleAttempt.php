@@ -58,7 +58,7 @@ class RiddleAttempt
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_attempt_read', 'riddle_attempt_create'])]
+    #[Groups(['treasure_hunt_attempt_read', 'riddle_attempt_create', 'riddle_attempt_read'])]
     private ?float $solvingTime = null;
 
     #[ORM\Column]
