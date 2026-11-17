@@ -53,20 +53,20 @@ class TreasureHuntAttempt
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?float $totalTime = null;
 
     #[ORM\Column]
     #[Assert\Date]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?\DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?\DateTimeImmutable $completedAt = null;
 
     #[ORM\Column(length: 20)]
@@ -77,12 +77,12 @@ class TreasureHuntAttempt
             'COMPLETED',
         ]
     )]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?string $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?User $player = null;
 
     /**
@@ -94,10 +94,11 @@ class TreasureHuntAttempt
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['treasure_hunt_attempt_read', 'treasure_hunt_attempt_write'])]
+    #[Groups(['treasure_hunt_attempt_read', 'treasure_hunt_attempt_write', 'group_read'])]
     private ?TreasureHunt $treasureHunt = null;
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?PlayerGroup $playerGroup = null;
 
     public function __construct()
