@@ -8,6 +8,7 @@ use App\Entity\MultipleChoiceRiddle;
 use App\Entity\QrCodeRiddle;
 use App\Entity\RiddleAttempt;
 use App\Entity\TextFieldRiddle;
+use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -36,16 +37,27 @@ class RiddleAttemptProcessor implements ProcessorInterface
 
         $riddle = $data->getRiddle();
         $attempt = $data->getTreasureHuntAttempt();
+        $user = $this->security->getUser();
 
         if (!$riddle || !$attempt) {
             throw new BadRequestHttpException('La tentative et l’énigme sont obligatoires.');
         }
 
-        if ($attempt->getPlayer() !== $this->security->getUser()) {
+        if (
+            !$user instanceof User
+            || $attempt->getPlayer()?->getId() !== $user->getId()
+        ) {
             throw new AccessDeniedHttpException('Vous ne pouvez pas modifier cette tentative.');
         }
 
-        if ($riddle->getTreasureHunt()->getId() !== $attempt->getTreasureHunt()->getId()) {
+        $riddleHunt = $riddle->getTreasureHunt();
+        $attemptHunt = $attempt->getTreasureHunt();
+
+        if (
+            !$riddleHunt
+            || !$attemptHunt
+            || $riddleHunt->getId() !== $attemptHunt->getId()
+        ) {
             throw new BadRequestHttpException('Cette énigme ne fait pas partie de cette chasse.');
         }
 
@@ -53,7 +65,7 @@ class RiddleAttemptProcessor implements ProcessorInterface
             throw new BadRequestHttpException('Cette partie n’est plus en cours.');
         }
 
-        $answer = trim((string) $data->getAnswer());
+        $answer = $data->getAnswer();
 
         if ('' === $answer) {
             throw new BadRequestHttpException('Une réponse est obligatoire.');
@@ -63,11 +75,16 @@ class RiddleAttemptProcessor implements ProcessorInterface
 
         // Vérification selon le type d'énigme.
         if ($riddle instanceof TextFieldRiddle) {
-            $isValid = mb_strtolower($answer) === mb_strtolower(
-                trim($riddle->getAnswer())
-            );
+            $expectedAnswer = $riddle->getAnswer();
+
+            $isValid = null !== $expectedAnswer
+                && mb_strtolower(trim($answer))
+                === mb_strtolower(trim($expectedAnswer));
         } elseif ($riddle instanceof QrCodeRiddle) {
-            $isValid = $answer === $riddle->getQrCodeValue();
+            $expectedAnswer = $riddle->getQrCodeValue();
+
+            $isValid = null !== $expectedAnswer
+                && $answer === $expectedAnswer;
         } elseif ($riddle instanceof MultipleChoiceRiddle) {
             if (!ctype_digit($answer)) {
                 throw new BadRequestHttpException('Identifiant de choix invalide.');

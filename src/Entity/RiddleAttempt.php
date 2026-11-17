@@ -12,7 +12,6 @@ use App\Repository\RiddleAttemptRepository;
 use App\State\RiddleAttemptProcessor;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleAttemptRepository::class)]
 #[ApiResource(
@@ -63,7 +62,6 @@ class RiddleAttempt
     private ?float $solvingTime = null;
 
     #[ORM\Column]
-    #[Assert\NotBlank]
     #[Groups(['treasure_hunt_attempt_read', 'riddle_attempt_read'])]
     private ?bool $isValid = null;
 
