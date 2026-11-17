@@ -97,7 +97,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['user_read', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
+    #[Groups(['user_read', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read', 'group_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
@@ -122,12 +122,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
+    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read', 'group_read'])]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
+    #[Groups(['user_read', 'user_write', 'user_me', 'team_read', 'review_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read', 'group_read'])]
     private ?string $lastname = null;
 
     #[ORM\Column]
@@ -169,7 +169,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user_read', 'user_me', 'review_read', 'user_write'])]
+    #[Groups(['user_read', 'user_me', 'review_read', 'user_write', 'group_read'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]
@@ -181,6 +181,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: JoinTeamRequest::class, mappedBy: 'member', orphanRemoval: true)]
     private Collection $joinTeamRequests;
 
+    /**
+     * @var Collection<int, PlayerGroup>
+     */
+    #[ORM\OneToMany(targetEntity: PlayerGroup::class, mappedBy: 'owner', orphanRemoval: true)]
+    #[Groups(['user_me'])]
+    private Collection $playerOwnedGroups;
+
+    /**
+     * @var Collection<int, PlayerGroup>
+     */
+    #[ORM\ManyToMany(targetEntity: PlayerGroup::class, mappedBy: 'players')]
+    #[Groups(['user_me'])]
+    private Collection $playerGroups;
+
     public function __construct()
     {
         $this->ownedTeams = new ArrayCollection();
@@ -188,6 +202,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->reviews = new ArrayCollection();
         $this->treasureHuntAttempts = new ArrayCollection();
         $this->joinTeamRequests = new ArrayCollection();
+        $this->playerOwnedGroups = new ArrayCollection();
+        $this->playerGroups = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -471,6 +487,63 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             if ($joinTeamRequest->getMember() === $this) {
                 $joinTeamRequest->setMember(null);
             }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PlayerGroup>
+     */
+    public function getPlayerOwnedGroups(): Collection
+    {
+        return $this->playerOwnedGroups;
+    }
+
+    public function addPlayerOwnedGroup(PlayerGroup $playerOwnedGroups): static
+    {
+        if (!$this->playerOwnedGroups->contains($playerOwnedGroups)) {
+            $this->playerOwnedGroups->add($playerOwnedGroups);
+            $playerOwnedGroups->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlayerOwnedGroup(PlayerGroup $playerOwnedGroups): static
+    {
+        if ($this->playerOwnedGroups->removeElement($playerOwnedGroups)) {
+            // set the owning side to null (unless already changed)
+            if ($playerOwnedGroups->getOwner() === $this) {
+                $playerOwnedGroups->setOwner(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PlayerGroup>
+     */
+    public function getPlayerGroups(): Collection
+    {
+        return $this->playerGroups;
+    }
+
+    public function addPlayerGroup(PlayerGroup $playerGroup): static
+    {
+        if (!$this->playerGroups->contains($playerGroup)) {
+            $this->playerGroups->add($playerGroup);
+            $playerGroup->addPlayer($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlayerGroup(PlayerGroup $playerGroup): static
+    {
+        if ($this->playerGroups->removeElement($playerGroup)) {
+            $playerGroup->removePlayer($this);
         }
 
         return $this;
