@@ -185,18 +185,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var Collection<int, PlayerGroup>
      */
     #[ORM\OneToMany(targetEntity: PlayerGroup::class, mappedBy: 'owner', orphanRemoval: true)]
+    #[Groups(['user_me'])]
     private Collection $playerOwnedGroups;
-
-    /**
-     * @var Collection<int, JoinGroupRequest>
-     */
-    #[ORM\OneToMany(targetEntity: JoinGroupRequest::class, mappedBy: 'member', orphanRemoval: true)]
-    private Collection $joinGroupRequests;
 
     /**
      * @var Collection<int, PlayerGroup>
      */
     #[ORM\ManyToMany(targetEntity: PlayerGroup::class, mappedBy: 'players')]
+    #[Groups(['user_me'])]
     private Collection $playerGroups;
 
     public function __construct()
@@ -207,7 +203,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->treasureHuntAttempts = new ArrayCollection();
         $this->joinTeamRequests = new ArrayCollection();
         $this->playerOwnedGroups = new ArrayCollection();
-        $this->joinGroupRequests = new ArrayCollection();
         $this->playerGroups = new ArrayCollection();
     }
 
@@ -521,36 +516,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($playerOwnedGroups->getOwner() === $this) {
                 $playerOwnedGroups->setOwner(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, JoinGroupRequest>
-     */
-    public function getJoinGroupRequests(): Collection
-    {
-        return $this->joinGroupRequests;
-    }
-
-    public function addJoinGroupRequest(JoinGroupRequest $joinGroupRequest): static
-    {
-        if (!$this->joinGroupRequests->contains($joinGroupRequest)) {
-            $this->joinGroupRequests->add($joinGroupRequest);
-            $joinGroupRequest->setMember($this);
-        }
-
-        return $this;
-    }
-
-    public function removeJoinGroupRequest(JoinGroupRequest $joinGroupRequest): static
-    {
-        if ($this->joinGroupRequests->removeElement($joinGroupRequest)) {
-            // set the owning side to null (unless already changed)
-            if ($joinGroupRequest->getMember() === $this) {
-                $joinGroupRequest->setMember(null);
             }
         }
 

@@ -15,6 +15,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: PlayerGroupRepository::class)]
 #[ApiResource(
@@ -73,23 +74,18 @@ class PlayerGroup
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le nom du groupe est obligatoire.')]
     #[Groups(['group_read', 'group_write', 'treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private string $groupName;
 
     #[ORM\Column(length: 15)]
-    #[Groups(['group_read', 'group_write'])]
-    private string $groupCode;
+    #[Groups(['group_read'])]
+    private ?string $groupCode = null;
 
     #[ORM\ManyToOne(inversedBy: 'playerOwnedGroups')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['group_read', 'group_write', 'treasure_hunt_read'])]
+    #[Groups(['group_read', 'treasure_hunt_read'])]
     private ?User $owner = null;
-
-    /**
-     * @var Collection<int, JoinGroupRequest>
-     */
-    #[ORM\OneToMany(targetEntity: JoinGroupRequest::class, mappedBy: 'playerGroup', orphanRemoval: true)]
-    private Collection $joinGroupRequests;
 
     /**
      * @var Collection<int, User>
@@ -107,7 +103,6 @@ class PlayerGroup
 
     public function __construct()
     {
-        $this->joinGroupRequests = new ArrayCollection();
         $this->players = new ArrayCollection();
         $this->treasureHuntAttempts = new ArrayCollection();
     }
@@ -149,36 +144,6 @@ class PlayerGroup
     public function setOwner(?User $owner): static
     {
         $this->owner = $owner;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, JoinGroupRequest>
-     */
-    public function getJoinGroupRequests(): Collection
-    {
-        return $this->joinGroupRequests;
-    }
-
-    public function addJoinGroupRequest(JoinGroupRequest $joinGroupRequest): static
-    {
-        if (!$this->joinGroupRequests->contains($joinGroupRequest)) {
-            $this->joinGroupRequests->add($joinGroupRequest);
-            $joinGroupRequest->setPlayerGroup($this);
-        }
-
-        return $this;
-    }
-
-    public function removeJoinGroupRequest(JoinGroupRequest $joinGroupRequest): static
-    {
-        if ($this->joinGroupRequests->removeElement($joinGroupRequest)) {
-            // set the owning side to null (unless already changed)
-            if ($joinGroupRequest->getPlayerGroup() === $this) {
-                $joinGroupRequest->setPlayerGroup(null);
-            }
-        }
 
         return $this;
     }
