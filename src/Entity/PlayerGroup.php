@@ -7,8 +7,10 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\PlayerGroupRepository;
+use App\State\PlayerGroupCreateProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -41,6 +43,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
             security: 'is_granted("ROLE_USER") and object.getOwner() == user',
             securityMessage: 'Seul le propriétaire du groupe peut la modifier.',
         ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Creates a group',
+                description: 'Creates a new player group.',
+            ),
+            normalizationContext: ['groups' => ['group_read']],
+            denormalizationContext: ['groups' => ['group_write']],
+            security: 'is_granted("ROLE_USER")',
+            securityMessage: 'Seul une personne connectée peut créer un groupe.',
+            processor: PlayerGroupCreateProcessor::class,
+        ),
         new Delete(
             openapi: new Operation(
                 summary: 'Delete a group',
@@ -67,7 +80,7 @@ class PlayerGroup
     #[Groups(['group_read', 'group_write'])]
     private string $groupCode;
 
-    #[ORM\ManyToOne(inversedBy: 'playerGroups')]
+    #[ORM\ManyToOne(inversedBy: 'playerOwnedGroups')]
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(['group_read', 'group_write', 'treasure_hunt_read'])]
     private ?User $owner = null;
