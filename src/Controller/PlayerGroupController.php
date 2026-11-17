@@ -86,4 +86,22 @@ final class PlayerGroupController extends AbstractController
             ], $playerGroups)),
         ]);
     }
+
+    public function ownerOfList(
+        PlayerGroupRepository $playerGroupRepository,
+        #[CurrentUser] User $user,
+    ): JsonResponse {
+        $playerGroups = $playerGroupRepository->findBy([
+            'owner' => $user,
+        ]);
+
+        return $this->json([
+            'playerGroups' => array_map(fn (PlayerGroup $playerGroup) => [
+                'id' => $playerGroup->getId(),
+                'groupName' => $playerGroup->getGroupName(),
+                'groupCode' => $playerGroup->getGroupCode(),
+                'playersCount' => $playerGroup->getPlayers()->count(),
+            ], $playerGroups),
+        ]);
+    }
 }
