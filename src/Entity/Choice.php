@@ -13,12 +13,12 @@ class Choice
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['riddle_read'])]
+    #[Groups(['riddle_read', 'treasure_hunt_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
-    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update', 'treasure_hunt_read'])]
     private ?string $label = null;
 
     #[ORM\Column]

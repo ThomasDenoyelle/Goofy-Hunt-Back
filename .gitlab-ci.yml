@@ -8,6 +8,7 @@ test:
         - composer
     before_script:
         - composer install
+        - npm install
     script:
         - composer test
     artifacts:

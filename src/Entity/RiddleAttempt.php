@@ -6,11 +6,12 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\RiddleAttemptRepository;
+use App\State\RiddleAttemptProcessor;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleAttemptRepository::class)]
 #[ApiResource(
@@ -36,6 +37,16 @@ use Symfony\Component\Validator\Constraints as Assert;
             ),
             security: "is_granted('ROLE_ADMIN')",
         ),
+        new Post(
+            openapi: new Operation(
+                summary: 'Create a riddleAttempt',
+                description: 'Create a riddleAttempt',
+            ),
+            normalizationContext: ['groups' => ['riddle_attempt_read']],
+            denormalizationContext: ['groups' => ['riddle_attempt_create']],
+            security: "is_granted('ROLE_USER')",
+            processor: RiddleAttemptProcessor::class,
+        ),
     ]
 )]
 class RiddleAttempt
@@ -47,16 +58,15 @@ class RiddleAttempt
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_attempt_read', 'riddle_attempt_create', 'riddle_attempt_read'])]
     private ?float $solvingTime = null;
 
     #[ORM\Column]
-    #[Assert\NotBlank]
     #[Groups(['treasure_hunt_attempt_read', 'riddle_attempt_read'])]
     private ?bool $isValid = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['riddle_attempt_read'])]
+    #[Groups(['riddle_attempt_read', 'riddle_attempt_create'])]
     private ?string $answer = null;
 
     #[ORM\Column]
@@ -69,11 +79,12 @@ class RiddleAttempt
 
     #[ORM\ManyToOne(inversedBy: 'riddleAttempts')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['riddle_attempt_create'])]
     private ?TreasureHuntAttempt $treasureHuntAttempt = null;
 
     #[ORM\ManyToOne(inversedBy: 'riddleAttempts')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['riddle_attempt_read'])]
+    #[Groups(['riddle_attempt_read', 'riddle_attempt_create'])]
     private ?Riddle $riddle = null;
 
     public function getId(): ?int
@@ -94,6 +105,11 @@ class RiddleAttempt
     }
 
     public function isValid(): ?bool
+    {
+        return $this->isValid;
+    }
+
+    public function getIsValid(): ?bool
     {
         return $this->isValid;
     }

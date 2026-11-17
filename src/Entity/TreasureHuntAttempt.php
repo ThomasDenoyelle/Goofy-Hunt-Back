@@ -6,8 +6,10 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TreasureHuntAttemptRepository;
+use App\State\TreasureHuntAttemptProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -37,6 +39,12 @@ use Symfony\Component\Validator\Constraints as Assert;
                 description: 'Delete a treasureHuntAttempt',
             ),
             security: "is_granted('ROLE_ADMIN')",
+        ),
+        new Post(
+            normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            denormalizationContext: ['groups' => ['treasure_hunt_attempt_write']],
+            security: "is_granted('ROLE_USER')",
+            processor: TreasureHuntAttemptProcessor::class,
         ),
     ]
 )]
@@ -86,7 +94,7 @@ class TreasureHuntAttempt
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_attempt_read', 'treasure_hunt_attempt_write'])]
     private ?TreasureHunt $treasureHunt = null;
 
     public function __construct()

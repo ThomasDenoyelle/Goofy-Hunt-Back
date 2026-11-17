@@ -20,7 +20,7 @@ final class ChoiceFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'isTrue' => self::faker()->boolean(),
+            'isTrue' => true,
             'label' => self::faker()->word(),
             'riddle' => MultipleChoiceRiddleFactory::random(),
         ];
