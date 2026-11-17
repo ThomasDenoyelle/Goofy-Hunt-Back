@@ -6,9 +6,11 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TreasureHuntAttemptRepository;
+use App\State\FinishTreasureHuntAttemptProcessor;
 use App\State\TreasureHuntAttemptProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -46,6 +48,12 @@ use Symfony\Component\Validator\Constraints as Assert;
             security: "is_granted('ROLE_USER')",
             processor: TreasureHuntAttemptProcessor::class,
         ),
+        new Patch(
+            normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            denormalizationContext: ['groups' => ['treasure_hunt_attempt_finish']],
+            security: "is_granted('ROLE_USER') and object.getPlayer() == user",
+            processor: FinishTreasureHuntAttemptProcessor::class,
+        ),
     ]
 )]
 class TreasureHuntAttempt
@@ -57,11 +65,10 @@ class TreasureHuntAttempt
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read', 'treasure_hunt_attempt_finish'])]
     private ?float $totalTime = null;
 
     #[ORM\Column]
-    #[Assert\Date]
     #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?\DateTimeImmutable $startedAt = null;
 
