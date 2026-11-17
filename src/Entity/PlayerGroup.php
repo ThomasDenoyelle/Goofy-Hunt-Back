@@ -79,7 +79,7 @@ class PlayerGroup
     private string $groupName;
 
     #[ORM\Column(length: 15)]
-    #[Groups(['group_read'])]
+    #[Groups(['user_me'])]
     private ?string $groupCode = null;
 
     #[ORM\ManyToOne(inversedBy: 'playerOwnedGroups')]
