@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
+use App\Controller\PlayerGroupController;
 use App\Repository\PlayerGroupRepository;
 use App\State\PlayerGroupCreateProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -21,6 +22,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ApiResource(
     operations: [
         new Get(
+            requirements: ['id' => '\d+'],
             openapi: new Operation(
                 summary: 'Retrieves a group',
                 description: 'Retrieves a group',
@@ -35,6 +37,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['group_read']]
         ),
         new Patch(
+            requirements: ['id' => '\d+'],
             openapi: new Operation(
                 summary: 'Modify a group',
                 description: 'Modify a group',
@@ -56,12 +59,46 @@ use Symfony\Component\Validator\Constraints as Assert;
             processor: PlayerGroupCreateProcessor::class,
         ),
         new Delete(
+            requirements: ['id' => '\d+'],
             openapi: new Operation(
                 summary: 'Delete a group',
                 description: 'Delete a group',
             ),
             security: 'is_granted("ROLE_USER") and object.getOwner() == user',
             securityMessage: 'Seul le propriétaire du groupe peut le supprimer.',
+        ),
+
+        new GetCollection(
+            uriTemplate: '/player_groups/owner_of',
+            controller: PlayerGroupController::class.'::ownerOfList',
+            openapi: new Operation(summary: 'List of groups where I am the owner'),
+            security: 'is_granted("ROLE_USER")',
+            read: false
+        ),
+        new GetCollection(
+            uriTemplate: '/player_groups/member_of',
+            controller: PlayerGroupController::class.'::memberOfList',
+            openapi: new Operation(summary: 'List of groups where I am a member'),
+            security: 'is_granted("ROLE_USER")',
+            read: false
+        ),
+        new Post(
+            uriTemplate: '/player_groups/join',
+            controller: PlayerGroupController::class.'::join',
+            openapi: new Operation(summary: 'Enter a group by code'),
+            security: 'is_granted("ROLE_USER")',
+            read: false,
+            deserialize: false
+        ),
+        new Post(
+            uriTemplate: '/player_groups/{id}/leave',
+            requirements: ['id' => '\d+'],
+            controller: PlayerGroupController::class.'::leave',
+            openapi: new Operation(summary: 'Leave a group'),
+            security: 'is_granted("ROLE_USER")',
+            input: false,
+            read: false,
+            deserialize: false
         ),
     ]
 )]
@@ -76,9 +113,9 @@ class PlayerGroup
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le nom du groupe est obligatoire.')]
     #[Groups(['group_read', 'group_write', 'treasure_hunt_read', 'treasure_hunt_attempt_read'])]
-    private string $groupName;
+    private ?string $groupName = null;
 
-    #[ORM\Column(length: 15)]
+    #[ORM\Column(length: 15, unique: true)]
     #[Groups(['user_me'])]
     private ?string $groupCode = null;
 
@@ -91,7 +128,7 @@ class PlayerGroup
      * @var Collection<int, User>
      */
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'playerGroups')]
-    #[Groups(['group_read', 'group_write'])]
+    #[Groups(['group_read'])]
     private Collection $players;
 
     /**
