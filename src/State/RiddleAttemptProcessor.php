@@ -73,27 +73,14 @@ class RiddleAttemptProcessor implements ProcessorInterface
 
         $isValid = false;
 
-        // Vérification selon le type d'énigme.
         if ($riddle instanceof TextFieldRiddle) {
-            $expectedAnswer = $riddle->getAnswer();
-
-            $isValid = null !== $expectedAnswer
-                && mb_strtolower(trim($answer))
-                === mb_strtolower(trim($expectedAnswer));
+            $isValid = mb_strtolower(trim($answer))
+                === mb_strtolower(trim($riddle->getAnswer() ?? ''));
         } elseif ($riddle instanceof QrCodeRiddle) {
-            $expectedAnswer = $riddle->getQrCodeValue();
-
-            $isValid = null !== $expectedAnswer
-                && $answer === $expectedAnswer;
+            $isValid = $answer === $riddle->getQrCodeValue();
         } elseif ($riddle instanceof MultipleChoiceRiddle) {
-            if (!ctype_digit($answer)) {
-                throw new BadRequestHttpException('Identifiant de choix invalide.');
-            }
-
-            $choiceId = (int) $answer;
-
             foreach ($riddle->getChoices() as $choice) {
-                if ($choice->getId() === $choiceId) {
+                if ((string) $choice->getId() === $answer) {
                     $isValid = $choice->isTrue();
                     break;
                 }
@@ -102,10 +89,8 @@ class RiddleAttemptProcessor implements ProcessorInterface
             throw new BadRequestHttpException('Type d’énigme non supporté.');
         }
 
-        // Le résultat est toujours calculé par le serveur.
-        $now = new \DateTimeImmutable();
-
         $data->setIsValid($isValid);
+        $now = new \DateTimeImmutable();
         $data->setFinishedAt($now);
 
         $solvingTime = $data->getSolvingTime();
