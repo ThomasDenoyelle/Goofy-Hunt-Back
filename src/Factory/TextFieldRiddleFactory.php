@@ -19,17 +19,15 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        $penality = self::faker()->randomNumber(1);
-        $penality = $penality * 5 / 10;
         $count = self::count();
 
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
             'orderNum' => self::faker()->numberBetween(1, 10),
-            'penalityValue' => $penality,
+            'penalityValue' => self::faker()->numberBetween(1, 3),
             'postalCode' => self::faker()->postcode(),
-            'answer' => self::faker()->text(),
+            'answer' => 'réponse',
             'question' => 'Question TEXTE N°'.($count + 1),
             'placeDescription' => self::faker()->paragraph(2),
             'treasureHunt' => TreasureHuntFactory::random(),

@@ -20,15 +20,13 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        $penality = self::faker()->randomNumber(1);
-        $penality = $penality * 5 / 10;
         $count = self::count();
 
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
             'orderNum' => self::faker()->numberBetween(1, 10),
-            'penalityValue' => $penality,
+            'penalityValue' => self::faker()->numberBetween(1, 3),
             'postalCode' => self::faker()->postcode(),
             'qrCodeValue' => Ulid::generate(),
             'question' => 'Question QR CODE N°'.($count + 1),
