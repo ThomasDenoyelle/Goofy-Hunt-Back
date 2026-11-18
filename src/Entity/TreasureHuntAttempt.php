@@ -13,6 +13,8 @@ use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TreasureHuntAttemptRepository;
 use App\State\FinishTreasureHuntAttemptProcessor;
+use App\State\PauseTreasureHuntAttemptProcessor;
+use App\State\ResumeTreasureHuntAttemptProcessor;
 use App\State\TreasureHuntAttemptProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -48,7 +50,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'status' => new QueryParameter(
                     filter: new ExactFilter(),
                     property: 'status',
-                )
+                ),
             ]
         ),
         new Delete(
@@ -70,6 +72,19 @@ use Symfony\Component\Validator\Constraints as Assert;
             security: "is_granted('ROLE_USER') and object.getPlayer() == user",
             processor: FinishTreasureHuntAttemptProcessor::class,
         ),
+        new Patch(
+            uriTemplate: '/treasure_hunt_attempts/{id}/pause',
+            normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            denormalizationContext: ['groups' => ['treasure_hunt_attempt_pause']],
+            security: "is_granted('ROLE_USER') and object.getPlayer() == user",
+            processor: PauseTreasureHuntAttemptProcessor::class,
+        ),
+        new Patch(
+            uriTemplate: '/treasure_hunt_attempts/{id}/resume',
+            normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            security: "is_granted('ROLE_USER') and object.getPlayer() == user",
+            processor: ResumeTreasureHuntAttemptProcessor::class,
+        ),
     ]
 )]
 class TreasureHuntAttempt
@@ -81,7 +96,7 @@ class TreasureHuntAttempt
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read', 'treasure_hunt_attempt_finish'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read', 'treasure_hunt_attempt_finish', 'treasure_hunt_attempt_pause'])]
     private ?float $totalTime = null;
 
     #[ORM\Column]
