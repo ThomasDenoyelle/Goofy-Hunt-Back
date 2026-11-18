@@ -2,12 +2,14 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TreasureHuntAttemptRepository;
 use App\State\FinishTreasureHuntAttemptProcessor;
@@ -34,6 +36,20 @@ use Symfony\Component\Validator\Constraints as Assert;
                 description: 'Retrieves a list of treasureHuntAttempts',
             ),
             normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            parameters: [
+                'player.id' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'player.id'
+                ),
+                'treasureHunt.id' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'treasureHunt.id',
+                ),
+                'status' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'status',
+                )
+            ]
         ),
         new Delete(
             openapi: new Operation(
