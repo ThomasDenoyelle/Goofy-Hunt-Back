@@ -20,7 +20,7 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
             'title' => 'La hunt fonctionnelle',
             'description' => 'Cette hunt sert pour les tests',
             'riddles' => [
-                QrCodeRiddleFactory::createOne([
+                MultipleChoiceRiddleFactory::createOne([
                     'orderNum' => 1,
                 ]),
                 TextFieldRiddleFactory::createOne([
