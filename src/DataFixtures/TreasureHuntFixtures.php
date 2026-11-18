@@ -16,6 +16,19 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
+        TreasureHuntFactory::createOne([
+            'title' => 'La hunt fonctionnelle',
+            'description' => 'Cette hunt sert pour les tests',
+            'riddles' => [
+                QrCodeRiddleFactory::createOne([
+                    'orderNum' => 1,
+                ]),
+                TextFieldRiddleFactory::createOne([
+                    'orderNum' => 2,
+                ]),
+            ],
+        ]);
+
         $file = __DIR__.'/data/hunt.json';
         $data = json_decode(file_get_contents($file, true), true);
 
