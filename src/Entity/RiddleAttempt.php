@@ -84,7 +84,7 @@ class RiddleAttempt
 
     #[ORM\ManyToOne(inversedBy: 'riddleAttempts')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['riddle_attempt_read', 'riddle_attempt_create'])]
+    #[Groups(['riddle_attempt_read', 'riddle_attempt_create', 'treasure_hunt_attempt_read'])]
     private ?Riddle $riddle = null;
 
     public function getId(): ?int
