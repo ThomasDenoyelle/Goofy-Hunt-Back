@@ -24,6 +24,12 @@ final class AttemptStory extends Story
                 'status' => 'IN_PROGRESS',
             ]);
             foreach ($trAttempts as $trAttempt) {
+                // Group related to attempt
+                if (faker()->boolean(50)) {
+                    $playerGroups = $trAttempt->getPlayer()->getPlayerGroups();
+                    $trAttempt->setPlayerGroup($playerGroups[array_rand((array) $playerGroups)]);
+                }
+                // Riddle solves
                 // 75% chance to have all riddles solved for this attempt
                 if (faker()->boolean(75)) {
                     $riddles = $this->riddleRepository->findInOrderForOneHunt($treasureHunt->getId());
