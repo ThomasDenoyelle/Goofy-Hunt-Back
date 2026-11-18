@@ -26,8 +26,8 @@ final class AttemptStory extends Story
             foreach ($trAttempts as $trAttempt) {
                 // Group related to attempt
                 if (faker()->boolean(50)) {
-                    $playerGroups = $$trAttempt->getPlayer()->getPlayerGroups();
                     $trAttempt->setPlayerGroup($playerGroups[array_rand($playerGroups)]);
+                    $playerGroups = $trAttempt->getPlayer()->getPlayerGroups();
                 }
                 // Riddle solves
                 // 75% chance to have all riddles solved for this attempt
