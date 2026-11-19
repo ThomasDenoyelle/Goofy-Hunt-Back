@@ -3,7 +3,10 @@
 {% block title %}{{ team.name }}{% endblock %}
 
 {% block body %}
-    <div class="w-full bg-base-200 border-b border-base-300 py-8 px-4 sm:px-8 mb-8 shadow-sm">
+    <div class="w-full bg-base-200 border-b border-base-300 py-8 px-4 sm:px-8 mb-8 shadow-sm grid grid-cols-3 gap-4">
+        <a href="{{ path('app_team_list') }}" class="btn btn-secondary w-25 rounded-xl">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Retour
+        </a>
         <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center">
             {{ team.name|upper }}
         </h1>

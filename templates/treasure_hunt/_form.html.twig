@@ -1,6 +1,9 @@
 <div data-controller="riddle" data-riddle-items-value="{{ initial_riddles|default('[]') }}">
     {{ form_start(form, {attr: {class: 'px-3'}}) }}
     <div class="w-full bg-base-200 border-b border-base-300 py-4 px-4 sm:px-8 mb-4 shadow-sm">
+        <a href="{{ path('app_treasure_hunt') }}" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Retour
+        </a>
         <h1 class="font-extrabold tracking-tight text-base-content text-center mb-2">
             {{ form_widget(form.title, {attr: {class: 'input input-ghost text-3xl text-center w-full max-w-xl', placeholder: 'Titre de la Goofy Hunt'}}) }}
         </h1>
@@ -17,6 +20,7 @@
             </div>
             {{ include('treasure_hunt/_team_modal.html.twig') }}
         </div>
+
     </div>
 
     {{ include('enigma/_dynamic_list.html.twig') }}
