@@ -45,7 +45,7 @@ class FinishTreasureHuntAttemptProcessor implements ProcessorInterface
             throw new AccessDeniedException();
         }
 
-        if ('IN_PROGRESS' !== $data->getStatus()) {
+        if (!in_array($data->getStatus(), ['IN_PROGRESS', 'PAUSED'], true)) {
             throw new BadRequestHttpException('Cette tentative ne peut pas être terminée.');
         }
 
