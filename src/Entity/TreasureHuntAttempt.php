@@ -2,15 +2,19 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Repository\TreasureHuntAttemptRepository;
 use App\State\FinishTreasureHuntAttemptProcessor;
+use App\State\PauseTreasureHuntAttemptProcessor;
+use App\State\ResumeTreasureHuntAttemptProcessor;
 use App\State\TreasureHuntAttemptProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -34,6 +38,20 @@ use Symfony\Component\Validator\Constraints as Assert;
                 description: 'Retrieves a list of treasureHuntAttempts',
             ),
             normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            parameters: [
+                'player.id' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'player.id'
+                ),
+                'treasureHunt.id' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'treasureHunt.id',
+                ),
+                'status' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'status',
+                ),
+            ]
         ),
         new Delete(
             openapi: new Operation(
@@ -49,10 +67,35 @@ use Symfony\Component\Validator\Constraints as Assert;
             processor: TreasureHuntAttemptProcessor::class,
         ),
         new Patch(
+            openapi: new Operation(
+                summary: 'Reset the status of the attempt when the user finish',
+                description: 'Reset the status of the attempt when the user finish',
+            ),
             normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
             denormalizationContext: ['groups' => ['treasure_hunt_attempt_finish']],
             security: "is_granted('ROLE_USER') and object.getPlayer() == user",
             processor: FinishTreasureHuntAttemptProcessor::class,
+        ),
+        new Patch(
+            uriTemplate: '/treasure_hunt_attempts/{id}/pause',
+            openapi: new Operation(
+                summary: 'Pause the attempt',
+                description: 'Pause the attempt',
+            ),
+            normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            denormalizationContext: ['groups' => ['treasure_hunt_attempt_pause']],
+            security: "is_granted('ROLE_USER') and object.getPlayer() == user",
+            processor: PauseTreasureHuntAttemptProcessor::class,
+        ),
+        new Patch(
+            uriTemplate: '/treasure_hunt_attempts/{id}/resume',
+            openapi: new Operation(
+                summary: 'Resume the attempt',
+                description: 'Resume the attempt',
+            ),
+            normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
+            security: "is_granted('ROLE_USER') and object.getPlayer() == user",
+            processor: ResumeTreasureHuntAttemptProcessor::class,
         ),
     ]
 )]
@@ -65,7 +108,7 @@ class TreasureHuntAttempt
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read', 'treasure_hunt_attempt_finish'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read', 'group_read', 'treasure_hunt_attempt_finish', 'treasure_hunt_attempt_pause'])]
     private ?float $totalTime = null;
 
     #[ORM\Column]
