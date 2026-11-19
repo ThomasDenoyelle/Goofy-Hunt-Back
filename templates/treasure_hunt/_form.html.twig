@@ -1,7 +1,7 @@
 <div data-controller="riddle" data-riddle-items-value="{{ initial_riddles|default('[]') }}">
     {{ form_start(form) }}
-    <div class="w-full bg-base-200 border-b border-base-300 py-4 px-4 sm:px-8 mb-4 shadow-sm">
-        <a href="{{ path('app_treasure_hunt') }}" class="btn btn-secondary">
+    <div class="w-full flex bg-base-200 border-b border-base-300 py-4 px-4 sm:px-8 mb-4 shadow-sm justify-center">
+        <a href="{{ path('app_treasure_hunt') }}" class="btn btn-secondary rounded-xl">
             <i class="fa-solid fa-arrow-left mr-2"></i> Retour
         </a>
         <h1 class="font-extrabold tracking-tight text-base-content text-center mb-2">
@@ -13,7 +13,7 @@
         <div class="flex-1 w-full text-base-content">
             {{ form_widget(form.description, {
                 attr: {
-                    class: 'textarea textarea-secondary w-full',
+                    class: 'textarea textarea-secondary w-full rounded-xl',
                     placeholder: 'Description',
                     rows: '2',
                 },
@@ -33,11 +33,11 @@
 
     <div class="flex justify-center mt-8 mb-4 gap-6">
         {% if app.request.attributes.get('_route') == 'app_treasure_hunt_edit' %}
-            <button type="button" class="btn btn-error text-primary-content  btn-lg text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform" onclick="delete_modal_{{ hunt.id }}.showModal()">
-                <i class="fa-solid fa-trash"></i> Supprimer
-            </button>
+        <button type="button" class="btn btn-secondary text-white font-bold px-8 rounded-xl shadow-md hover:scale-105 transition-transform normal-case">
+             <i class="fa-solid fa-trash"></i> Supprimer
+        </button>
         {% endif %}
-        <button type="submit" class="btn btn-success text-primary-content btn-lg font-black text-xl rounded-full px-12 shadow-lg hover:scale-105 transition-transform">
+        <button type="submit" class="btn btn-success rounded-xl" onclick="delete_modal_{{ hunt.id }}.showModal()">
             <i class="fa-solid fa-flag-checkered mr-2"></i> Valider
         </button>
     </div>
