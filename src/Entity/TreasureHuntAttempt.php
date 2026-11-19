@@ -67,6 +67,10 @@ use Symfony\Component\Validator\Constraints as Assert;
             processor: TreasureHuntAttemptProcessor::class,
         ),
         new Patch(
+            openapi: new Operation(
+                summary: 'Reset the status of the attempt when the user finish',
+                description: 'Reset the status of the attempt when the user finish',
+            ),
             normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
             denormalizationContext: ['groups' => ['treasure_hunt_attempt_finish']],
             security: "is_granted('ROLE_USER') and object.getPlayer() == user",
@@ -74,6 +78,10 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new Patch(
             uriTemplate: '/treasure_hunt_attempts/{id}/pause',
+            openapi: new Operation(
+                summary: 'Pause the attempt',
+                description: 'Pause the attempt',
+            ),
             normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
             denormalizationContext: ['groups' => ['treasure_hunt_attempt_pause']],
             security: "is_granted('ROLE_USER') and object.getPlayer() == user",
@@ -81,6 +89,10 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new Patch(
             uriTemplate: '/treasure_hunt_attempts/{id}/resume',
+            openapi: new Operation(
+                summary: 'Resume the attempt',
+                description: 'Resume the attempt',
+            ),
             normalizationContext: ['groups' => ['treasure_hunt_attempt_read']],
             security: "is_granted('ROLE_USER') and object.getPlayer() == user",
             processor: ResumeTreasureHuntAttemptProcessor::class,
