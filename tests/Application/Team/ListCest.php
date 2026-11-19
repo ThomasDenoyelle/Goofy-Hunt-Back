@@ -62,13 +62,13 @@ final class ListCest
             '_password' => $plainPassword,
         ]);
 
-        $I->seeCurrentRouteIs('app_home');
+        $I->seeCurrentRouteIs('app_landing');
         $I->seeResponseCodeIs(200);
 
         $I->amOnRoute('app_team_list');
         $I->seeResponseCodeIs(200);
         $I->see('1', '.pagination, .join-item');
-        $I->seeNumberOfElements('ul.tab-content:first-of-type .list-row', 10);
+        $I->seeNumberOfElements('div.tab-content:first-of-type ul .list-row', 10);
         $I->see('3', '.pagination, .join-item');
     }
 }

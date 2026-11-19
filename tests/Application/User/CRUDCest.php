@@ -37,7 +37,7 @@ final class CRUDCest
             '_password' => $plainPassword,
         ]);
 
-        $I->seeCurrentRouteIs('app_home');
+        $I->seeCurrentRouteIs('app_landing');
         $I->seeResponseCodeIs(200);
 
         $I->amOnRoute('app_user_me');
