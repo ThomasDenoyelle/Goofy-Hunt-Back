@@ -13,11 +13,14 @@ use App\Repository\ReviewRepository;
 use App\State\ReviewCreateProcessor;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
+#[ORM\UniqueConstraint(
+    name: 'uniq_review_reviewer_hunt',
+    columns: ['reviewer_id', 'treasure_hunts_id'],
+)]
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
@@ -62,11 +65,6 @@ use Symfony\Component\Validator\Constraints as Assert;
             security: 'is_granted("ROLE_USER") and object.getReviewer() == user',
         ),
     ]
-)]
-#[UniqueEntity(
-    fields: ['reviewer', 'treasureHunts'],
-    message: 'Vous avez déjà laissé un avis pour cette chasse au trésor.',
-    errorPath: 'treasureHunts',
 )]
 class Review
 {
