@@ -122,6 +122,9 @@ abstract class Riddle
     #[Groups(['riddle_read', 'riddle_create'])]
     private ?TreasureHunt $treasureHunt = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $placePhotoName = null;
+
     public function __construct()
     {
         $this->riddleAttempts = new ArrayCollection();
@@ -260,4 +263,16 @@ abstract class Riddle
 
     #[Groups(['riddle_read', 'treasure_hunt_read'])]
     abstract public function getType(): string;
+
+    public function getPlacePhotoName(): ?string
+    {
+        return $this->placePhotoName;
+    }
+
+    public function setPlacePhotoName(?string $placePhotoName): static
+    {
+        $this->placePhotoName = $placePhotoName;
+
+        return $this;
+    }
 }
