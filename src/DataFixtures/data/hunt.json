@@ -78,5 +78,205 @@
     {
         "title": "Le Mystère de l'Ange au Sourire",
         "description": "Une quête photographique à la recherche des détails sculptés les plus discrets des édifices rémois."
+    },
+    {
+        "title": "Le Secret de la Villa Demoiselle",
+        "description": "Explorez les jardins et l'architecture Art nouveau de cette demeure emblématique pour retrouver le plan original caché."
+    },
+    {
+        "title": "L'Enquête du Musée Automobile",
+        "description": "Déchiffrez les plaques d'immatriculation anciennes et les indices mécaniques parmi une collection de véhicules rares."
+    },
+    {
+        "title": "Le Casse du Siècle à la Banque de France",
+        "description": "Infiltrez le quartier historique des affaires pour désamorcer le système de sécurité d'un coffre-fort virtuel."
+    },
+    {
+        "title": "Les Chroniques du Planétarium",
+        "description": "Alignez les constellations et résolvez des énigmes astronomiques le long de la promenade des jardins."
+    },
+    {
+        "title": "La Malédiction du Fort de la Pompelle",
+        "description": "Parcourez les remparts et les fossés historiques à la recherche des codes laissés par la garnison."
+    },
+    {
+        "title": "Le Protocole de la Bibliothèque Carnegie",
+        "description": "Décodez les références littéraires et les vitraux géométriques de ce joyau Art déco pour ouvrir le grimoire."
+    },
+    {
+        "title": "Traque Nocturne au Parc Léo Lagrange",
+        "description": "Munis d'une lampe torche, repérez les balises réfléchissantes disséminées autour du grand bassin."
+    },
+    {
+        "title": "Le Trésor des Sacres Oubliés",
+        "description": "Suivez les traces d'un cortège royal disparu entre la place Royale et les anciennes portes de la cité."
+    },
+    {
+        "title": "Opération Bullage : Sabotage en Cave",
+        "description": "Identifiez le coupable qui a saboté la cuvée spéciale en interrogeant les indices cachés dans les galeries de craie."
+    },
+    {
+        "title": "Le Mystère de la Place Royale",
+        "description": "Observez les détails de la statue de Louis XV et les arcades environnantes pour reconstituer une phrase secrète."
+    },
+    {
+        "title": "L'Évasion du Campus Moulin de la Housse",
+        "description": "Traversez les amphithéâtres, la bibliothèque universitaire et les espaces verts avant la fermeture des grilles."
+    },
+    {
+        "title": "Le Grimoire de Saint-Jacques",
+        "description": "Déchiffrez les inscriptions médiévales de l'une des plus anciennes églises de Reims pour localiser une relique."
+    },
+    {
+        "title": "La Piste des Forgerons de Tinqueux",
+        "description": "Une aventure périurbaine mêlant patrimoine industriel, parcs boisés et énigmes de logique pure."
+    },
+    {
+        "title": "Le Complot de la Gare Centre",
+        "description": "Retrouvez la mallette d'un agent secret égarée entre les quais, la verrière et le square Colbert."
+    },
+    {
+        "title": "Les Gardiens du Cryptoportique",
+        "description": "Descendez sous le niveau de la place du Forum pour décrypter les mystères des galeries souterraines romaines."
+    },
+    {
+        "title": "La Quête du Pain d'Épices Perdu",
+        "description": "Suivez les effluves d'épices dans les rues commerçantes pour assembler la liste des ingrédients secrets."
+    },
+    {
+        "title": "Le Signal des Coteaux de Cormontreuil",
+        "description": "Une randonnée interactive sur les hauteurs pour capter et décoder une transmission radio mystérieuse."
+    },
+    {
+        "title": "L'Énigme de la Maison Foujita",
+        "description": "Observez les fresques et les motifs franco-japonais de la chapelle pour révéler le message caché de l'artiste."
+    },
+    {
+        "title": "Chasse aux QR Codes : Édition Cyberpunk",
+        "description": "Un hackeur a pris le contrôle des bornes numériques du quartier Clairmarais. Scannez et neutralisez ses virus."
+    },
+    {
+        "title": "Le Pacte des Vignerons de Verzenay",
+        "description": "Grimpez jusqu'au phare au milieu des vignes pour déchiffrer la carte au trésor des récoltes d'antan."
+    },
+    {
+        "title": "Les Secrets de l'Hôtel Le Vergeur",
+        "description": "Explorez les cours intérieures et les façades Renaissance pour résoudre une intrigue familiale séculaire."
+    },
+    {
+        "title": "Panique à la Patinoire Bocquaine",
+        "description": "Une série de défis d'adresse et de rapidité autour du complexe sportif pour retrouver la coupe volée."
+    },
+    {
+        "title": "Le Dossier Fantôme de la Médiathèque",
+        "description": "Fouillez les rayons et déchiffrez le système de classification pour mettre la main sur un ouvrage interdit."
+    },
+    {
+        "title": "L'Odyssée du Canal de l'Aisne à la Marne",
+        "description": "Longez les écluses à vélo ou à pied en résolvant des casse-têtes maritimes à chaque pont traversé."
+    },
+    {
+        "title": "Le Labyrinthe des Faux de Verzy",
+        "description": "Orientez-vous parmi les hêtres tortillards centenaires grâce à une boussole et des indices naturels."
+    },
+    {
+        "title": "La Revanche du Baron de la Champagne",
+        "description": "Déjouez les pièges d'un collectionneur excentrique dispersés sur les grands boulevards rémois."
+    },
+    {
+        "title": "Alerte Météo au Parc de la Patte d'Oie",
+        "description": "Collectez les relevés dissimulés près des fontaines et des passerelles pour prévenir une catastrophe climatique fictive."
+    },
+    {
+        "title": "Le Code Source de l'Amphi E",
+        "description": "Une chasse au trésor spéciale développeurs mêlant cryptographie, binaire et indices cachés dans le bâtiment."
+    },
+    {
+        "title": "Les Ombres de la Place du Forum",
+        "description": "Utilisez la position du soleil et l'ombre des monuments antiques pour pointer vers la cachette finale."
+    },
+    {
+        "title": "Le Festin des Rois Mérovingiens",
+        "description": "Reconstituez le menu historique du baptême de Clovis en résolvant des énigmes culinaires à travers la ville."
+    },
+    {
+        "title": "Mission : Sauvetage au Parc Saint-John Perse",
+        "description": "Suivez les traces d'un explorateur disparu entre les bosquets et les sculptures contemporaines du parc."
+    },
+    {
+        "title": "L'Alchimiste de la Rue de Vesle",
+        "description": "Mélangez les symboles cachés sur les devantures historiques pour découvrir la formule de la pierre philosophale."
+    },
+    {
+        "title": "Le Tournoi des Chevaliers de Champagne",
+        "description": "Affrontez d'autres équipes sur des épreuves d'observation et d'agilité dans les douves et jardins publics."
+    },
+    {
+        "title": "Le Mystère de l'Horloge Astronomique",
+        "description": "Synchronisez vos montres et résolvez des énigmes temporelles autour de la cathédrale."
+    },
+    {
+        "title": "Expédition : Objectif Bezannes",
+        "description": "Explorez les quartiers modernes et les parcs paysagers autour de la gare TGV pour décoder un message futuriste."
+    },
+    {
+        "title": "Les Archives Secrètes de l'Ancien Collège des Jésuites",
+        "description": "Déambulez sous les arcades historiques et observez les cadrans solaires pour percer le secret des savants."
+    },
+    {
+        "title": "La Course des Mascarons",
+        "description": "Levez les yeux vers les visages sculptés des immeubles rémois : chacun détient une lettre du mot de passe."
+    },
+    {
+        "title": "Le Trésor Englouti du Lac de la Moulette",
+        "description": "Une chasse au trésor en pleine nature autour du plan d'eau, ponctuée d'énigmes sur la faune locale."
+    },
+    {
+        "title": "L'Intrigue du Salon de Thé",
+        "description": "Une enquête feutrée dans le quartier du Boulingrin pour découvrir qui a empoisonné la théière du maire."
+    },
+    {
+        "title": "Le Défi des Trois Clochers",
+        "description": "Reliez trois édifices historiques de la ville en triangulant les indices collectés sur place."
+    },
+    {
+        "title": "Opération Graffiti au Quartier Libre",
+        "description": "Décryptez les fresques de street-art et les œuvres urbaines pour révéler la signature d'un artiste anonyme."
+    },
+    {
+        "title": "La Légende du Dragon de la Vesle",
+        "description": "Une aventure familiale et fantastique sur les traces d'une créature mythologique endormie sous les ponts."
+    },
+    {
+        "title": "Le Casse-Tête des Bains-Douches",
+        "description": "Observez les mosaïques et l'architecture singulière du bâtiment pour trouver la combinaison du casier secret."
+    },
+    {
+        "title": "La Piste des Aviateurs de Bétheny",
+        "description": "Revivez les débuts de l'aviation rémoise en décodant des plans de vol anciens et des balises au sol."
+    },
+    {
+        "title": "Le Secret des Vitraux de Chagall",
+        "description": "Analysez les jeux de lumière et les couleurs des verrières pour résoudre une énigme artistique."
+    },
+    {
+        "title": "Chasse au Trésor : Spéciale Étudiants",
+        "description": "Un parcours effréné entre le centre-ville et le campus pour remporter le titre de meilleur enquêteur de la promo."
+    },
+    {
+        "title": "Le Manuscrit de l'Abbaye Saint-Denis",
+        "description": "Parcourez le musée des Beaux-Arts et ses alentours pour reconstituer une toile déchirée."
+    },
+    {
+        "title": "La Traque du Renard Argenté",
+        "description": "Un jeu de piste tactique où vous devez anticiper les déplacements d'un fugitif à travers les ruelles piétonnes."
+    },
+    {
+        "title": "Les Reliques de la Porte Bazée",
+        "description": "Retrouvez les traces des anciennes fortifications romaines dissimulées dans l'urbanisme moderne."
+    },
+    {
+        "title": "Le Grand Final : La Couronne de Reims",
+        "description": "Une épreuve ultime rassemblant toutes les connaissances acquises sur la ville pour ouvrir le coffre final."
     }
 ]
