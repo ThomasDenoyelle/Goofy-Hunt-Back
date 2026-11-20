@@ -55,6 +55,7 @@ final class TreasureHuntController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $jsonData = $request->request->get('riddles_json');
+            $uploadedPhotos = $request->files->all('riddle_photos');
             if ($jsonData) {
                 $riddles = json_decode($jsonData, true);
                 foreach ($riddles as $index => $riddleData) {
@@ -83,6 +84,11 @@ final class TreasureHuntController extends AbstractController
                     $riddle->setPenalityValue((float) $riddleData['penality']);
                     $riddle->setPlaceDescription($riddleData['description'] ?? null);
                     $riddle->setOrderNum($index + 1);
+
+                    $photoKey = $riddleData['photoKey'] ?? null;
+                    if ($photoKey && isset($uploadedPhotos[$photoKey])) {
+                        $riddle->setPlacePhotoFile($uploadedPhotos[$photoKey]);
+                    }
                     $hunt->addRiddle($riddle);
                 }
             }
@@ -148,6 +154,7 @@ final class TreasureHuntController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $jsonData = $request->request->get('riddles_json');
+            $uploadedPhotos = $request->files->all('riddle_photos');
 
             if ($jsonData) {
                 $riddlesData = json_decode($jsonData, true);
@@ -203,6 +210,12 @@ final class TreasureHuntController extends AbstractController
                             }
                         } elseif ($riddle instanceof QrCodeRiddle) {
                             $riddle->setQrCodeValue(!empty($riddleData['qrCodeValue']) ? $riddleData['qrCodeValue'] : Ulid::generate());
+                        }
+
+                        $photoKey = $riddleData['photoKey'] ?? null;
+
+                        if ($photoKey && isset($uploadedPhotos[$photoKey])) {
+                            $riddle->setPlacePhotoFile($uploadedPhotos[$photoKey]);
                         }
                     }
                 }
