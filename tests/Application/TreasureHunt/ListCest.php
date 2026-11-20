@@ -73,7 +73,7 @@ final class ListCest
             '_password' => $plainPassword,
         ]);
 
-        $I->seeCurrentRouteIs('app_home');
+        $I->seeCurrentRouteIs('app_landing');
         $I->seeResponseCodeIs(200);
 
         $I->amOnRoute('app_treasure_hunt');

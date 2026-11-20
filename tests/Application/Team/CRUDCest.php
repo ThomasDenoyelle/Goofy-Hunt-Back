@@ -55,7 +55,7 @@ final class CRUDCest
         $I->amOnRoute('app_team_list');
         $I->seeResponseCodeIs(200);
 
-        $I->click('Détails', 'li.list-row:contains("TEST")');
+        $I->click('Détails', sprintf('//li[contains(@class, "list-row")][contains(., "%s")]', $team->getName()));
 
         $I->see(strtoupper($team->getName()), 'h1');
         $I->see('Anne MARIE');
@@ -88,7 +88,7 @@ final class CRUDCest
         $I->amOnRoute('app_team_list');
         $I->seeResponseCodeIs(200);
 
-        $I->click('Détails', 'li.list-row:contains("TEST")');
+        $I->click('Détails', sprintf('//li[contains(@class, "list-row")][contains(., "%s")]', $team->getName()));
         $I->see('SUPPRIMER', 'button');
         $I->submitForm(sprintf('form[action$="/team/%d/delete"]', $team->getId()), []);
         $I->seeResponseCodeIs(200);
@@ -113,7 +113,7 @@ final class CRUDCest
         $I->amOnRoute('app_team_list');
         $I->seeResponseCodeIs(200);
 
-        $I->see('Créer une Team', 'button');
+        $I->see('Créer une Goofy Team', 'button');
         $I->see('Créer votre Team', 'h1');
         $I->submitForm('form[action$="/team/new"]', [
             'team[name]' => 'Team Test',

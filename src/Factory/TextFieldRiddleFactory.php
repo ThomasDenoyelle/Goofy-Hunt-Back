@@ -29,7 +29,7 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
             'postalCode' => self::faker()->postcode(),
             'answer' => 'réponse',
             'question' => 'Question TEXTE N°'.($count + 1),
-            'placeDescription' => self::faker()->paragraph(2),
+            'placeDescription' => self::faker()->sentence(5),
             'treasureHunt' => TreasureHuntFactory::random(),
         ];
     }
