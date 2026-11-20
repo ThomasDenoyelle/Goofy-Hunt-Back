@@ -8,7 +8,9 @@ test:
         - composer
     before_script:
         - composer install
-        - php bin/console tailwind:build --env=test
+        - npm install
+        - npm install @tailwindcss/cli
+        - npx @tailwindcss/cli -i '/home/gitlab-runner/builds/kBN2MJoMp/0/gitlab/lor0041/sae5-01-back/assets/styles/app.css' -o '/home/gitlab-runner/builds/kBN2MJoMp/0/gitlab/lor0041/sae5-01-back/var/tailwind/app.built.css'
     script:
         - composer test
     artifacts:
