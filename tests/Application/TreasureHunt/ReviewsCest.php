@@ -40,6 +40,7 @@ final class ReviewsCest
 
         $team = TeamFactory::createOne([
             'name' => 'Team Test',
+            'owner' => $user,
             'teamates' => [$user],
         ]);
 
@@ -83,7 +84,10 @@ final class ReviewsCest
             'createdBy' => $team,
         ]);
 
-        ReviewFactory::createMany(2, [
+        ReviewFactory::createMany(2, static fn (int $i) => [
+            'reviewer' => UserFactory::createOne([
+                'email' => "reviewer{$i}@user.com",
+            ]),
             'treasureHunts' => $treasureHunt,
         ]);
 
