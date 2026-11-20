@@ -90,12 +90,12 @@ abstract class Riddle
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update', 'treasure_hunt_read'])]
     private ?string $address = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update', 'treasure_hunt_read'])]
     private ?string $city = null;
 
     #[ORM\Column(length: 5)]
@@ -104,11 +104,11 @@ abstract class Riddle
         pattern: '/^\d{5}$/',
         message: 'Format de code postal invalide !'
     )]
-    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update', 'treasure_hunt_read'])]
     private ?string $postalCode = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Groups(['riddle_read', 'riddle_create', 'riddle_update'])]
+    #[Groups(['riddle_read', 'riddle_create', 'riddle_update', 'treasure_hunt_read'])]
     private ?string $placeDescription = null;
 
     /**
