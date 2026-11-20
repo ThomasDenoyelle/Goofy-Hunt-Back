@@ -15,12 +15,15 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ORM\InheritanceType('JOINED')]
 #[ORM\DiscriminatorMap(['qrCode' => QrCodeRiddle::class, 'textField' => TextFieldRiddle::class, 'multipleChoice' => MultipleChoiceRiddle::class])]
+#[Vich\Uploadable]
 #[ApiResource(
     operations: [
         new Get(
@@ -121,6 +124,16 @@ abstract class Riddle
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(['riddle_read', 'riddle_create'])]
     private ?TreasureHunt $treasureHunt = null;
+
+    #[Vich\UploadableField(mapping: 'riddle_photo', fileNameProperty: 'placePhotoName')]
+    #[Assert\Image(
+        maxSize: '2M',
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+        maxSizeMessage: 'Votre image est trop lourde ({{ size }} {{ suffix }}). La taille maximum autorisée est de {{ limit }} {{ suffix }}.',
+        mimeTypesMessage: 'Veuillez uploader une image valide (JPEG, PNG, WEBP).'
+    )]
+    #[Groups(['riddle_read', 'riddle_create'])]
+    private ?File $placePhotoFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $placePhotoName = null;
@@ -274,5 +287,15 @@ abstract class Riddle
         $this->placePhotoName = $placePhotoName;
 
         return $this;
+    }
+
+    public function getPlacePhotoFile(): ?File
+    {
+        return $this->placePhotoFile;
+    }
+
+    public function setPlacePhotoFile(?File $placePhotoFile): void
+    {
+        $this->placePhotoFile = $placePhotoFile;
     }
 }
