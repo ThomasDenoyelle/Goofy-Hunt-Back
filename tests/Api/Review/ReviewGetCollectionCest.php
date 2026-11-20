@@ -32,7 +32,8 @@ final class ReviewGetCollectionCest
             'createdBy' => $team,
         ]);
 
-        ReviewFactory::createMany(4, [
+        ReviewFactory::createMany(4, static fn () => [
+            'reviewer' => UserFactory::createOne(),
             'treasureHunts' => $treasureHunt,
         ]);
 

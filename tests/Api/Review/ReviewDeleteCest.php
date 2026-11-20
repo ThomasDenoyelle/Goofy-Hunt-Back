@@ -14,7 +14,10 @@ final class ReviewDeleteCest
 {
     public function anonymousUserCannotDeleteReview(ApiTester $I): void
     {
-        $review = ReviewFactory::createOne();
+        $review = ReviewFactory::createOne([
+            'reviewer' => UserFactory::createOne(),
+            'treasureHunts' => TreasureHuntFactory::createOne(),
+        ]);
 
         $I->sendDelete('/api/reviews/'.$review->getId());
 
