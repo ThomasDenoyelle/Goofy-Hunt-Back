@@ -12,6 +12,7 @@ use ApiPlatform\OpenApi\Model\Operation;
 use App\Controller\PlayerGroupController;
 use App\Repository\PlayerGroupRepository;
 use App\State\PlayerGroupCreateProcessor;
+use App\State\UserPlayerGroupProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -70,17 +71,17 @@ use Symfony\Component\Validator\Constraints as Assert;
 
         new GetCollection(
             uriTemplate: '/player_groups/owner_of',
-            controller: PlayerGroupController::class.'::ownerOfList',
             openapi: new Operation(summary: 'List of groups where I am the owner'),
+            normalizationContext: ['groups' => ['group_read', 'group_owner_read']],
             security: 'is_granted("ROLE_USER")',
-            read: false
+            provider: UserPlayerGroupProvider::class,
         ),
         new GetCollection(
             uriTemplate: '/player_groups/member_of',
-            controller: PlayerGroupController::class.'::memberOfList',
             openapi: new Operation(summary: 'List of groups where I am a member'),
+            normalizationContext: ['groups' => ['group_read']],
             security: 'is_granted("ROLE_USER")',
-            read: false
+            provider: UserPlayerGroupProvider::class,
         ),
         new Post(
             uriTemplate: '/player_groups/join',
@@ -116,7 +117,7 @@ class PlayerGroup
     private ?string $groupName = null;
 
     #[ORM\Column(length: 15, unique: true)]
-    #[Groups(['user_me'])]
+    #[Groups(['user_me', 'group_owner_read'])]
     private ?string $groupCode = null;
 
     #[ORM\ManyToOne(inversedBy: 'playerOwnedGroups')]
