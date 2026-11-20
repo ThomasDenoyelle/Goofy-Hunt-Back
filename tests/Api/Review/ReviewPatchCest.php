@@ -15,7 +15,10 @@ final class ReviewPatchCest
 {
     public function anonymousUserCannotPatchReview(ApiTester $I): void
     {
-        $review = ReviewFactory::createOne();
+        $review = ReviewFactory::createOne([
+            'reviewer' => UserFactory::createOne(),
+            'treasureHunts' => TreasureHuntFactory::createOne(),
+        ]);
 
         $data = [
             'rating' => 0,

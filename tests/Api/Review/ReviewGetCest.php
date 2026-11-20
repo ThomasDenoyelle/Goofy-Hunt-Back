@@ -24,6 +24,7 @@ final class ReviewGetCest
         ]);
 
         $review = ReviewFactory::createOne([
+            'reviewer' => UserFactory::createOne(),
             'treasureHunts' => $treasureHunt,
         ]);
 
