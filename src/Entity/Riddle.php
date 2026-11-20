@@ -132,11 +132,15 @@ abstract class Riddle
         maxSizeMessage: 'Votre image est trop lourde ({{ size }} {{ suffix }}). La taille maximum autorisée est de {{ limit }} {{ suffix }}.',
         mimeTypesMessage: 'Veuillez uploader une image valide (JPEG, PNG, WEBP).'
     )]
-    #[Groups(['riddle_read', 'riddle_create'])]
+    #[Groups(['riddle_update', 'riddle_create'])]
     private ?File $placePhotoFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['riddle_read', 'treasure_hunt_read'])]
     private ?string $placePhotoName = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $updatedAt = null;
 
     public function __construct()
     {
@@ -297,5 +301,20 @@ abstract class Riddle
     public function setPlacePhotoFile(?File $placePhotoFile): void
     {
         $this->placePhotoFile = $placePhotoFile;
+        if (null !== $placePhotoFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+    }
+
+    public function getUpdatedAt(): ?\DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(?\DateTimeImmutable $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
     }
 }
