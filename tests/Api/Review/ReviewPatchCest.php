@@ -7,6 +7,7 @@ namespace App\Tests\Api\Review;
 use App\Entity\Review;
 use App\Entity\User;
 use App\Factory\ReviewFactory;
+use App\Factory\TeamFactory;
 use App\Factory\TreasureHuntFactory;
 use App\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
@@ -15,7 +16,14 @@ final class ReviewPatchCest
 {
     public function anonymousUserCannotPatchReview(ApiTester $I): void
     {
-        $review = ReviewFactory::createOne();
+        TeamFactory::createOne();
+        $user = UserFactory::createOne();
+        $treasureHunt = TreasureHuntFactory::createOne();
+
+        $review = ReviewFactory::createOne([
+            'reviewer' => $user,
+            'treasureHunts' => $treasureHunt,
+        ]);
 
         $data = [
             'rating' => 0,
@@ -59,6 +67,7 @@ final class ReviewPatchCest
      */
     public function authenticatedUserCanPatchOtherUserReview(ApiTester $I): void
     {
+        TeamFactory::createOne();
         $user = UserFactory::createOne();
         $user2 = UserFactory::createOne();
         $user = $I->grabEntityFromRepository(User::class, [
