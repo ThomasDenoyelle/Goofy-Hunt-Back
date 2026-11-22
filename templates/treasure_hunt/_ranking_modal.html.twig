@@ -1,0 +1,94 @@
+
+<dialog id="ranking_modal_{{ hunt.id }}" class="modal">
+    <div class="modal-box max-w-2xl border-2 border-warning rounded-3xl">
+
+        <h3 class="font-bold text-2xl font-title mb-2">
+            <i class="fa-solid fa-trophy text-warning mr-2"></i>
+            Classement
+        </h3>
+
+        <p class="text-sm text-base-content/60 mb-6">
+            Résultats de « {{ hunt.title }} »
+        </p>
+
+        {% set attempts = attemptsByHunt[hunt.id]|default([]) %}
+
+        {% if attempts is empty %}
+            <p class="text-base-content italic text-center py-8">
+                <i class="fa-solid fa-ranking-star text-3xl block mb-3"></i>
+                Aucun joueur n'a encore terminé cette Goofy Hunt.
+            </p>
+        {% else %}
+            <div class="space-y-3 max-h-96 overflow-y-auto pr-2">
+
+                {% for attempt in attempts %}
+                    <div class="card  p-4 rounded-box shadow-sm
+                        {% if loop.index == 1 %}
+                            bg-primary
+                        {% else %}
+                            bg-base-200
+                        {% endif %}
+                    ">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+
+                                <div class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center font-bold">
+                                    {{ loop.index }}
+                                </div>
+
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <a href="{{ path('app_user_show', {user: attempt.player.id}) }}">
+                                        <div class="w-10 avatar rounded-full ring-2 ring-secondary/30 ring-offset-2 ring-offset-base-200 hover:scale-90 transition-transform duration-200">
+                                            <img
+                                                alt="Avatar utilisateur"
+                                                src="{{ attempt.player.avatarName ? vich_uploader_asset(attempt.player, 'avatarFile') : asset('img/default_avatar.png') }}"
+                                            />
+                                        </div>
+                                    </a>
+
+                                    <div class="min-w-0">
+                                        <a class="font-semibold transition-colors truncate block" href="{{ path('app_user_show', {user: attempt.player.id}) }}">
+                                            {{ attempt.player.firstname }} {{ attempt.player.lastname }}
+                                        </a>
+
+                                        <p class="text-xs text-base-content/60">
+                                            {% if attempt.completedAt %}
+                                                Terminé le {{ attempt.completedAt|date('d/m/Y à H:i') }}
+                                            {% else %}
+                                                Date inconnue
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-right shrink-0">
+                                <span class="badge badge-warning font-bold whitespace-nowrap">
+                                    <i class="fa-solid fa-stopwatch mr-1"></i>
+                                    {{ (attempt.totalTime / 60)|round(0, 'floor') }} min
+                                    {{ (attempt.totalTime % 60)|number_format(1, ',', ' ') }} s
+                                </span>
+                                <p class="text-xs text-base-content/50 mt-1">
+                                    {{ loop.index == 1 ? 'Meilleur temps' : 'Temps réalisé' }}
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-ghost rounded-xl">Retour</button>
+            </form>
+        </div>
+
+    </div>
+
+    <form method="dialog" class="modal-backdrop">
+        <button>Fermer</button>
+    </form>
+</dialog>
