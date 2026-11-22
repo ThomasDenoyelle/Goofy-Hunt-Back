@@ -9,6 +9,7 @@ use App\Entity\TextFieldRiddle;
 use App\Entity\TreasureHunt;
 use App\Entity\User;
 use App\Form\TreasureHuntType;
+use App\Repository\TreasureHuntAttemptRepository;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -26,8 +27,13 @@ final class TreasureHuntController extends AbstractController
 {
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/treasure_hunt', name: 'app_treasure_hunt')]
-    public function index(TreasureHuntRepository $treasureHuntRepository, #[CurrentUser] User $user, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
-    {
+    public function index(
+        TreasureHuntRepository $treasureHuntRepository,
+        TreasureHuntAttemptRepository $treasureHuntAttemptRepository,
+        #[CurrentUser] User $user,
+        PaginatorInterface $paginator,
+        #[MapQueryParameter] int $page = 1,
+    ): Response {
         $treasureHunts = $treasureHuntRepository->queryFindAllUserHunts($user->getId());
         if ($this->isGranted('ROLE_ADMIN')) {
             $treasureHunts = $treasureHuntRepository->queryFindAll();
@@ -39,8 +45,19 @@ final class TreasureHuntController extends AbstractController
             10
         );
 
+        $completedAttempts = $treasureHuntAttemptRepository->findCompletedAttemptsForHunts($pagination->getItems());
+
+        // Regroupe les tentatives par Goofy Hunt
+        $attemptsByHunt = [];
+
+        foreach ($completedAttempts as $attempt) {
+            $huntId = $attempt->getTreasureHunt()->getId();
+            $attemptsByHunt[$huntId][] = $attempt;
+        }
+
         return $this->render('treasure_hunt/index.html.twig', [
             'treasureHunts' => $pagination,
+            'attemptsByHunt' => $attemptsByHunt,
         ]);
     }
 
