@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\TreasureHunt;
 use App\Entity\TreasureHuntAttempt;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -16,28 +17,33 @@ class TreasureHuntAttemptRepository extends ServiceEntityRepository
         parent::__construct($registry, TreasureHuntAttempt::class);
     }
 
-    //    /**
-    //     * @return TreasureHuntAttempt[] Returns an array of TreasureHuntAttempt objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('t')
-    //            ->andWhere('t.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('t.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @param TreasureHunt[] $treasureHunts
+     *
+     * @return TreasureHuntAttempt[]
+     */
+    public function findCompletedAttemptsForHunts(array $treasureHunts): array
+    {
+        $huntIds = [];
+        foreach ($treasureHunts as $hunt) {
+            $huntIds[] = $hunt->getId();
+        }
 
-    //    public function findOneBySomeField($value): ?TreasureHuntAttempt
-    //    {
-    //        return $this->createQueryBuilder('t')
-    //            ->andWhere('t.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        if ([] === $huntIds) {
+            return [];
+        }
+
+        return $this->createQueryBuilder('attempt')
+            ->addSelect('player', 'hunt')
+            ->join('attempt.player', 'player')
+            ->join('attempt.treasureHunt', 'hunt')
+            ->andWhere('hunt.id IN (:huntIds)')
+            ->andWhere('attempt.status = :status')
+            ->andWhere('attempt.totalTime IS NOT NULL')
+            ->setParameter('huntIds', $huntIds)
+            ->setParameter('status', 'COMPLETED')
+            ->orderBy('attempt.totalTime', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }
