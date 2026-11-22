@@ -36,6 +36,19 @@
                         </div>
                         <span class="text-sm">Créé par <span class="italic">{{ hunt.createdBy.name }}</span></span>
                         <span class="relative z-10 flex gap-3">
+                            <button type="button" class="btn btn-sm btn-ghost hover:bg-error/20 transition-colors" onclick="ranking_modal_{{ hunt.id }}.showModal()">
+                                <i class="fa-solid fa-trophy mr-1"></i>
+                                {% set resultCount = attemptsByHunt[hunt.id]|default([])|length %}
+
+                                {% if resultCount == 0 %}
+                                    Aucun résultat
+                                {% elseif resultCount == 1 %}
+                                    1 résultat
+                                {% else %}
+                                    {{ resultCount }} résultats
+                                {% endif %}
+
+                            </button>
                             <a href="{{ path('app_treasure_hunt_edit', {id: hunt.id}) }}" class="btn btn-sm btn-ghost text-secondary hover:bg-secondary/20 transition-colors">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </a>
@@ -47,6 +60,7 @@
 
                     {{ include('treasure_hunt/_delete_modal.html.twig', {hunt: hunt}) }}
                     {{ include('review/_review_modal.html.twig', {hunt: hunt}) }}
+                    {{ include('treasure_hunt/_ranking_modal.html.twig', {hunt: hunt, attemptsByHunt: attemptsByHunt}) }}
                 {% else %}
                     <li class="p-8 text-center text-sm font-medium text-base-content/60">
                         Aucune Goofy Hunt trouvée.
