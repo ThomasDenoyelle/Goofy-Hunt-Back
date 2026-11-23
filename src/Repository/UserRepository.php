@@ -55,6 +55,10 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     public function queryAllOrderedByDate(): Query
     {
         return $this->createQueryBuilder('u')
+            ->leftJoin('u.teams', 't')
+            ->addSelect('t')
+            ->leftJoin('u.ownedTeams', 'ot')
+            ->addSelect('ot')
             ->orderBy('u.createdAt', 'DESC')
             ->getQuery();
     }
