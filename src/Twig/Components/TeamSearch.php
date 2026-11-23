@@ -18,6 +18,12 @@ class TeamSearch
 {
     use DefaultActionTrait;
 
+    /** @var PaginationInterface<int, Team>|null */
+    private ?PaginationInterface $teams = null;
+
+    /** @var PaginationInterface<int, Team>|null */
+    private ?PaginationInterface $userTeams = null;
+
     #[LiveProp(writable: true)]
     public string $query = '';
 
@@ -33,12 +39,16 @@ class TeamSearch
     public function updatedQuery(): void
     {
         $this->page = 1;
+        $this->teams = null;
+        $this->userTeams = null;
     }
 
     #[LiveAction]
     public function changePage(#[LiveArg] int $page): void
     {
         $this->page = $page;
+        $this->teams = null;
+        $this->userTeams = null;
     }
 
     /**
@@ -46,13 +56,17 @@ class TeamSearch
      */
     public function getTeams(): PaginationInterface
     {
-        $teams = $this->teamRepository->teamSearch($this->query);
+        if (null === $this->teams) {
+            $qb = $this->teamRepository->teamSearch($this->query);
 
-        return $this->paginator->paginate(
-            $teams,
-            $this->page,
-            10
-        );
+            $this->teams = $this->paginator->paginate(
+                $qb,
+                $this->page,
+                10
+            );
+        }
+
+        return $this->teams;
     }
 
     /**
@@ -60,12 +74,16 @@ class TeamSearch
      */
     public function getUserTeams(User $user): PaginationInterface
     {
-        $teams = $this->teamRepository->userTeamSearch($this->query, $user);
+        if (null === $this->userTeams) {
+            $qb = $this->teamRepository->userTeamSearch($this->query, $user);
 
-        return $this->paginator->paginate(
-            $teams,
-            $this->page,
-            10
-        );
+            $this->userTeams = $this->paginator->paginate(
+                $qb,
+                $this->page,
+                10
+            );
+        }
+
+        return $this->userTeams;
     }
 }
