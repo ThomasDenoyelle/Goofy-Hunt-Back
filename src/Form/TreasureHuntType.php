@@ -33,8 +33,8 @@ class TreasureHuntType extends AbstractType
                     }
 
                     return $er->createQueryBuilder('t')
-                        ->join('t.teamates', 'u')
-                        ->andWhere('u = :user')
+                        ->leftJoin('t.teamates', 'u')
+                        ->where('t.owner = :user OR u = :user')
                         ->setParameter('user', $user)
                         ->orderBy('t.name', 'ASC');
                 },

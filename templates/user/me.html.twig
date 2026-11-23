@@ -71,12 +71,14 @@
     </div>
 
     <div class="flex justify-center items-center pt-4 pb-8 gap-4 flex-wrap">
-        <a href="{{ path('app_user_edit', {user: user.id}) }}" class="btn btn-primary btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8">
+        <a href="{{ path('app_user_edit', {user: user.id}) }}" class="btn btn-primary btn-lg font-bold border border-black rounded-xl sm:text-2xl px-6 mx-2">
+            <i class="fa-solid fa-pen-to-square"></i>
             MODIFIER
         </a>
         <form method="post" action="{{ path('app_user_delete', {user: user.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer votre compte {{ user.firstname }} {{ user.lastname }} ?');">
             <input type="hidden" name="_token" value="{{ csrf_token('user_delete_' ~ user.id) }}">
-            <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 text-base-100">
+            <button type="submit" class="btn btn-error btn-lg font-bold border border-black rounded-xl sm:text-2xl px-6 mx-2 text-base-100">
+                <i class="fa-solid fa-trash"></i>
                 SUPPRIMER
             </button>
         </form>
