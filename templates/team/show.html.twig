@@ -12,7 +12,7 @@
         </h1>
     </div>
 
-<div class="max-w-4xl mx-auto px-4 pb-12">
+<div class="max-w-4xl mx-auto w-full px-4 pb-12">
     <div class="flex flex-row">
         {% if is_granted('ROLE_ADMIN') or app.user.id == team.owner.id %}
             <form method="post" action="{{ path('app_team_delete', {team: team.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce groupe ?');">
