@@ -26,17 +26,7 @@ final class UserController extends AbstractController
     #[Route('/user', name: 'app_user_list')]
     public function index(UserRepository $userRepository, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
     {
-        $userList = $userRepository->queryAllOrderedByDate();
-
-        $pagination = $paginator->paginate(
-            $userList,
-            $page,
-            10
-        );
-
-        return $this->render('user/list.html.twig', [
-            'userList' => $pagination,
-        ]);
+        return $this->render('user/list.html.twig');
     }
 
     #[IsGranted('ROLE_USER')]

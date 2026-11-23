@@ -17,6 +17,9 @@ final class UserSearch
 {
     use DefaultActionTrait;
 
+    /** @var PaginationInterface<int, User>|null */
+    private ?PaginationInterface $users = null;
+
     #[LiveProp(writable: true)]
     public string $query = '';
 
@@ -32,12 +35,14 @@ final class UserSearch
     public function updatedQuery(): void
     {
         $this->page = 1;
+        $this->users = null;
     }
 
     #[LiveAction]
     public function changePage(#[LiveArg] int $page): void
     {
         $this->page = $page;
+        $this->users = null;
     }
 
     /**
@@ -45,12 +50,16 @@ final class UserSearch
      */
     public function getUsers(): PaginationInterface
     {
-        $queryBuilder = $this->userRepository->search($this->query);
+        if (null === $this->users) {
+            $queryBuilder = $this->userRepository->search($this->query);
 
-        return $this->paginator->paginate(
-            $queryBuilder,
-            $this->page,
-            10
-        );
+            $this->users = $this->paginator->paginate(
+                $queryBuilder,
+                $this->page,
+                10
+            );
+        }
+
+        return $this->users;
     }
 }
