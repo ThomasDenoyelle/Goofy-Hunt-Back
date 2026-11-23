@@ -87,6 +87,8 @@ use Symfony\Component\Validator\Constraints as Assert;
             uriTemplate: '/player_groups/join',
             controller: PlayerGroupController::class.'::join',
             openapi: new Operation(summary: 'Enter a group by code'),
+            normalizationContext: ['groups' => ['group_read']],
+            denormalizationContext: ['groups' => ['group_join']],
             security: 'is_granted("ROLE_USER")',
             read: false,
             deserialize: false
@@ -117,7 +119,7 @@ class PlayerGroup
     private ?string $groupName = null;
 
     #[ORM\Column(length: 15, unique: true)]
-    #[Groups(['user_me', 'group_owner_read'])]
+    #[Groups(['user_me', 'group_owner_read', 'group_join'])]
     private ?string $groupCode = null;
 
     #[ORM\ManyToOne(inversedBy: 'playerOwnedGroups')]
