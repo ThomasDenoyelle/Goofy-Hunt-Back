@@ -71,37 +71,4 @@ final class PlayerGroupController extends AbstractController
             'groupName' => $playerGroup->getGroupName(),
         ]);
     }
-
-    public function memberOfList(
-        #[CurrentUser] User $user,
-    ): JsonResponse {
-        $playerGroups = $user->getPlayerGroups()
-            ->filter(fn (PlayerGroup $playerGroup) => $playerGroup->getOwner() !== $user)
-            ->toArray();
-
-        return $this->json([
-            'playerGroups' => array_values(array_map(fn (PlayerGroup $playerGroup) => [
-                'id' => $playerGroup->getId(),
-                'groupName' => $playerGroup->getGroupName(),
-            ], $playerGroups)),
-        ]);
-    }
-
-    public function ownerOfList(
-        PlayerGroupRepository $playerGroupRepository,
-        #[CurrentUser] User $user,
-    ): JsonResponse {
-        $playerGroups = $playerGroupRepository->findBy([
-            'owner' => $user,
-        ]);
-
-        return $this->json([
-            'playerGroups' => array_map(fn (PlayerGroup $playerGroup) => [
-                'id' => $playerGroup->getId(),
-                'groupName' => $playerGroup->getGroupName(),
-                'groupCode' => $playerGroup->getGroupCode(),
-                'playersCount' => $playerGroup->getPlayers()->count(),
-            ], $playerGroups),
-        ]);
-    }
 }
