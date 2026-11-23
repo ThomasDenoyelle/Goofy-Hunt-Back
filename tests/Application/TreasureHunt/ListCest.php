@@ -79,7 +79,7 @@ final class ListCest
         $I->amOnRoute('app_treasure_hunt');
         $I->seeResponseCodeIs(200);
 
-        $I->seeNumberOfElements('ul.list .list-row', 10);
+        $I->seeNumberOfElements('ul.list > li', 10);
         $I->see('3', '.pagination, .join-item');
     }
 }

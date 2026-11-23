@@ -6,6 +6,7 @@ export default class extends Controller {
     static targets = [
         'riddlesJson',
         'riddlesList',
+        'riddlesCount',
         'riddleModal',
         'riddleType',
         'qrInput',
@@ -213,11 +214,11 @@ export default class extends Controller {
             filter: '.no-drag',
             preventOnFilter: false,
             onEnd: (evt) => {
-                const oldIdx = evt.oldIndex - 1;
-                const newIdx = evt.newIndex - 1;
-                if (oldIdx === newIdx || oldIdx < 0 || newIdx < 0)
-                    return;
-                let currentItems = [...this.itemsValue];
+                const oldIdx = evt.oldIndex;
+                const newIdx = evt.newIndex;
+                if (oldIdx === newIdx || oldIdx < 0 || newIdx < 0) return;
+
+                const currentItems = [...this.itemsValue];
                 const [movedItem] = currentItems.splice(oldIdx, 1);
                 currentItems.splice(newIdx, 0, movedItem);
                 this.itemsValue = currentItems;
@@ -227,46 +228,59 @@ export default class extends Controller {
 
     itemsValueChanged() {
         this.riddlesJsonTarget.value = JSON.stringify(this.itemsValue);
-        this.riddlesListTarget.innerHTML = `
-            <li class="p-4 pb-2 no-drag">
-                <div class="flex justify-between items-center">
-                    <span class="text-xs font-bold uppercase opacity-60 tracking-wider">Énigmes (${this.itemsValue.length})</span>
-                    <button type="button" class="btn btn-secondary gap-3" data-action="click->riddle#openModal">
-                        <i class="fa-solid fa-plus"></i> Ajouter une énigme
-                    </button>
-                </div>
-            </li>
-        `;
+
+        if (this.hasRiddlesCountTarget) {
+            this.riddlesCountTarget.textContent = `Énigmes (${this.itemsValue.length})`;
+        }
+
+        this.riddlesListTarget.innerHTML = '';
 
         if (this.itemsValue.length === 0) {
-            this.riddlesListTarget.insertAdjacentHTML('beforeend', '<li class="text-center text-sm opacity-60 pb-4 no-drag">Aucune énigme ajoutée</li>');
+            this.riddlesListTarget.insertAdjacentHTML(
+                'beforeend',
+                '<li class="text-center text-sm opacity-60 py-6 no-drag">Aucune énigme ajoutée</li>'
+            );
             return;
         }
 
         this.itemsValue.forEach((riddle, index) => {
             const typeLabel = riddle.type === 'multiple' ? 'QCM' : (riddle.type === 'qr' ? 'QR Code' : 'Texte');
 
-            const qrButtonHtml = riddle.type === 'qr' ? `
+            const desktopQrBtn = riddle.type === 'qr' ? `
                 <button type="button" class="btn btn-sm btn-outline btn-secondary gap-1" data-action="click->riddle#showQrModal" data-index="${index}" title="Afficher le QR Code">
                     <i class="fa-solid fa-qrcode"></i>
-                    <span class="hidden sm:inline">Afficher le QR code</span>
+                    <span class="hidden md:inline">Afficher le QR code</span>
                 </button>
             ` : '';
 
+            const mobileQrMenuItem = riddle.type === 'qr' ? `
+                <li>
+                    <button type="button" class="text-secondary font-medium" data-action="click->riddle#showQrModal" data-index="${index}">
+                        <i class="fa-solid fa-qrcode w-4"></i> Afficher le QR code
+                    </button>
+                </li>
+            ` : '';
+
             const html = `
-                <li class="list-row flex justify-between items-center bg-base-200 p-4 mx-4 mb-2 rounded-xl shadow-sm transition-all" data-id="${index}">
-                    <div class="flex items-center gap-3">
+                <li class="flex items-center justify-between gap-3 bg-base-200 p-3 sm:p-4 rounded-xl shadow-sm transition-all" data-id="${index}">
+                    <div class="flex items-center gap-2 shrink-0">
                         <span class="drag-handle cursor-grab active:cursor-grabbing text-base-content/40 hover:text-base-content px-1">
                             <i class="fa-solid fa-grip-vertical"></i>
                         </span>
-                        <div class="flex items-center gap-2">
-                            <span class="badge badge-neutral font-bold">${index + 1}</span>
-                            <span class="badge badge-primary">${typeLabel}</span>
-                            <span class="font-bold text-base-content">${riddle.question}</span>
-                        </div>
+                        <span class="badge badge-neutral font-bold">${index + 1}</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        ${qrButtonHtml}
+
+                    <div class="flex-1 min-w-0 flex flex-col items-start gap-1">
+                        <span class="font-bold text-sm sm:text-base text-base-content break-words w-full">
+                            ${riddle.question}
+                        </span>
+                        <span class="badge badge-sm badge-primary">
+                            ${typeLabel}
+                        </span>
+                    </div>
+
+                    <div class="hidden sm:flex items-center gap-1 shrink-0">
+                        ${desktopQrBtn}
                         <button type="button" class="btn btn-sm btn-ghost text-primary" data-action="click->riddle#openModal" data-index="${index}" title="Modifier">
                             <i class="fa-solid fa-pen"></i>
                         </button>
@@ -274,10 +288,30 @@ export default class extends Controller {
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
+
+                    <div class="dropdown dropdown-end sm:hidden shrink-0">
+                        <div tabindex="0" role="button" class="btn btn-sm btn-ghost btn-square" aria-label="Actions de l'énigme">
+                            <i class="fa-solid fa-bars text-base"></i>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-xl z-50 w-52 p-2 shadow-lg border border-base-300">
+                            ${mobileQrMenuItem}
+                            <li>
+                                <button type="button" class="text-primary font-medium" data-action="click->riddle#openModal" data-index="${index}">
+                                    <i class="fa-solid fa-pen-to-square w-4"></i> Modifier
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="text-error font-medium" data-action="click->riddle#deleteRiddle" data-index="${index}">
+                                    <i class="fa-solid fa-trash w-4"></i> Supprimer
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
             `;
             this.riddlesListTarget.insertAdjacentHTML('beforeend', html);
         });
+
         this.initSortable();
     }
 }
