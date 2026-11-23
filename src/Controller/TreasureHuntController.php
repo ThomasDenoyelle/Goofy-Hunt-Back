@@ -9,6 +9,7 @@ use App\Entity\TextFieldRiddle;
 use App\Entity\TreasureHunt;
 use App\Entity\User;
 use App\Form\TreasureHuntType;
+use App\Repository\TreasureHuntAttemptRepository;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -26,8 +27,13 @@ final class TreasureHuntController extends AbstractController
 {
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/treasure_hunt', name: 'app_treasure_hunt')]
-    public function index(TreasureHuntRepository $treasureHuntRepository, #[CurrentUser] User $user, PaginatorInterface $paginator, #[MapQueryParameter] int $page = 1): Response
-    {
+    public function index(
+        TreasureHuntRepository $treasureHuntRepository,
+        TreasureHuntAttemptRepository $treasureHuntAttemptRepository,
+        #[CurrentUser] User $user,
+        PaginatorInterface $paginator,
+        #[MapQueryParameter] int $page = 1,
+    ): Response {
         $treasureHunts = $treasureHuntRepository->queryFindAllUserHunts($user->getId());
         if ($this->isGranted('ROLE_ADMIN')) {
             $treasureHunts = $treasureHuntRepository->queryFindAll();
@@ -39,8 +45,19 @@ final class TreasureHuntController extends AbstractController
             10
         );
 
+        $completedAttempts = $treasureHuntAttemptRepository->findCompletedAttemptsForHunts($pagination->getItems());
+
+        // Regroupe les tentatives par Goofy Hunt
+        $attemptsByHunt = [];
+
+        foreach ($completedAttempts as $attempt) {
+            $huntId = $attempt->getTreasureHunt()->getId();
+            $attemptsByHunt[$huntId][] = $attempt;
+        }
+
         return $this->render('treasure_hunt/index.html.twig', [
             'treasureHunts' => $pagination,
+            'attemptsByHunt' => $attemptsByHunt,
         ]);
     }
 
@@ -55,6 +72,7 @@ final class TreasureHuntController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $jsonData = $request->request->get('riddles_json');
+            $uploadedPhotos = $request->files->all('riddle_photos');
             if ($jsonData) {
                 $riddles = json_decode($jsonData, true);
                 foreach ($riddles as $index => $riddleData) {
@@ -83,6 +101,11 @@ final class TreasureHuntController extends AbstractController
                     $riddle->setPenalityValue((float) $riddleData['penality']);
                     $riddle->setPlaceDescription($riddleData['description'] ?? null);
                     $riddle->setOrderNum($index + 1);
+
+                    $photoKey = $riddleData['photoKey'] ?? null;
+                    if ($photoKey && isset($uploadedPhotos[$photoKey])) {
+                        $riddle->setPlacePhotoFile($uploadedPhotos[$photoKey]);
+                    }
                     $hunt->addRiddle($riddle);
                 }
             }
@@ -148,6 +171,7 @@ final class TreasureHuntController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $jsonData = $request->request->get('riddles_json');
+            $uploadedPhotos = $request->files->all('riddle_photos');
 
             if ($jsonData) {
                 $riddlesData = json_decode($jsonData, true);
@@ -203,6 +227,12 @@ final class TreasureHuntController extends AbstractController
                             }
                         } elseif ($riddle instanceof QrCodeRiddle) {
                             $riddle->setQrCodeValue(!empty($riddleData['qrCodeValue']) ? $riddleData['qrCodeValue'] : Ulid::generate());
+                        }
+
+                        $photoKey = $riddleData['photoKey'] ?? null;
+
+                        if ($photoKey && isset($uploadedPhotos[$photoKey])) {
+                            $riddle->setPlacePhotoFile($uploadedPhotos[$photoKey]);
                         }
                     }
                 }

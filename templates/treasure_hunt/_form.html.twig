@@ -2,7 +2,14 @@
      data-riddle-items-value="{{ initial_riddles|default('[]') }}"
      class="flex flex-1 min-h-0 flex-col overflow-hidden">
 
-    {{ form_start(form, {attr: {class: 'flex flex-1 min-h-0 flex-col overflow-hidden'}}) }}
+    {{ form_start(form, {
+        attr: {
+            class: 'flex flex-1 min-h-0 flex-col overflow-hidden',
+            enctype: 'multipart/form-data',
+            'data-riddle-target': 'huntForm',
+            'data-action': 'submit->riddle#preparePhotoUploads',
+        },
+    }) }}
 
     <div class="w-full bg-base-200 border-b border-base-300 sm:py-8 py-4 px-4 sm:px-8 mb-8 shadow-sm grid grid-cols-2 gap-2 sm:grid-cols-3">
         <a href="{{ path('app_treasure_hunt') }}" class="btn btn-secondary w-25 rounded-xl">
@@ -31,6 +38,7 @@
             </button>
             {{ include('treasure_hunt/_team_modal.html.twig') }}
         </div>
+
     </div>
 
     <div class="w-full flex-1 min-h-0 flex flex-col">
@@ -47,9 +55,7 @@
             <i class="fa-solid fa-flag-checkered mr-2"></i> Valider
         </button>
     </div>
-
     {{ form_end(form) }}
-
     {{ include('enigma/_modal_form.html.twig') }}
     {% if app.request.attributes.get('_route') == 'app_treasure_hunt_edit' %}
         {{ include('treasure_hunt/_delete_modal.html.twig') }}

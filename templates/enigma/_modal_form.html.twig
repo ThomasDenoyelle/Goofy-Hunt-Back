@@ -86,6 +86,34 @@
                 </div>
 
                 <div>
+                    <label for="place_photo" class="block text-lg font-bold text-secondary mb-1">
+                        Photo du lieu (optionnel)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="place_photo"
+                        data-action="change->riddle#previewPlacePhoto"
+                        data-riddle-target="placePhoto"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="file-input file-input-bordered w-full bg-base-200 border-2 border-secondary/60 rounded-xl text-base-content"
+                    >
+                    <p class="text-xs text-base-content/60 mt-1">
+                        Formats acceptés : JPEG, PNG et WEBP. Taille maximale : 2 Mo.
+                    </p>
+                    <div
+                        data-riddle-target="photoPreviewContainer"
+                        class="hidden mt-4"
+                    >
+                        <img
+                            data-riddle-target="photoPreview"
+                            class="max-h-48 w-full object-contain rounded-xl border border-base-300 bg-base-200"
+                            alt="Aperçu de la photo du lieu"
+                        >
+                    </div>
+                </div>
+
+                <div>
                     <label for="place_description" class="block text-lg font-bold text-secondary mb-1">Description du lieu (optionnel)</label>
                     <textarea id="place_description" class="w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary transition min-h-[100px] resize-none" placeholder="Un petit mot sur cet endroit..."></textarea>
                 </div>
@@ -95,7 +123,10 @@
                 <button type="button" class="btn btn-ghost font-bold text-lg rounded-xl" onclick="this.closest('dialog').close()">
                     Annuler
                 </button>
-                <button type="submit" class="btn btn-secondary text-secondary-content font-bold text-lg px-8 rounded-full border-none shadow-md h-auto py-3 hover:scale-95 transition-transform normal-case">
+                <button
+                    type="submit"
+                    class="btn btn-secondary text-secondary-content font-bold text-lg px-8 rounded-full border-none shadow-md h-auto py-3 hover:scale-95 transition-transform normal-case"
+                >
                     <i class="fa-solid fa-check mr-1"></i> Valider l'énigme
                 </button>
             </div>
