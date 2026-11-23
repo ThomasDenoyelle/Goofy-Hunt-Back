@@ -23,7 +23,7 @@ final class TreasureHuntAttemptGetCollectionCest
         $em->clear();
     }
 
-    public function tryToTest(ApiTester $I): void
+    public function showMembersTeam(ApiTester $I): void
     {
         $owner = UserFactory::createOne();
         $team = TeamFactory::createOne([

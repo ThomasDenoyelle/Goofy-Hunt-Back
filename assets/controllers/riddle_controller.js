@@ -15,7 +15,11 @@ export default class extends Controller {
         'qrViewTitle',
         'qrViewValue',
         'qrViewCanvas',
-        'qrDownloadBtn'
+        'qrDownloadBtn',
+        'placePhoto',
+        'photoPreview',
+        'photoPreviewContainer',
+        'huntForm'
     ];
 
     static values = {
@@ -29,6 +33,7 @@ export default class extends Controller {
         if (addChoiceBtn) {
             addChoiceBtn.addEventListener('click', this.addChoice.bind(this));
         }
+        this.photoFiles = new Map();
     }
 
     regenerateQrValue() {
@@ -49,6 +54,9 @@ export default class extends Controller {
         const index = event.currentTarget.dataset.index;
         const form = this.riddleModalTarget.querySelector('form');
         form.reset();
+        this.placePhotoTarget.value = '';
+        this.photoPreviewContainerTarget.classList.add('hidden');
+        this.photoPreviewTarget.removeAttribute('src');
         this.element.querySelector('#multiple_answers_container').innerHTML = '';
 
         if (index !== undefined) {
@@ -142,7 +150,17 @@ export default class extends Controller {
             city: this.element.querySelector('#riddle_ville').value,
             postal: this.element.querySelector('#riddle_postal').value,
             description: this.element.querySelector('#place_description').value,
+            photoKey: (this.editIndexValue !== -1)
+                ? this.itemsValue[this.editIndexValue].photoKey ?? null
+                : null,
         };
+
+        const selectedPhoto = this.placePhotoTarget.files[0];
+
+        if (selectedPhoto) {
+            newRiddle.photoKey = newRiddle.photoKey || ulid();
+            this.photoFiles.set(newRiddle.photoKey, selectedPhoto);
+        }
 
         if (type === 'textfield') {
             newRiddle.answer = this.element.querySelector('#riddle_answer').value;
@@ -200,8 +218,65 @@ export default class extends Controller {
     deleteRiddle(event) {
         const index = event.currentTarget.dataset.index;
         let currentItems = [...this.itemsValue];
+        const riddle = currentItems[index];
+        if (riddle.photoKey) {
+            this.photoFiles.delete(riddle.photoKey);
+        }
         currentItems.splice(index, 1);
         this.itemsValue = currentItems;
+    }
+
+    previewPlacePhoto() {
+        const file = this.placePhotoTarget.files[0];
+
+        if (!file) {
+            this.photoPreviewContainerTarget.classList.add('hidden');
+            this.photoPreviewTarget.removeAttribute('src');
+            return;
+        }
+
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert('Veuillez sélectionner une image JPEG, PNG ou WEBP.');
+            this.placePhotoTarget.value = '';
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert('Votre image ne doit pas dépasser 2 Mo.');
+            this.placePhotoTarget.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = (event) => {
+            this.photoPreviewTarget.src = event.target.result;
+            this.photoPreviewContainerTarget.classList.remove('hidden');
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    preparePhotoUploads() {
+        // Supprimer les anciens champs générés
+        this.huntFormTarget.querySelectorAll('.riddle-photo-upload').forEach(input => {
+            input.remove();
+        });
+
+        this.photoFiles.forEach((file, photoKey) => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.name = `riddle_photos[${photoKey}]`;
+            input.classList.add('riddle-photo-upload', 'hidden');
+
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            input.files = dataTransfer.files;
+
+            this.huntFormTarget.appendChild(input);
+        });
     }
 
     initSortable() {
