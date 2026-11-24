@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Création de votre profil{% endblock %}
+
+{% block body %}
+    <div class="min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-6xl">
+            <h1 class="text-4xl md:text-6xl font-black uppercase text-base-content mb-8 tracking-wide">
+                Création de votre profil
+            </h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 bg-base-100 border-4 border-secondary rounded-3xl p-6 sm:p-10 shadow-sm">
+                    {{ form_start(registrationForm, {attr: {class: 'space-y-6'}}) }}
+
+                    {% if form_errors(registrationForm) %}
+                        <div class="alert alert-error text-error-content font-bold py-2 px-4 rounded-xl text-sm shadow">
+                            <span>{{ form_errors(registrationForm) }}</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            {{ form_label(registrationForm.firstname, 'Prénom', {label_attr: {class: 'block text-lg font-bold text-secondary mb-1'}}) }}
+                            {{ form_widget(registrationForm.firstname, {attr: {
+                                class: 'w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition',
+                                placeholder: 'ex: John',
+                            }}) }}
+                            {% if form_errors(registrationForm.firstname) %}
+                                <p class="text-error text-xs font-bold mt-1">{{ form_errors(registrationForm.firstname) }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            {{ form_label(registrationForm.lastname, 'Nom', {label_attr: {class: 'block text-lg font-bold text-secondary mb-1'}}) }}
+                            {{ form_widget(registrationForm.lastname, {attr: {
+                                class: 'w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition',
+                                placeholder: 'ex: Doe',
+                            }}) }}
+                            {% if form_errors(registrationForm.lastname) %}
+                                <p class="text-error text-xs font-bold mt-1">{{ form_errors(registrationForm.lastname) }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        {{ form_label(registrationForm.email, 'Platypus email', {label_attr: {class: 'block text-lg font-bold text-secondary mb-1'}}) }}
+                        {{ form_widget(registrationForm.email, {attr: {
+                            class: 'w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition',
+                            placeholder: 'nom.prenom@univ-reims.fr',
+                        }}) }}
+                        {% if form_errors(registrationForm.email) %}
+                            <p class="text-error text-xs font-bold mt-1">{{ form_errors(registrationForm.email) }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        {{ form_label(registrationForm.plainPassword.first, 'Mot de passe', {label_attr: {class: 'block text-lg font-bold text-secondary mb-1'}}) }}
+                        {{ form_widget(registrationForm.plainPassword.first, {attr: {
+                            class: 'w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition',
+                        }}) }}
+                        {% if form_errors(registrationForm.plainPassword.first) %}
+                            <p class="text-error text-xs font-bold mt-1">{{ form_errors(registrationForm.plainPassword.first) }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        {{ form_label(registrationForm.plainPassword.second, 'Confirmer le mot de passe', {label_attr: {class: 'block text-lg font-bold text-secondary mb-1'}}) }}
+                        {{ form_widget(registrationForm.plainPassword.second, {attr: {
+                            class: 'w-full bg-base-200 border-2 border-secondary/60 rounded-xl px-4 py-2.5 text-base-content placeholder-base-content/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition',
+                        }}) }}
+                        {% if form_errors(registrationForm.plainPassword.second) %}
+                            <p class="text-error text-xs font-bold mt-1">{{ form_errors(registrationForm.plainPassword.second) }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="pt-2 flex justify-center">
+                        <button
+                            type="submit"
+                            class="btn btn-secondary text-secondary-content font-bold text-lg px-12 rounded-full border-none shadow-md h-auto py-3 hover:scale-95 transition-transform normal-case"
+                        >
+                            S'inscrire
+                        </button>
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <a href="{{ path('app_login') }}" class="text-sm font-bold text-base-content underline hover:opacity-80">
+                            Vous avez déjà un compte ? Connectez-vous !
+                        </a>
+                    </div>
+
+                    {{ form_end(registrationForm) }}
+                </div>
+
+                <div class="hidden md:flex md:col-span-5 justify-center items-center relative select-none">
+                    <img
+                        src="{{ asset('img/platypus.png') }}"
+                        alt="Platypus mascot"
+                        class="w-full max-w-sm lg:max-w-md object-contain"
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
