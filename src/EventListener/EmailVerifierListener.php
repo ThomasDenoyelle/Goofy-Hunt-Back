@@ -3,6 +3,7 @@
 namespace App\EventListener;
 
 use App\Entity\User;
+use App\Event\UserConfirmationEmailNotReceivedEvent;
 use App\Event\UserRegisteredEvent;
 use App\Security\EmailVerifier;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
@@ -17,6 +18,12 @@ final class EmailVerifierListener
 
     #[AsEventListener(event: 'UserRegisteredEvent')]
     public function onUserRegisteredEvent(UserRegisteredEvent $event): void
+    {
+        $this->sendVerificationEmail($event->getUser());
+    }
+
+    #[AsEventListener(event: 'UserConfirmationEmailNotReceivedEvent')]
+    public function onUserConfirmationEmailNotReceivedEvent(UserConfirmationEmailNotReceivedEvent $event): void
     {
         $this->sendVerificationEmail($event->getUser());
     }
