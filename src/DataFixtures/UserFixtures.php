@@ -8,6 +8,8 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+use function Zenstruck\Foundry\Persistence\flush_after;
+
 class UserFixtures extends Fixture
 {
     public function __construct(
@@ -35,6 +37,8 @@ class UserFixtures extends Fixture
 
         $manager->flush();
 
-        UserFactory::createMany(10);
+        flush_after(function () {
+            UserFactory::createMany(50);
+        });
     }
 }

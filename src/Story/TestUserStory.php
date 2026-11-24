@@ -3,10 +3,13 @@
 namespace App\Story;
 
 use App\DataFixtures\TreasureHuntFixtures;
+use App\Factory\ReviewFactory;
 use App\Factory\TeamFactory;
 use App\Factory\TreasureHuntFactory;
 use App\Factory\UserFactory;
 use Zenstruck\Foundry\Story;
+
+use function Zenstruck\Foundry\Persistence\flush_after;
 
 final class TestUserStory extends Story
 {
@@ -65,5 +68,14 @@ final class TestUserStory extends Story
         TreasureHuntFixtures::addRiddlesToHunt($hunt1);
         TreasureHuntFixtures::addRiddlesToHunt($hunt2);
         TreasureHuntFixtures::addRiddlesToHunt($hunt3);
+        $reviewers = UserFactory::createMany(40);
+        flush_after(function () use ($reviewers, $hunt1) {
+            foreach ($reviewers as $reviewer) {
+                ReviewFactory::createOne([
+                    'reviewer' => $reviewer,
+                    'treasureHunts' => $hunt1,
+                ]);
+            }
+        });
     }
 }
