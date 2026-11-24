@@ -43,6 +43,7 @@ final class UserFactory extends PersistentObjectFactory
             'lastname' => $lastname,
             'password' => 'test',
             'roles' => ['ROLE_USER'],
+            'isVerified' => true,
         ];
     }
 
