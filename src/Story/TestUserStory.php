@@ -68,7 +68,7 @@ final class TestUserStory extends Story
         TreasureHuntFixtures::addRiddlesToHunt($hunt1);
         TreasureHuntFixtures::addRiddlesToHunt($hunt2);
         TreasureHuntFixtures::addRiddlesToHunt($hunt3);
-        $reviewers = UserFactory::createMany(30);
+        $reviewers = UserFactory::createMany(40);
         flush_after(function () use ($reviewers, $hunt1) {
             foreach ($reviewers as $reviewer) {
                 ReviewFactory::createOne([
