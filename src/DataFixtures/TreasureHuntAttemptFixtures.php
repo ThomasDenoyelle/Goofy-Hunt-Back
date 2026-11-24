@@ -18,7 +18,9 @@ class TreasureHuntAttemptFixtures extends Fixture implements DependentFixtureInt
     {
         return [
             UserFixtures::class,
+            PlayerGroupFixtures::class,
             TreasureHuntFixtures::class,
+            AppFixtures::class,
         ];
     }
 }

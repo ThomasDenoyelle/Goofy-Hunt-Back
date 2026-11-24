@@ -5,6 +5,8 @@ namespace App\Factory;
 use App\Entity\TreasureHunt;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
+use function Zenstruck\Foundry\lazy;
+
 /**
  * @extends PersistentObjectFactory<TreasureHunt>
  */
@@ -24,21 +26,10 @@ final class TreasureHuntFactory extends PersistentObjectFactory
             'description' => self::faker()->paragraph(
                 self::faker()->numberBetween(2, 4)
             ),
-            'createdBy' => TeamFactory::random(),
+            'createdBy' => lazy(fn () => TeamFactory::random()),
             'createdAt' => \DateTimeImmutable::createFromMutable(
-                self::faker()->dateTimeBetween('-1 year')
+                self::faker()->dateTimeBetween('-1 year', '-1 week')
             ),
         ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    #[\Override]
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(TreasureHunt $treasureHunt): void {})
-        ;
     }
 }
