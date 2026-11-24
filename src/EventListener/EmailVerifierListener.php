@@ -16,13 +16,13 @@ final class EmailVerifierListener
     ) {
     }
 
-    #[AsEventListener(event: 'UserRegisteredEvent')]
+    #[AsEventListener]
     public function onUserRegisteredEvent(UserRegisteredEvent $event): void
     {
         $this->sendVerificationEmail($event->getUser());
     }
 
-    #[AsEventListener(event: 'UserConfirmationEmailNotReceivedEvent')]
+    #[AsEventListener]
     public function onUserConfirmationEmailNotReceivedEvent(UserConfirmationEmailNotReceivedEvent $event): void
     {
         $this->sendVerificationEmail($event->getUser());
