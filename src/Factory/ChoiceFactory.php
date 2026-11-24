@@ -5,6 +5,8 @@ namespace App\Factory;
 use App\Entity\Choice;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
+use function Zenstruck\Foundry\lazy;
+
 /**
  * @extends PersistentObjectFactory<Choice>
  */
@@ -20,20 +22,9 @@ final class ChoiceFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'isTrue' => true,
+            'isTrue' => false,
             'label' => self::faker()->word(),
-            'riddle' => MultipleChoiceRiddleFactory::random(),
+            'riddle' => lazy(fn () => MultipleChoiceRiddleFactory::random()),
         ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    #[\Override]
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(Choice $choice): void {})
-        ;
     }
 }
