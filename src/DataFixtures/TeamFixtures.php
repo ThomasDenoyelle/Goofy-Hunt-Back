@@ -31,7 +31,7 @@ class TeamFixtures extends Fixture implements DependentFixtureInterface
                 'teamates' => [faker()->randomElement($users)],
             ]);
 
-            for ($i = 0; $i < 15; ++$i) {
+            for ($i = 0; $i < 35; ++$i) {
                 $members = faker()->randomElements($users, 3);
 
                 TeamFactory::createOne([
