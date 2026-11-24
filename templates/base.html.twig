@@ -45,20 +45,26 @@
                     <div class="drawer-side">
                         <label for="my-drawer-1" aria-label="close sidebar" class="drawer-overlay"></label>
                         <ul class="menu bg-base-200 min-h-full w-80 p-4 text-lg">
+                            {% if app.user.verified %}
                             <li><a href="{{ path('app_team_list') }}">Équipes</a></li>
                             <li><a href="{{ path('app_treasure_hunt') }}">Mes Hunts</a></li>
                             <li><a href="{{ path('app_user_list') }}">Utilisateurs</a></li>
+                            {% else %}
+                            <p class="text-center text-base-content/70 p-4">Veuillez valider votre adresse email pour accéder aux fonctionnalités de l'application.</p>
+                            {% endif %}
                         </ul>
                     </div>
                 </div>
             </div>
 
             <div class="navbar-center hidden sm:flex">
+                {% if app.user.verified %}
                 <ul class="menu menu-horizontal justify-between w-full rounded-box text-base-100 font-extrabold text-lg gap-6">
                     <li><a href="{{ path('app_treasure_hunt') }}">Mes Hunts</a></li>
                     <li><a href="{{ path('app_team_list') }}">Équipes</a></li>
                     <li><a href="{{ path('app_user_list') }}">Utilisateurs</a></li>
                 </ul>
+                {% endif %}
             </div>
 
             <div class="navbar-end">
@@ -69,12 +75,16 @@
                         </div>
                     </div>
                     <ul tabindex="0" class="menu menu-sm dropdown-content mt-5 z-50 p-2 shadow bg-base-300 rounded-xl w-52">
-                        <li>
-                            <a href="{{ path('app_user_me') }}" class="justify-between text-lg font-bold">
-                                Mon Profil
-                            </a>
-                        </li>
-                        <li><a href="{{ path('app_logout') }}" class="text-error text-lg font-bold">Déconnexion</a></li>
+                        {% if app.user.verified %}
+                            <li>
+                                <a href="{{ path('app_user_me') }}" class="justify-between text-lg font-bold">
+                                    Mon Profil
+                                </a>
+                            </li>
+                            <li><a href="{{ path('app_logout') }}" class="text-error text-lg font-bold">Déconnexion</a></li>
+                        {% else %}
+                            <p class="text-center text-base-content/70 p-4">Veuillez valider votre adresse email pour accéder aux fonctionnalités de l'application.</p>
+                        {% endif %}
                     </ul>
                 </div>
             </div>

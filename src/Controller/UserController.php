@@ -14,7 +14,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -80,35 +79,6 @@ final class UserController extends AbstractController
         return $this->render('user/edit.html.twig', [
             'form' => $form,
             'user' => $user,
-        ]);
-    }
-
-    #[Route('/user/new', name: 'app_user_new')]
-    public function new(EntityManagerInterface $entityManager, Request $request, UserPasswordHasherInterface $userPasswordHasher): Response
-    {
-        if ($this->isGranted('ROLE_USER')) {
-            $this->addFlash('error', 'Vous êtes déjà connecté. Vous ne pouvez pas créer un nouveau compte.');
-
-            return $this->redirectToRoute('app_user_me');
-        }
-        $user = new User();
-        $form = $this->createForm(UserType::class, $user);
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $plainPassword = $form->get('plainPassword')->getData();
-
-            $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.');
-
-            return $this->redirectToRoute('app_login');
-        }
-
-        return $this->render('user/new.html.twig', [
-            'form' => $form,
         ]);
     }
 
