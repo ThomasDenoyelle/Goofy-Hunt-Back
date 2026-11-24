@@ -12,7 +12,7 @@
                             <div>
                                 <a class="font-semibold" href="{{ path('app_user_show', {user: review.reviewer.id}) }}">
                                     <div class="w-6 avatar rounded-full ring-2 ring-secondary/30 ring-offset-2 ring-offset-base-100 hover:scale-90 transition-transform duration-200">
-                                        <img alt="Avatar utilisateur" src="{{ review.reviewer.avatarName ? vich_uploader_asset(review.reviewer, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                                        <img alt="Avatar utilisateur" src="{{ review.reviewer.avatarName ? vich_uploader_asset(review.reviewer, 'avatarFile') : asset('img/default_avatar.svg') }}" />
                                     </div>
                                 </a>
                                 <span class="font-semibold px-1">{{ review.reviewer.firstname }} {{ review.reviewer.lastname }}</span>

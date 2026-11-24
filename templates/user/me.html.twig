@@ -19,7 +19,7 @@
                             <img
                                 class="w-full h-full object-cover"
                                 alt="Avatar de {{ user.firstname }}"
-                                src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}"
+                                src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.svg') }}"
                             />
                         </div>
                     </div>
@@ -103,7 +103,7 @@
                         {% if user.avatarName %}
                             <img src="{{ vich_uploader_asset(user, 'avatarFile') }}" alt="Avatar actuel" class="w-full h-full object-cover" />
                         {% else %}
-                            <img src="{{ asset('img/default_avatar.png') }}" alt="Avatar par défaut" class="w-full h-full object-cover" />
+                            <img src="{{ asset('img/default_avatar.svg') }}" alt="Avatar par défaut" class="w-full h-full object-cover" />
                         {% endif %}
                     </div>
                 </div>
