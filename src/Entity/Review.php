@@ -170,6 +170,6 @@ class Review
     #[ORM\PrePersist]
     public function setReviewDateValue(): void
     {
-        $this->reviewDate = new \DateTime();
+        $this->reviewDate ??= new \DateTime();
     }
 }
