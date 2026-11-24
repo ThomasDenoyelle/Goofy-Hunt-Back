@@ -30,6 +30,16 @@ use Symfony\Component\Validator\Constraints as Assert;
             ),
             normalizationContext: ['groups' => ['group_read']]
         ),
+        new Get(
+            uriTemplate: '/player_groups/{id}/groupCode',
+            requirements: ['id' => '\d+'],
+            openapi: new Operation(
+                summary: 'Get the group code',
+                description: 'Get the group code',
+            ),
+            normalizationContext: ['groups' => ['group_owner_read']],
+            security: 'is_granted("ROLE_USER") and object.getOwner() == user'
+        ),
         new GetCollection(
             openapi: new Operation(
                 summary: 'Retrieves the list of groups',
