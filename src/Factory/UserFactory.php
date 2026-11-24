@@ -12,10 +12,10 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 final class UserFactory extends PersistentObjectFactory
 {
     /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
-     *
-     * @todo inject services if required
+     * @var array<string, string>
      */
+    private static array $hashedPasswords;
+
     public function __construct(private readonly ?UserPasswordHasherInterface $passwordHasher = null)
     {
         parent::__construct();
@@ -33,12 +33,16 @@ final class UserFactory extends PersistentObjectFactory
         $firstname = self::faker()->firstName();
         $lastname = self::faker()->lastName();
 
-        // Supprimer les accents et caractères spéciaux pour l'e-mail
         $emailFirstname = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $firstname);
         $emailLastname = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $lastname);
 
         return [
-            'email' => strtolower($emailFirstname.'.'.$emailLastname.'@example.com'),
+            'email' => strtolower(sprintf(
+                '%s.%s.%d@example.com',
+                $emailFirstname,
+                $emailLastname,
+                self::faker()->unique()->numberBetween(1, 99999)
+            )),
             'firstname' => $firstname,
             'lastname' => $lastname,
             'password' => 'test',
@@ -47,17 +51,19 @@ final class UserFactory extends PersistentObjectFactory
         ];
     }
 
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
     #[\Override]
     protected function initialize(): static
     {
         return $this
-            ->afterInstantiate(function (User $user) {
-                if (null !== $this->passwordHasher) {
-                    $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
+            ->afterInstantiate(function (User $user): void {
+                if (null === $this->passwordHasher) {
+                    return;
                 }
+
+                $plainPassword = $user->getPassword();
+                $user->setPassword(
+                    self::$hashedPasswords[$plainPassword] ??= $this->passwordHasher->hashPassword($user, $plainPassword)
+                );
             })
         ;
     }
