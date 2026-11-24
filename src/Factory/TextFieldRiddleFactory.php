@@ -5,11 +5,15 @@ namespace App\Factory;
 use App\Entity\TextFieldRiddle;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
+use function Zenstruck\Foundry\lazy;
+
 /**
  * @extends PersistentObjectFactory<TextFieldRiddle>
  */
 final class TextFieldRiddleFactory extends PersistentObjectFactory
 {
+    private static int $counter = 0;
+
     #[\Override]
     public static function class(): string
     {
@@ -19,8 +23,6 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        $count = self::count();
-
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
@@ -28,20 +30,9 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
             'penalityValue' => self::faker()->numberBetween(1, 3),
             'postalCode' => self::faker()->postcode(),
             'answer' => 'réponse',
-            'question' => 'Question TEXTE N°'.($count + 1),
+            'question' => 'Question TEXTE N°'.++self::$counter,
             'placeDescription' => self::faker()->sentence(5),
-            'treasureHunt' => TreasureHuntFactory::random(),
+            'treasureHunt' => lazy(fn () => TreasureHuntFactory::random()),
         ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    #[\Override]
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(TextFieldRiddle $textFieldRiddle): void {})
-        ;
     }
 }
