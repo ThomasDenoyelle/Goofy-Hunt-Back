@@ -24,13 +24,13 @@ git clone https://iut-info.univ-reims.fr/gitlab/lor0041/sae5-01-back.git
 composer install
 ```
 
-3. Launch the docker containers :
+3. Launch the docker containers (database, mailer) :
 
 ```
 docker compose up -d
 ```
 
-4. Creation of the database :
+4. Create database and load data fixtures :
 
 ```
 composer db
