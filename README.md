@@ -1,62 +1,115 @@
-# SAE 5.01 - Treasure Hunt
+# SAE 5.01 - Treasure Hunt (Backend & Web App)
+
+A Symfony 8.1 web application (Symfony + Twig) and REST API (powered by API Platform) designed for creating and managing interactive treasure hunts as a team.
 
 ## Authors
 
-| Name               | login     |
-|--------------------|-----------|
-| Betry Eliott       | betr0003  |
-| Denoyelle Thomas   | deno0021  |
-| Lor Anthony        | lor0041   |
-| Lyfoung Constantin | lyfo0002  |
-| Gerardin Raphaël   | gera0109  |
+| Name | Login |
+| :--- | :--- |
+| Betry Eliott | `betr0003` |
+| Denoyelle Thomas | `deno0021` |
+| Lor Anthony | `lor0041` |
+| Lyfoung Constantin | `lyfo0002` |
+| Gerardin Raphaël | `gera0109` |
+
+---
+
+## Tech Stack & Prerequisites
+
+Before installing the project, ensure your environment meets the following requirements:
+* **PHP**: `>= 8.4` (with `ctype` and `iconv` extensions)
+* **Composer**: Latest version
+* **Symfony CLI**: Required to run the local development server
+* **Docker & Docker Compose**: Required for the database and mailer services
+
+---
 
 ## Installation
 
-1. Clone the project :
+1. **Clone the repository:**
+   ```bash
+   git clone https://iut-info.univ-reims.fr/gitlab/lor0041/sae5-01-back.git
+   cd sae5-01-back
+   ```
 
-```
-git clone https://iut-info.univ-reims.fr/gitlab/lor0041/sae5-01-back.git
-```
+2. **Install PHP dependencies:**
+   ```bash
+   composer install
+   ```
+3. **Start Docker containers (Database & Mailer):**
+   ```bash
+   docker compose up -d
+   ```
 
-2. Install dependencies :
+4. **Generate JWT authentication keypair (Required for using the api):**
+   ```bash
+   composer jwt
+   ```
 
-```bash
-composer install
-```
+7. **Initialize the database and load fixtures:**
+   ```bash
+   composer db
+   ```
 
-3. Launch the docker containers (database, mailer) :
+7. **Start the local web server and Tailwind watcher:**
+   ```bash
+   composer start
+   ```
 
-```bash
-docker compose up -d
-```
+---
 
-4. Create database and load data fixtures :
+## Composer Scripts
 
-``` bash
-composer db
-```
+### Main & Environment Scripts
+| Command | Description                                                                                                                   |
+| :--- |:------------------------------------------------------------------------------------------------------------------------------|
+| `composer start` | Stops any running Symfony server, starts a new server without TLS, and watches/compiles Tailwind CSS assets.                  |
+| `composer db` | Drops the existing database, creates a fresh one, executes all Doctrine migrations, and loads the data fixtures.              |
+| `composer jwt` | Generates (or overwrites) the public/private SSL keypair required for JWT authentication (`lexik/jwt-authentication-bundle`). |
 
-## Scripts
+### Quality Assurance & Test Scripts
+| Command | Description |
+| :--- | :--- |
+| `composer test` | **Full suite:** Sequentially runs `test:csfixer`, `test:twigcs`, `test:yaml`, `test:phpstan`, and `test:codeception`. |
+| `composer test:csfixer` | Checks PHP code style compliance using PHP CS Fixer (`--dry-run`). |
+| `composer test:twigcs` | Lints Twig templates for coding standard violations using Twig CS Fixer. |
+| `composer test:yaml` | Validates syntax across all YAML configuration files in `config/`. |
+| `composer test:phpstan` | Generates Codeception tester classes and runs PHPStan static analysis. |
+| `composer test:codeception` | Cleans previous builds, resets the SQLite test database (`var/data_test.db`), and runs Codeception functional/unit test suites. |
 
-- `composer start` : Start the Symfony web server.
-- `composer test` : Runs the tests (PHP CS Fixer, Twig CS Fixer, YAML linting, PHPStan, Codeception)
-- `composer fix` : Fix code errors with PHP CS Fixer
-- `composer jwt` : Generate a JWT key pair for authentication
+### Code Formatting & Fix Scripts
+| Command | Description |
+| :--- | :--- |
+| `composer fix` | **Full fixer:** Sequentially runs `fix:csfixer`, `fix:twigcs`, and `fix:phpstan`. |
+| `composer fix:csfixer` | Automatically fixes PHP coding style issues using PHP CS Fixer. |
+| `composer fix:twigcs` | Automatically fixes formatting issues in Twig templates. |
+| `composer fix:phpstan` | Runs PHPStan static analysis to verify remaining type or logic errors. |
 
-## Examples of users
+---
 
-| Email            | Password      |
-|------------------|---------------|
-| user@user.com    | test          |
-| admin@admin.com  | test          |
+## Default Test Accounts
 
+Once the fixtures are loaded (`composer db`), you can log in using the following credentials:
 
-## Application features
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Standard User** | `user@user.com` | `test` |
+| **Administrator** | `admin@admin.com` | `test` |
 
-When you're logged, you can: 
-- change your profile (avatar, firstname, lastname, email, password)
-- see details and search a user in the list of users ("Utilisateurs")
-- join or create a team
-- see details and search a team in the list of teams ("Equipes")
-- delete a team where you're a owner
-- create a treasure hunt if you're in a team with multiple choices riddles, text-field riddle and qrcode riddle.
+---
+
+## Application Features
+
+Once authenticated, users have access to the following features:
+
+* **Profile Management:** Update personal information (first name, last name, email, password) and upload a custom profile avatar.
+* **User Directory (*Utilisateurs*):** Browse, search, and view detailed profiles of registered users.
+* **Team Management (*Équipes*):**
+    * Browse and search existing teams.
+    * Create a new team or join an existing one.
+    * Delete a team (available exclusively to the team owner).
+* **Treasure Hunt Creation:** Team members can design and publish custom treasure hunts featuring multiple riddle types:
+    * Multiple-choice questions (MCQ)
+    * Free text-field riddles
+    * QR Code scanning riddles
+* **Administration & API:** Back-office management via EasyAdmin and RESTful endpoints exposed via API Platform secured with JWT & refresh tokens.
