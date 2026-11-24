@@ -16,7 +16,7 @@
                                     </div>
                                 </a>
                                 <span class="font-semibold px-1">{{ review.reviewer.firstname }} {{ review.reviewer.lastname }}</span>
-                                <span class="badge badge-sm font-bold badge-info"><i class="fas fa-star"></i>{{ review.rating }}/5</span>
+                                <span class="badge badge-sm font-bold badge-info"><i class="fas fa-star"></i>{{ review.rating|number_format(review.rating == review.rating|round ? 0 : 1, ',') }}/5</span>
                             </div>
                         </div>
 
