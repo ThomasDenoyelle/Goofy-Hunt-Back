@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20261120094143 extends AbstractMigration
+final class Version20261124114641 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,12 +20,12 @@ final class Version20261120094143 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('CREATE UNIQUE INDEX UNIQ_D2B23F835E4F6BE8 ON player_group (group_code)');
+        $this->addSql('CREATE UNIQUE INDEX uniq_review_reviewer_hunt ON review (reviewer_id, treasure_hunts_id)');
     }
 
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('DROP INDEX UNIQ_D2B23F835E4F6BE8');
+        $this->addSql('DROP INDEX uniq_review_reviewer_hunt');
     }
 }
