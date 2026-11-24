@@ -24,7 +24,7 @@ class ReviewCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->hideOnForm(),
-            NumberField::new('rating', 'Note'),
+            NumberField::new('rating', 'Note')->setNumDecimals(1)->setHtmlAttribute('step', '0.5')->setHtmlAttribute('min', '0.5')->setHtmlAttribute('max', '5'),
             TextEditorField::new('comment', 'Commentaire'),
             DateField::new('reviewDate', 'Date de publication'),
             AssociationField::new('reviewer', 'Utilisateur'),
