@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Dto\UserAvatar;
+use App\Filter\NameSortFilter;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
 use App\State\UserAvatarProvider;
@@ -70,6 +71,10 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 'search' => new QueryParameter(
                     filter: new FreeTextQueryFilter(new OrFilter(new PartialSearchFilter())),
                     properties: ['firstname', 'lastname'],
+                ),
+                'order' => new QueryParameter(
+                    schema: ['type' => 'string', 'enum' => NameSortFilter::VALUES],
+                    filter: new NameSortFilter(['lastname', 'firstname']),
                 ),
             ]
         ),
