@@ -53,7 +53,7 @@ composer db
 
 ## Application features
 
-When you're logged, you can: 
+When you're logged in, you can: 
 - change your profile (avatar, firstname, lastname, email, password)
 - see details and search a user in the list of users ("Utilisateurs")
 - join or create a team
