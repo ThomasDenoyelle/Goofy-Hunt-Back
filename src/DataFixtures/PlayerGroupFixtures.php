@@ -50,7 +50,7 @@ class PlayerGroupFixtures extends Fixture implements DependentFixtureInterface
                 'players' => [$owner3],
             ]);
 
-            for ($i = 0; $i < 15; ++$i) {
+            for ($i = 0; $i < 50; ++$i) {
                 $players = faker()->randomElements($users, faker()->numberBetween(1, 6));
 
                 PlayerGroupFactory::createOne([
