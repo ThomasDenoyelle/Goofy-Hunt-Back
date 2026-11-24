@@ -22,7 +22,7 @@ final class ReviewFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'rating' => (float) self::faker()->numberBetween(1, 5),
+            'rating' => self::faker()->numberBetween(1, 10) / 2,
             'comment' => self::faker()->sentence(7),
             'reviewDate' => self::faker()->dateTimeBetween('-6 months', 'now'),
             'reviewer' => lazy(fn () => UserFactory::random()),
