@@ -78,13 +78,48 @@ final class ReviewPostCest
         ]);
     }
 
+    public function userCanGiveHalfStarRating(ApiTester $I): void
+    {
+        $treasureHunt = $this->completedHuntFor($I);
+
+        $I->sendPost('/api/reviews', $this->reviewData($treasureHunt, 4.5));
+
+        $I->seeResponseCodeIs(201);
+        $I->seeResponseContainsJson(['rating' => 4.5]);
+    }
+
+    public function ratingMustBeAMultipleOfHalf(ApiTester $I): void
+    {
+        $treasureHunt = $this->completedHuntFor($I);
+
+        $I->sendPost('/api/reviews', $this->reviewData($treasureHunt, 4.3));
+
+        $I->seeResponseCodeIs(422);
+        $I->dontSeeInRepository(Review::class, ['treasureHunts' => $treasureHunt->getId()]);
+    }
+
+    private function completedHuntFor(ApiTester $I): TreasureHunt
+    {
+        $user = UserFactory::createOne();
+        TeamFactory::createOne(['owner' => UserFactory::createOne()]);
+        $treasureHunt = TreasureHuntFactory::createOne();
+        TreasureHuntAttemptFactory::createOne([
+            'player' => $user,
+            'treasureHunt' => $treasureHunt,
+            'status' => 'COMPLETED',
+        ]);
+        $I->amLoggedInAs($this->grabUser($I, $user));
+
+        return $treasureHunt;
+    }
+
     /**
      * @return array<string, mixed>
      */
-    private function reviewData(TreasureHunt $treasureHunt): array
+    private function reviewData(TreasureHunt $treasureHunt, float $rating = 4): array
     {
         return [
-            'rating' => 4,
+            'rating' => $rating,
             'comment' => 'Super chasse !',
             'treasureHunts' => '/api/treasure_hunts/'.$treasureHunt->getId(),
         ];
