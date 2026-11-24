@@ -3,27 +3,14 @@
 {% block title %}Confirmez votre email{% endblock %}
 
 {% block body %}
-    <div class="w-full max-w-xl mx-auto px-4 lg:px-8 justify-center flex items-center pt-12">
-        <div class="bg-base-100 rounded-2xl shadow-md border border-base-300 overflow-hidden">
-            <div class="p-4 border-b border-base-200 flex flex-col items-center justify-between gap-2 bg-base-200">
-                <h1 class="font-bold font-body uppercase tracking-wider">Validation de votre adresse email</h1>
-                <span class="text-xs font-bold uppercase tracking-wider text-base-content/70 text-center">
-                    <i class="fa-solid fa-warning"></i> Votre adresse email n'est pas encore validée. <br>
-                    Cliquez sur le bouton ci-dessous pour recevoir un nouveau lien de confirmation.
-                </span>
-            </div>
+    <div class="container mt-5">
+        <h1>Validation de votre adresse email</h1>
 
-            <fieldset class="fieldset p-4">
-                {{ form_start(requestForm) }}
-                    <div class="flex flex-col">
-                        {{ form_label(requestForm.email) }}
-                        {{ form_widget(requestForm.email) }}
-                    </div>
-                    <div class="flex justify-end">
-                        <button type="submit" class="btn btn-primary mt-4 rounded-xl">M'envoyer le lien de confirmation</button>
-                    </div>
-                {{ form_end(requestForm) }}
-            </fieldset>
-        </div>
+        <p>Votre adresse email n'est pas encore validée. Cliquez sur le bouton ci-dessous pour recevoir un nouveau lien de confirmation.</p>
+
+        {{ form_start(requestForm) }}
+        {{ form_row(requestForm.email) }}
+        <button type="submit" class="btn btn-primary">M'envoyer le lien de confirmation</button>
+        {{ form_end(requestForm) }}
     </div>
 {% endblock %}
