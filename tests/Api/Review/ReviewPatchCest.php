@@ -67,9 +67,10 @@ final class ReviewPatchCest
      */
     public function authenticatedUserCanPatchOtherUserReview(ApiTester $I): void
     {
-        TeamFactory::createOne();
         $user = UserFactory::createOne();
         $user2 = UserFactory::createOne();
+        TeamFactory::createOne();
+
         $user = $I->grabEntityFromRepository(User::class, [
             'id' => $user->getId(),
         ]);
