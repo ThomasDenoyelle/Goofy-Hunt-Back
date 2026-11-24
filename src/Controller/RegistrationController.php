@@ -96,7 +96,17 @@ class RegistrationController extends AbstractController
         }
 
         $form = $this->createFormBuilder()
-            ->add('email', EmailType::class)
+            ->add('email', EmailType::class, [
+                'label' => 'Votre email',
+                'required' => true,
+                'attr' => [
+                    'class' => 'input w-full bg-base-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition',
+                    'placeholder' => 'Entrez votre email',
+                ],
+                'label_attr' => [
+                    'class' => 'label text-lg font-bold text-secondary mb-1',
+                ],
+            ])
             ->getForm();
 
         $form->handleRequest($request);
