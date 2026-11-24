@@ -41,14 +41,15 @@ final class CRUDCest
         $I->seeResponseCodeIs(200);
 
         $I->amOnRoute('app_user_me');
-        $I->see('VOTRE PLATYPUS PROFIL');
+        $I->see('Mon profil', 'h1');
+        $I->see('John Doe', 'h2');
 
-        $I->seeElement('input', ['value' => 'John']);
-        $I->seeElement('input', ['value' => 'Doe']);
-        $I->seeElement('input', ['value' => 'john@doe.com']);
+        $I->see('John', 'li');
+        $I->see('Doe', 'li');
+        $I->see('john@doe.com', 'li');
 
-        $I->see('MODIFIER', 'a.btn-primary');
-        $I->see('SUPPRIMER', 'button.btn-error');
+        $I->seeLink('Modifier mon profil', sprintf('/user/%d/edit', $user->getId()));
+        $I->see('Supprimer mon compte', 'button[type="submit"]');
     }
 
     public function updateUserProfile(ApplicationTester $I): void
@@ -84,9 +85,10 @@ final class CRUDCest
         $I->seeResponseCodeIs(200);
         $I->seeCurrentRouteIs('app_user_me');
 
-        $I->seeElement('input', ['value' => 'Jane']);
-        $I->seeElement('input', ['value' => 'Smith']);
-        $I->seeElement('input', ['value' => 'jane@smith.com']);
+        $I->see('Jane Smith', 'h2');
+        $I->see('Jane', 'li');
+        $I->see('Smith', 'li');
+        $I->see('jane@smith.com', 'li');
     }
 
     public function deleteUser(ApplicationTester $I): void
@@ -109,7 +111,7 @@ final class CRUDCest
         $I->amOnRoute('app_user_me');
         $I->seeResponseCodeIs(200);
 
-        $I->see('SUPPRIMER', 'button.btn-error');
+        $I->see('Supprimer mon compte', 'button[type="submit"]');
         $I->submitForm(sprintf('form[action$="/user/%d/delete"]', $user->getId()), []);
         $I->seeResponseCodeIs(200);
 
@@ -151,8 +153,10 @@ final class CRUDCest
         $I->seeCurrentRouteIs('app_user_show', ['user' => strval($user2->getId())]);
         $I->seeResponseCodeIs(200);
 
-        $I->see('PROFIL DE ANNE MARIE');
-        $I->dontSee('SUPPRIMER');
-        $I->dontSee('MODIFIER');
+        $I->see('Profil', 'h1');
+        $I->see('Anne Marie', 'h2');
+        $I->see('amme@marie.com', 'li');
+        $I->dontSee('Supprimer le compte');
+        $I->dontSee('Modifier le profil');
     }
 }
