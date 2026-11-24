@@ -4,11 +4,11 @@ namespace App\Form;
 
 use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\IsTrue;
+use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
@@ -17,13 +17,32 @@ class RegistrationFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email')
-            ->add('agreeTerms', CheckboxType::class, [
-                'mapped' => false,
+            ->add('email', TextType::class, [
+                'label' => 'Email',
+                'required' => true,
+                'attr' => ['placeholder' => 'Entrez votre email'],
                 'constraints' => [
-                    new IsTrue(
-                        message: 'You should agree to our terms.',
-                    ),
+                    new NotBlank(message: 'Entrer une adresse email'),
+                    new Email(message: 'Email {{ value }} non valide.'),
+                    new Length(max: 180, maxMessage: 'Votre email ne doit pas dépasser {{ limit }} caracteres'),
+                ],
+            ])
+            ->add('firstname', TextType::class, [
+                'label' => 'Prénom',
+                'required' => true,
+                'attr' => ['placeholder' => 'Entrez votre prénom'],
+                'constraints' => [
+                    new NotBlank(message: 'Entrer un prénom'),
+                    new Length(max: 100, maxMessage: 'Votre prénom ne doit pas dépasser {{ limit }} caracteres'),
+                ],
+            ])
+            ->add('lastname', TextType::class, [
+                'label' => 'Nom',
+                'required' => true,
+                'attr' => ['placeholder' => 'Entrez votre nom'],
+                'constraints' => [
+                    new NotBlank(message: 'Entrer un nom'),
+                    new Length(max: 150, maxMessage: 'Votre nom ne doit pas dépasser {{ limit }} caracteres'),
                 ],
             ])
             ->add('plainPassword', PasswordType::class, [
