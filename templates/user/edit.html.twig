@@ -1,46 +1,33 @@
 {% extends 'base.html.twig' %}
+{% import 'user/_macros.html.twig' as profile %}
 
 {% block title %}Modification de votre profil{% endblock %}
 
 {% block body %}
-    <div class="w-full bg-base-200 border-b border-base-300 py-8 px-4 sm:px-8 mb-8 shadow-sm">
-        <h1 class="text-3xl font-extrabold tracking-tight text-base-content text-center uppercase">
-            Modification de votre Platypus Profil
-        </h1>
-    </div>
+    <div class="mx-auto flex w-full max-w-md flex-col gap-5 px-[18px] py-6 text-black">
+        <a href="javascript:history.back()" class="btn btn-ghost btn-sm self-start gap-2 px-0 font-extrabold">
+            <i class="fa-solid fa-arrow-left"></i>
+            Retour
+        </a>
 
-    <div class="hero">
-        <div class="hero-content flex-col lg:flex-row-reverse gap-6 sm:gap-12 w-full max-w-5xl px-4 lg:py-16 py-4">
+        <h1 class="-mt-2 text-5xl">Modifier le profil</h1>
 
-            <div class="flex justify-center items-center">
-                <div class="avatar">
-                    <div class="w-56 sm:w-72 aspect-square rounded-full shadow-lg overflow-hidden ring-2 ring-primary ring-offset-2 ring-offset-base-100">
-                        <img
-                            class="w-full h-full object-cover"
-                            alt="Avatar de {{ user.firstname }}"
-                            src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.svg') }}"
-                        />
-                    </div>
-                </div>
-            </div>
+        {{ profile.hero(user) }}
 
-            <div class="w-full max-w-xl bg-base-100 border-2 border-base-300 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col">
+        <section class="card rounded-[18px] border-[3px] border-black bg-base-100">
+            <div class="card-body p-4">
                 {{ include('user/_form.html.twig') }}
             </div>
+        </section>
 
+        <div class="flex flex-col gap-3 pb-4">
+            <button type="submit" form="user-edit-form" class="{{ profile.button('primary') }}">
+                <i class="fa-solid fa-check"></i>
+                Enregistrer
+            </button>
+            <a href="javascript:history.back()" class="{{ profile.button('neutral') }}">
+                Annuler
+            </a>
         </div>
-    </div>
-
-    <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4 pb-8 px-4">
-        <a href="javascript:history.back()" class="btn btn-ghost btn-lg border border-accent rounded-xl sm:text-2xl px-8 order-2 sm:order-1">
-            ANNULER
-        </a>
-        <button
-            type="submit"
-            form="user-edit-form"
-            class="btn btn-primary btn-lg font-bold border border-black rounded-xl sm:text-2xl px-8 order-1 sm:order-2"
-        >
-            ENREGISTRER LES MODIFICATIONS
-        </button>
     </div>
 {% endblock %}
