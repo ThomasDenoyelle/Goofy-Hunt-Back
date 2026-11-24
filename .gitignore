@@ -44,3 +44,4 @@ phpstan.neon
 reference.php
 
 /node_modules
+/public/uploads/
