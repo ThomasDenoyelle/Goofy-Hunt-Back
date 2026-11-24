@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
@@ -11,6 +12,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
+use App\Filter\HuntSortFilter;
 use App\Repository\TreasureHuntAttemptRepository;
 use App\State\FinishTreasureHuntAttemptProcessor;
 use App\State\PauseTreasureHuntAttemptProcessor;
@@ -47,9 +49,17 @@ use Symfony\Component\Validator\Constraints as Assert;
                     filter: new ExactFilter(),
                     property: 'treasureHunt.id',
                 ),
+                'treasureHunt.title' => new QueryParameter(
+                    filter: new PartialSearchFilter(),
+                    property: 'treasureHunt.title',
+                ),
                 'status' => new QueryParameter(
                     filter: new ExactFilter(),
                     property: 'status',
+                ),
+                'sort' => new QueryParameter(
+                    schema: ['type' => 'string', 'enum' => HuntSortFilter::VALUES],
+                    filter: new HuntSortFilter(),
                 ),
             ]
         ),
