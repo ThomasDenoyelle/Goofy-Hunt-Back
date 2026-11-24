@@ -2,12 +2,16 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\FreeTextQueryFilter;
+use ApiPlatform\Doctrine\Orm\Filter\OrFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Dto\UserAvatar;
 use App\Repository\UserRepository;
@@ -61,6 +65,13 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 description: 'Retrieves the list of users',
             ),
             normalizationContext: ['groups' => ['user_read']],
+            parameters: [
+                // Recherche partielle sur le prénom OU le nom : /users?search=dup
+                'search' => new QueryParameter(
+                    filter: new FreeTextQueryFilter(new OrFilter(new PartialSearchFilter())),
+                    properties: ['firstname', 'lastname'],
+                ),
+            ]
         ),
         new Patch(
             inputFormats: [
