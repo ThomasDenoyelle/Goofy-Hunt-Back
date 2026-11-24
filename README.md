@@ -10,7 +10,7 @@
 | Lyfoung Constantin | lyfo0002  |
 | Gerardin Raphaël   | gera0109  |
 
-## Installation / Configuration
+## Installation
 
 1. Clone the project :
 
@@ -18,7 +18,7 @@
 git clone https://iut-info.univ-reims.fr/gitlab/lor0041/sae5-01-back.git
 ```
 
-2. Install dependances :
+2. Install dependencies :
 
 ```
 composer install
