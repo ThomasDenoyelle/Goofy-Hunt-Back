@@ -37,12 +37,12 @@ class ReviewFixtures extends Fixture implements DependentFixtureInterface
                 }
 
                 $quality = $huntQualities[$hunt->getId()] ??= faker()->randomFloat(1, 1.5, 5);
-                $rating = max(1, min(5, (int) round($quality + faker()->randomFloat(1, -1, 1))));
+                $rating = max(0.5, min(5, round(($quality + faker()->randomFloat(1, -1, 1)) * 2) / 2));
 
                 ReviewFactory::createOne([
                     'treasureHunts' => $hunt,
                     'reviewer' => $player,
-                    'rating' => (float) $rating,
+                    'rating' => $rating,
                     'reviewDate' => $this->reviewDate($attempt),
                 ]);
 
