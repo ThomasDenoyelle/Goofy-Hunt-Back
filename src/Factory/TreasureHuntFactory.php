@@ -25,6 +25,9 @@ final class TreasureHuntFactory extends PersistentObjectFactory
                 self::faker()->numberBetween(2, 4)
             ),
             'createdBy' => TeamFactory::random(),
+            'createdAt' => \DateTimeImmutable::createFromMutable(
+                self::faker()->dateTimeBetween('-1 year')
+            ),
         ];
     }
 
