@@ -13,8 +13,6 @@ use function Zenstruck\Foundry\lazy;
  */
 final class QrCodeRiddleFactory extends PersistentObjectFactory
 {
-    private static int $counter = 0;
-
     #[\Override]
     public static function class(): string
     {
@@ -31,7 +29,7 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
             'penalityValue' => self::faker()->numberBetween(1, 3),
             'postalCode' => self::faker()->postcode(),
             'qrCodeValue' => Ulid::generate(),
-            'question' => 'Question QR CODE N°'.++self::$counter,
+            'question' => 'Question QR CODE N°'.RiddleQuestionCounter::next(self::class),
             'placeDescription' => self::faker()->sentence(5),
             'treasureHunt' => lazy(fn () => TreasureHuntFactory::random()),
         ];
