@@ -9,6 +9,7 @@ use App\Entity\TreasureHunt;
 use App\Entity\TreasureHuntAttempt;
 use App\Entity\User;
 use App\Factory\PlayerGroupFactory;
+use App\Factory\ReviewFactory;
 use App\Factory\RiddleAttemptFactory;
 use App\Factory\TreasureHuntAttemptFactory;
 use App\Factory\TreasureHuntFactory;
@@ -26,6 +27,10 @@ final class AttemptStory extends Story
 
     private const MAIN_PLAYER_STATUSES = ['COMPLETED', 'COMPLETED', 'PAUSED', 'IN_PROGRESS'];
 
+    private const RANKING_HUNT_TITLE = 'test Hunt 1';
+
+    private const RANKING_HUNT_UNFINISHED_ATTEMPTS = 8;
+
     /**
      * @var array<int, list<PlayerGroup>>
      */
@@ -36,9 +41,15 @@ final class AttemptStory extends Story
         $users = UserFactory::all();
         $hunts = TreasureHuntFactory::all();
         $mainPlayer = UserFactory::repository()->findOneBy(['email' => self::MAIN_PLAYER_EMAIL]);
+        $rankingHunt = TreasureHuntFactory::repository()->findOneBy(['title' => self::RANKING_HUNT_TITLE]);
+        $hunts = array_values(array_filter($hunts, fn (TreasureHunt $hunt) => $hunt !== $rankingHunt));
         $this->groupsByPlayer = $this->groupsByPlayer();
 
-        flush_after(function () use ($users, $hunts, $mainPlayer): void {
+        flush_after(function () use ($users, $hunts, $mainPlayer, $rankingHunt): void {
+            if (null !== $rankingHunt) {
+                $this->createRankingAttempts($rankingHunt, $users, $mainPlayer);
+            }
+
             foreach ($hunts as $hunt) {
                 $candidates = $this->eligiblePlayers($hunt, $users, $mainPlayer);
                 $attemptCount = min(count($candidates), faker()->numberBetween(0, self::MAX_ATTEMPTS_PER_HUNT));
@@ -65,6 +76,43 @@ final class AttemptStory extends Story
                 $this->createAttempt($hunt, $mainPlayer, self::MAIN_PLAYER_STATUSES[$index]);
             }
         });
+    }
+
+    /**
+     * Gives the ranking hunt a long leaderboard: every reviewer and the main player finished it,
+     * and a few other players are still playing so that unfinished attempts can be told apart.
+     *
+     * @param list<User> $users
+     */
+    private function createRankingAttempts(TreasureHunt $hunt, array $users, ?User $mainPlayer): void
+    {
+        $candidates = [];
+
+        foreach (ReviewFactory::repository()->findBy(['treasureHunts' => $hunt]) as $review) {
+            $reviewer = $review->getReviewer();
+            if (null !== $reviewer) {
+                $candidates[spl_object_id($reviewer)] = $reviewer;
+            }
+        }
+
+        if (null !== $mainPlayer) {
+            $candidates[spl_object_id($mainPlayer)] = $mainPlayer;
+        }
+
+        $finishers = $this->eligiblePlayers($hunt, array_values($candidates));
+
+        foreach ($finishers as $player) {
+            $this->createAttempt($hunt, $player, 'COMPLETED');
+        }
+
+        $others = array_values(array_filter(
+            $this->eligiblePlayers($hunt, $users),
+            fn (User $user) => !in_array($user, $finishers, true)
+        ));
+
+        foreach (faker()->randomElements($others, min(count($others), self::RANKING_HUNT_UNFINISHED_ATTEMPTS)) as $player) {
+            $this->createAttempt($hunt, $player, faker()->randomElement(['PAUSED', 'IN_PROGRESS']));
+        }
     }
 
     /**
