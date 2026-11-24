@@ -20,19 +20,19 @@ git clone https://iut-info.univ-reims.fr/gitlab/lor0041/sae5-01-back.git
 
 2. Install dependencies :
 
-```
+```bash
 composer install
 ```
 
 3. Launch the docker containers (database, mailer) :
 
-```
+```bash
 docker compose up -d
 ```
 
 4. Create database and load data fixtures :
 
-```
+``` bash
 composer db
 ```
 
