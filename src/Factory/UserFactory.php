@@ -33,16 +33,13 @@ final class UserFactory extends PersistentObjectFactory
         $firstname = self::faker()->firstName();
         $lastname = self::faker()->lastName();
 
-        $emailFirstname = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $firstname);
-        $emailLastname = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $lastname);
-
         return [
-            'email' => strtolower(sprintf(
+            'email' => sprintf(
                 '%s.%s.%d@example.com',
-                $emailFirstname,
-                $emailLastname,
+                self::emailPart($firstname),
+                self::emailPart($lastname),
                 self::faker()->unique()->numberBetween(1, 99999)
-            )),
+            ),
             'firstname' => $firstname,
             'lastname' => $lastname,
             'password' => 'test',
@@ -66,5 +63,12 @@ final class UserFactory extends PersistentObjectFactory
                 );
             })
         ;
+    }
+
+    private static function emailPart(string $name): string
+    {
+        $ascii = strtolower((string) iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name));
+
+        return trim((string) preg_replace('/[^a-z0-9]+/', '-', $ascii), '-');
     }
 }
