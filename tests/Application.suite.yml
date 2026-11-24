@@ -7,6 +7,7 @@ modules:
         - Symfony:
               app_path: 'src'
               environment: 'test'
+              debug: false
         - Doctrine:
               depends: Symfony
               cleanup: false

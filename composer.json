@@ -147,6 +147,7 @@
         ],
         "test:codeception": [
             "codecept clean",
+            "php bin/console cache:clear --env=test --no-debug",
             "rm -f var/data_test.db",
             "php bin/console doctrine:schema:create --env=test",
             "codecept run -g available",
