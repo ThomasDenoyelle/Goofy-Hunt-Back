@@ -187,7 +187,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user_read', 'user_me', 'review_read', 'user_write', 'group_read'])]
+    #[Groups(['user_read', 'user_me', 'review_read', 'user_write', 'group_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]
