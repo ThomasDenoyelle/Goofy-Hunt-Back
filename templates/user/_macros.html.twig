@@ -1,0 +1,64 @@
+{% macro button(variant = 'primary') -%}
+    {%- set base = 'btn w-full min-h-[54px] gap-2 rounded-[30px] border-[3px] border-black text-lg tracking-wide shadow-[0_4px_0_#000] transition-all duration-100 active:translate-y-[3px] active:shadow-[0_1px_0_#000]' -%}
+    {%- set variants = {
+        primary: 'bg-secondary text-white hover:bg-secondary hover:brightness-105',
+        neutral: 'bg-cream-custom text-black hover:bg-cream-custom hover:brightness-95',
+        danger: 'bg-cream-custom text-red-700 hover:bg-red-50',
+    } -%}
+    {{- base ~ ' ' ~ variants[variant] -}}
+{%- endmacro %}
+
+{% macro input_class() -%}
+    input h-12 w-full rounded-2xl border-2 border-black bg-cream-custom font-sans text-base font-medium text-black focus:border-secondary focus:outline-none
+{%- endmacro %}
+
+{% macro avatar_url(user) -%}
+    {{- user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.svg') -}}
+{%- endmacro %}
+
+{% macro hero(user, editable = false) %}
+    <section class="card rounded-[24px] border-[3px] border-black bg-base-100 shadow-[0_4px_0_#000]">
+        <div class="card-body items-center gap-3 p-5 text-center">
+            <div class="relative">
+                <div class="h-32 w-32 overflow-hidden rounded-full border-[3px] border-black bg-cream-custom">
+                    <img class="h-full w-full object-cover" alt="Avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ _self.avatar_url(user) }}" />
+                </div>
+                {% if editable %}
+                    <button
+                        type="button"
+                        class="btn btn-circle btn-sm absolute -bottom-1 -right-1 border-2 border-black bg-secondary text-white shadow-[0_2px_0_#000] hover:bg-secondary"
+                        onclick="avatar_modal.showModal()"
+                        title="Modifier l'avatar"
+                        aria-label="Modifier l'avatar"
+                    >
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </button>
+                {% endif %}
+            </div>
+            <h2 class="text-3xl leading-tight">{{ user.firstname }} {{ user.lastname }}</h2>
+        </div>
+    </section>
+{% endmacro %}
+
+{% macro info(user) %}
+    {% set items = [
+        {icon: 'fa-user', label: 'Prénom', value: user.firstname},
+        {icon: 'fa-id-card', label: 'Nom', value: user.lastname},
+        {icon: 'fa-envelope', label: 'Email', value: user.email},
+    ] %}
+    <section class="card rounded-[18px] border-[3px] border-black bg-base-100">
+        <ul class="divide-y-2 divide-black/10">
+            {% for item in items %}
+                <li class="flex items-center gap-3 px-4 py-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary">
+                        <i class="fa-solid {{ item.icon }}"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-black/50">{{ item.label }}</p>
+                        <p class="truncate font-sans text-base font-semibold text-black">{{ item.value }}</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endmacro %}

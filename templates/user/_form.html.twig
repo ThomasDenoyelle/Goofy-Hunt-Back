@@ -1,54 +1,30 @@
+{% import 'user/_macros.html.twig' as profile %}
+{% set label_attr = {class: 'text-sm font-bold'} %}
+{% set widget_attr = {class: profile.input_class()} %}
+
 {{ form_start(form, {
     attr: {
         id: 'user-edit-form',
-        class: 'space-y-5 flex flex-col w-full m-0 p-0',
+        class: 'flex w-full flex-col gap-4',
     },
 }) }}
 
     {{ form_errors(form) }}
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <div>
-        {{ form_label(form.firstname) }}
-        {{ form_widget(form.firstname) }}
-        {% if form.firstname.vars.errors|length > 0 %}
-            <p class="text-error text-xs font-bold mt-1">{{ form_errors(form.firstname) }}</p>
-        {% endif %}
-    </div>
-    <div>
-        {{ form_label(form.lastname) }}
-        {{ form_widget(form.lastname) }}
-        {% if form.lastname.vars.errors|length > 0 %}
-            <p class="text-error text-xs font-bold mt-1">{{ form_errors(form.lastname) }}</p>
-        {% endif %}
-    </div>
-</div>
-
-<div>
-    {{ form_label(form.email) }}
-    {{ form_widget(form.email) }}
-    {% if form.email.vars.errors|length > 0 %}
-        <p class="text-error text-xs font-bold mt-1">{{ form_errors(form.email) }}</p>
+    {% set fields = [form.firstname, form.lastname, form.email] %}
+    {% if form.plainPassword is defined %}
+        {% set fields = fields|merge([form.plainPassword.first, form.plainPassword.second]) %}
     {% endif %}
-</div>
 
-{% if form.plainPassword is defined %}
-    <div>
-        {{ form_label(form.plainPassword.first) }}
-        {{ form_widget(form.plainPassword.first) }}
-        {% if form.plainPassword.first.vars.errors|length > 0 %}
-            <p class="text-error text-xs font-bold mt-1">{{ form_errors(form.plainPassword.first) }}</p>
-        {% endif %}
-    </div>
-
-    <div>
-        {{ form_label(form.plainPassword.second) }}
-        {{ form_widget(form.plainPassword.second) }}
-        {% if form.plainPassword.second.vars.errors|length > 0 %}
-            <p class="text-error text-xs font-bold mt-1">{{ form_errors(form.plainPassword.second) }}</p>
-        {% endif %}
-    </div>
-{% endif %}
+    {% for field in fields %}
+        <div class="flex flex-col gap-1.5">
+            {{ form_label(field, null, {label_attr: label_attr}) }}
+            {{ form_widget(field, {attr: widget_attr}) }}
+            {% if field.vars.errors|length > 0 %}
+                <p class="font-sans text-xs font-bold text-red-700">{{ form_errors(field) }}</p>
+            {% endif %}
+        </div>
+    {% endfor %}
 
     {{ form_rest(form) }}
 {{ form_end(form) }}
