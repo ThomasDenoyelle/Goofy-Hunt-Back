@@ -17,6 +17,10 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
+#[ORM\UniqueConstraint(
+    name: 'uniq_review_reviewer_hunt',
+    columns: ['reviewer_id', 'treasure_hunts_id'],
+)]
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [

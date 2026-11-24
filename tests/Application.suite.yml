@@ -10,3 +10,6 @@ modules:
         - Doctrine:
               depends: Symfony
               cleanup: false
+        -   \App\Tests\Support\Helper\EntityManagerReset:
+                depends: Symfony
+
