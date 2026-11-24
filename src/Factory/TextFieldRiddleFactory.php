@@ -12,8 +12,6 @@ use function Zenstruck\Foundry\lazy;
  */
 final class TextFieldRiddleFactory extends PersistentObjectFactory
 {
-    private static int $counter = 0;
-
     #[\Override]
     public static function class(): string
     {
@@ -30,7 +28,7 @@ final class TextFieldRiddleFactory extends PersistentObjectFactory
             'penalityValue' => self::faker()->numberBetween(1, 3),
             'postalCode' => self::faker()->postcode(),
             'answer' => 'réponse',
-            'question' => 'Question TEXTE N°'.++self::$counter,
+            'question' => 'Question TEXTE N°'.RiddleQuestionCounter::next(self::class),
             'placeDescription' => self::faker()->sentence(5),
             'treasureHunt' => lazy(fn () => TreasureHuntFactory::random()),
         ];
