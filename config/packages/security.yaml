@@ -26,11 +26,13 @@ security:
         api_refresh:
             pattern: ^/auth/refresh
             stateless: true
+            user_checker: App\Security\UserChecker
             refresh_jwt:
                 check_path: /auth/refresh
         api_login:
             pattern: ^/auth
             stateless: true
+            user_checker: App\Security\UserChecker
             json_login:
                 check_path: /auth
                 username_path: email
