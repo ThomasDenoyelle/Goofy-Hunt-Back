@@ -25,6 +25,7 @@ class UserFixtures extends Fixture
         $player->setLastname('user');
         $player->setRoles(['ROLE_USER']);
         $player->setPassword($this->passwordHasher->hashPassword($player, 'test'));
+        $player->setIsVerified(true);
         $manager->persist($player);
 
         $admin = new User();
@@ -33,6 +34,7 @@ class UserFixtures extends Fixture
         $admin->setLastname('admin');
         $admin->setRoles(['ROLE_ADMIN']);
         $admin->setPassword($this->passwordHasher->hashPassword($admin, 'test'));
+        $admin->setIsVerified(true);
         $manager->persist($admin);
 
         $manager->flush();

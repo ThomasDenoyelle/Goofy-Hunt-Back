@@ -87,13 +87,14 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 summary: 'Creates a user (Register)',
                 description: 'Creates a new user account and hashes the password.',
             ),
+            normalizationContext: ['groups' => ['user_read']],
             denormalizationContext: ['groups' => ['user_write']],
-            security: "is_granted('ROLE_USER') and object == user",
+            security: "is_granted('PUBLIC_ACCESS')",
             processor: UserPasswordHasherProcessor::class
         ),
     ]
 )]
-#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
+#[UniqueEntity(fields: ['email'], message: 'Un compte existe déjà avec cette adresse e-mail.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -103,7 +104,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
-    #[Assert\Email(message: 'The email {{ value }} is not a valid email.')]
+    #[Assert\Email(message: "L'adresse e-mail {{ value }} n'est pas valide.")]
     #[Groups(['user_read', 'user_write', 'user_me', 'team_read'])]
     private ?string $email = null;
 
