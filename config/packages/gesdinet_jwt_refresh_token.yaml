@@ -8,3 +8,8 @@ gesdinet_jwt_refresh_token:
         domain: null
         http_only: true
         secure: false
+
+when@prod:
+    gesdinet_jwt_refresh_token:
+        cookie:
+            secure: true
