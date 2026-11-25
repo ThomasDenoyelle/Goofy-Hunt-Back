@@ -46,7 +46,7 @@
                     {% for user in jtrUsers %}
                         <li id="jtr_user_{{ user.id }}" class="list-row hover:bg-base-200/50 transition-colors items-center">
                             <div>
-                                <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                                <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.svg') }}" />
                             </div>
                             <div class="flex-1 font-bold text-base-content flex items-center gap-2">
                                 {{ user.firstname }} {{ user.lastname|upper }}
@@ -86,7 +86,7 @@
         </li>
         <li class="list-row hover:bg-base-200/50 transition-colors items-center">
             <div>
-                <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ team.owner.firstname }} {{ team.owner.lastname }}" src="{{ team.owner.avatarName ? vich_uploader_asset(team.owner, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ team.owner.firstname }} {{ team.owner.lastname }}" src="{{ team.owner.avatarName ? vich_uploader_asset(team.owner, 'avatarFile') : asset('img/default_avatar.svg') }}" />
             </div>
             <div class="flex-1 font-bold text-base-content flex items-center gap-2">
                 {{ team.owner.firstname }} {{ team.owner.lastname|upper }}
@@ -104,7 +104,7 @@
         {% for user in members %}
             <li class="list-row hover:bg-base-200/50 transition-colors items-center">
                 <div>
-                    <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                    <img class="size-10 rounded-full object-cover ring-1 ring-primary/30" alt="avatar de {{ user.firstname }} {{ user.lastname }}" src="{{ user.avatarName ? vich_uploader_asset(user, 'avatarFile') : asset('img/default_avatar.svg') }}" />
                 </div>
                 <div class="flex-1 font-bold text-base-content flex items-center gap-2">
                     {{ user.firstname }} {{ user.lastname|upper }}

@@ -6,6 +6,8 @@ use App\Entity\QrCodeRiddle;
 use Symfony\Component\Uid\Ulid;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
+use function Zenstruck\Foundry\lazy;
+
 /**
  * @extends PersistentObjectFactory<QrCodeRiddle>
  */
@@ -20,8 +22,6 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        $count = self::count();
-
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
@@ -29,20 +29,9 @@ final class QrCodeRiddleFactory extends PersistentObjectFactory
             'penalityValue' => self::faker()->numberBetween(1, 3),
             'postalCode' => self::faker()->postcode(),
             'qrCodeValue' => Ulid::generate(),
-            'question' => 'Question QR CODE N°'.($count + 1),
+            'question' => 'Question QR CODE N°'.RiddleQuestionCounter::next(self::class),
             'placeDescription' => self::faker()->sentence(5),
-            'treasureHunt' => TreasureHuntFactory::random(),
+            'treasureHunt' => lazy(fn () => TreasureHuntFactory::random()),
         ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    #[\Override]
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(QrCodeRiddle $qrCodeRiddle): void {})
-        ;
     }
 }

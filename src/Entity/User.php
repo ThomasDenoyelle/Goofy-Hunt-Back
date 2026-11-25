@@ -2,14 +2,19 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\FreeTextQueryFilter;
+use ApiPlatform\Doctrine\Orm\Filter\OrFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Dto\UserAvatar;
+use App\Filter\NameSortFilter;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
 use App\State\UserAvatarProvider;
@@ -61,6 +66,17 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 description: 'Retrieves the list of users',
             ),
             normalizationContext: ['groups' => ['user_read']],
+            parameters: [
+                // Recherche partielle sur le prénom OU le nom : /users?search=dup
+                'search' => new QueryParameter(
+                    filter: new FreeTextQueryFilter(new OrFilter(new PartialSearchFilter())),
+                    properties: ['firstname', 'lastname'],
+                ),
+                'order' => new QueryParameter(
+                    schema: ['type' => 'string', 'enum' => NameSortFilter::VALUES],
+                    filter: new NameSortFilter(['lastname', 'firstname']),
+                ),
+            ]
         ),
         new Patch(
             inputFormats: [
@@ -172,7 +188,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?File $avatarFile = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user_read', 'user_me', 'review_read', 'user_write', 'group_read'])]
+    #[Groups(['user_read', 'user_me', 'review_read', 'user_write', 'group_read', 'treasure_hunt_attempt_read', 'treasure_hunt_read'])]
     private ?string $avatarName = null;
 
     #[ORM\Column(nullable: true)]

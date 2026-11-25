@@ -8,79 +8,57 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
+use function Zenstruck\Foundry\faker;
+use function Zenstruck\Foundry\Persistence\flush_after;
+
 class PlayerGroupFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        $owner1 = UserFactory::createOne([
-            'firstname' => 'Pierre',
-            'lastname' => 'Dupont',
-            'email' => 'pierre.dupont@example.com',
-            'roles' => ['ROLE_USER'],
-        ]);
+        $users = UserFactory::all();
 
-        $player1 = UserFactory::createOne();
-        $player2 = UserFactory::createOne();
-
-        PlayerGroupFactory::createOne([
-            'groupName' => 'Les Explorateurs',
-            'owner' => $owner1,
-            'players' => [$owner1, $player1, $player2],
-        ]);
-
-        $owner2 = UserFactory::createOne([
-            'firstname' => 'Jean',
-            'lastname' => 'Christophe',
-            'email' => 'jean.christophe@example.com',
-            'roles' => ['ROLE_USER'],
-        ]);
-        $player3 = UserFactory::createOne();
-
-        PlayerGroupFactory::createOne([
-            'groupName' => 'Les Aventuriers',
-            'owner' => $owner2,
-            'players' => [$owner2, $player2, $player3],
-        ]);
-
-        $owner3 = UserFactory::createOne();
-
-        PlayerGroupFactory::createOne([
-            'groupName' => 'Les Ornithorynques',
-            'owner' => $owner3,
-            'players' => [$owner3],
-        ]);
-
-        $extraUsers = UserFactory::createMany(20);
-
-        $availableUsers = array_merge(
-            [$owner1, $owner2, $owner3, $player1, $player2, $player3],
-            $extraUsers
-        );
-
-        $owners = [$owner1, $owner2, $owner3];
-
-        for ($i = 0; $i < 15; ++$i) {
-            $owner = $owners[array_rand($owners)];
-
-            $playerCount = rand(1, 6);
-
-            $candidates = array_values(array_filter(
-                $availableUsers,
-                fn ($user) => $user !== $owner
-            ));
-
-            shuffle($candidates);
-
-            $players = array_merge(
-                [$owner],
-                array_slice($candidates, 0, $playerCount - 1)
-            );
+        flush_after(function () use ($users): void {
+            $pierre = UserFactory::createOne([
+                'firstname' => 'Pierre',
+                'lastname' => 'Dupont',
+                'email' => 'pierre.dupont@example.com',
+                'roles' => ['ROLE_USER'],
+            ]);
+            $jean = UserFactory::createOne([
+                'firstname' => 'Jean',
+                'lastname' => 'Christophe',
+                'email' => 'jean.christophe@example.com',
+                'roles' => ['ROLE_USER'],
+            ]);
+            [$player1, $player2, $player3, $owner3] = faker()->randomElements($users, 4);
 
             PlayerGroupFactory::createOne([
-                'owner' => $owner,
-                'players' => $players,
+                'groupName' => 'Les Explorateurs',
+                'owner' => $pierre,
+                'players' => [$pierre, $player1, $player2],
             ]);
-        }
+
+            PlayerGroupFactory::createOne([
+                'groupName' => 'Les Aventuriers',
+                'owner' => $jean,
+                'players' => [$jean, $player2, $player3],
+            ]);
+
+            PlayerGroupFactory::createOne([
+                'groupName' => 'Les Ornithorynques',
+                'owner' => $owner3,
+                'players' => [$owner3],
+            ]);
+
+            for ($i = 0; $i < 50; ++$i) {
+                $players = faker()->randomElements($users, faker()->numberBetween(1, 6));
+
+                PlayerGroupFactory::createOne([
+                    'owner' => $players[0],
+                    'players' => $players,
+                ]);
+            }
+        });
     }
 
     public function getDependencies(): array
