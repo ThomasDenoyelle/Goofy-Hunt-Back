@@ -120,7 +120,7 @@ class PlayerGroup
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['group_read'])]
+    #[Groups(['group_read', 'treasure_hunt_attempt_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
