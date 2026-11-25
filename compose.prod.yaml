@@ -1,0 +1,88 @@
+x-app-env: &app-env
+  APP_ENV: prod
+  APP_DEBUG: "0"
+  APP_SECRET: ${APP_SECRET:?APP_SECRET manquant}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}@database:5432/${POSTGRES_DB:-app}?serverVersion=16&charset=utf8
+  MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+  MAILER_DSN: ${MAILER_DSN:?MAILER_DSN manquant}
+  MAILER_FROM_EMAIL: ${MAILER_FROM_EMAIL:-platypus@goofyhunt.com}
+  MAILER_FROM_NAME: ${MAILER_FROM_NAME:-Goofy Hunt}
+  DEFAULT_URI: https://${API_DOMAIN:?API_DOMAIN manquant}
+  CORS_ALLOW_ORIGIN: ^https://${FRONT_DOMAIN:?FRONT_DOMAIN manquant}$$
+  JWT_PASSPHRASE: ${JWT_PASSPHRASE:?JWT_PASSPHRASE manquant}
+  TRUSTED_PROXIES: PRIVATE_SUBNETS
+
+services:
+  database:
+    restart: unless-stopped
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+      target: php_prod
+    restart: unless-stopped
+    environment: *app-env
+    volumes:
+      - uploads:/var/www/symfony/public/uploads
+      - jwt_keys:/var/www/symfony/config/jwt
+    depends_on:
+      database:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+      target: php_prod
+    restart: unless-stopped
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "--memory-limit=128M", "-vv"]
+    environment: *app-env
+    volumes:
+      - jwt_keys:/var/www/symfony/config/jwt
+    depends_on:
+      php:
+        condition: service_started
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+      target: nginx_prod
+    restart: unless-stopped
+    volumes:
+      - uploads:/var/www/symfony/public/uploads:ro
+    depends_on:
+      - php
+
+  front:
+    build:
+      context: ${FRONT_PATH:-../sae5-01-front}
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_URL: https://${API_DOMAIN}
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      FRONT_DOMAIN: ${FRONT_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - front
+      - nginx
+
+volumes:
+  uploads:
+  jwt_keys:
+  caddy_data:
+  caddy_config:
