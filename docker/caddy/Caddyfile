@@ -1,0 +1,12 @@
+{$FRONT_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy front:80
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy nginx:80
+}
