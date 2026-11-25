@@ -8,6 +8,7 @@ use App\Entity\TreasureHuntAttempt;
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 /**
@@ -42,6 +43,15 @@ class TreasureHuntAttemptProcessor implements ProcessorInterface
 
         if (!$user instanceof User) {
             throw new AccessDeniedException();
+        }
+
+        $playerGroup = $data->getPlayerGroup();
+
+        if (null !== $playerGroup
+            && $playerGroup->getOwner() !== $user
+            && !$playerGroup->getPlayers()->contains($user)
+        ) {
+            throw new AccessDeniedHttpException('Vous ne faites pas partie de ce groupe de joueurs.');
         }
 
         $data->setPlayer($user);
