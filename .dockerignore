@@ -1,0 +1,17 @@
+.git
+.idea
+.DS_Store
+**/.DS_Store
+node_modules
+vendor
+var
+tests
+.env.local
+.env.*.local
+.env.local.php
+config/jwt/*.pem
+public/uploads/*
+public/bundles
+public/assets
+*.cache
+compose.override.yaml
