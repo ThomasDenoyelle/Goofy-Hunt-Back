@@ -28,7 +28,7 @@ class TreasureHuntRepository extends ServiceEntityRepository
             ->leftJoin('h.riddles', 'r')->addSelect('r')
             ->leftJoin('h.reviews', 'rev')->addSelect('rev')
             ->leftJoin('rev.reviewer', 'rv')->addSelect('rv')
-            ->andWhere(':userId IN(u.id)')
+            ->andWhere('t.owner = :userId OR :userId MEMBER OF t.teamates')
             ->setParameter('userId', $userId)
             ->orderBy('h.title', 'ASC')
             ->getQuery()
