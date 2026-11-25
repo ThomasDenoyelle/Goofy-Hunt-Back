@@ -12,7 +12,6 @@ final class UserGetCest
     public function getUserDetail(ApiTester $I): void
     {
         $data = [
-            'email' => 'john@doe.com',
             'firstname' => 'John',
             'lastname' => 'Doe',
         ];

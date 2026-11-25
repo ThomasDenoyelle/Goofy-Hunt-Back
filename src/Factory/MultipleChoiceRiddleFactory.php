@@ -5,6 +5,8 @@ namespace App\Factory;
 use App\Entity\MultipleChoiceRiddle;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
+use function Zenstruck\Foundry\lazy;
+
 /**
  * @extends PersistentObjectFactory<MultipleChoiceRiddle>
  */
@@ -16,36 +18,18 @@ final class MultipleChoiceRiddleFactory extends PersistentObjectFactory
         return MultipleChoiceRiddle::class;
     }
 
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories
-     *
-     * @todo add your default values here
-     */
     #[\Override]
     protected function defaults(): array|callable
     {
-        $count = self::count();
-
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
             'orderNum' => self::faker()->numberBetween(1, 10),
             'penalityValue' => self::faker()->numberBetween(1, 3),
-            'question' => 'Question QCM N°'.($count + 1),
+            'question' => 'Question QCM N°'.RiddleQuestionCounter::next(self::class),
             'postalCode' => self::faker()->postcode(),
             'placeDescription' => self::faker()->sentence(5),
-            'treasureHunt' => TreasureHuntFactory::random(),
+            'treasureHunt' => lazy(fn () => TreasureHuntFactory::random()),
         ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    #[\Override]
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(MultipleChoiceRiddle $multipleChoiceRiddle): void {})
-        ;
     }
 }

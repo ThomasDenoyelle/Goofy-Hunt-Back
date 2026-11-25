@@ -2,13 +2,16 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
+use App\Filter\HuntSortFilter;
 use App\Repository\TreasureHuntRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -18,6 +21,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TreasureHuntRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
         new Get(
@@ -33,6 +37,16 @@ use Symfony\Component\Validator\Constraints as Assert;
                 description: 'Retrieves the list of treasureHunts',
             ),
             normalizationContext: ['groups' => ['treasure_hunt_read']],
+            parameters: [
+                'title' => new QueryParameter(
+                    filter: new PartialSearchFilter(),
+                    property: 'title',
+                ),
+                'sort' => new QueryParameter(
+                    schema: ['type' => 'string', 'enum' => HuntSortFilter::VALUES],
+                    filter: new HuntSortFilter(),
+                ),
+            ]
         ),
         new Post(
             openapi: new Operation(
@@ -81,6 +95,10 @@ class TreasureHunt
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
     private ?Team $createdBy = null;
+
+    #[ORM\Column]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    private ?\DateTimeImmutable $createdAt = null;
 
     /**
      * @var Collection<int, Review>
@@ -150,6 +168,45 @@ class TreasureHunt
         $this->createdBy = $createdBy;
 
         return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    #[ORM\PrePersist]
+    public function setCreatedAtValue(): void
+    {
+        $this->createdAt ??= new \DateTimeImmutable();
+    }
+
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    public function getAverageRating(): ?float
+    {
+        if ($this->reviews->isEmpty()) {
+            return null;
+        }
+
+        $total = 0.0;
+        foreach ($this->reviews as $review) {
+            $total += (float) $review->getRating();
+        }
+
+        return round($total / $this->reviews->count(), 1);
+    }
+
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_attempt_read'])]
+    public function getAttemptCount(): int
+    {
+        return $this->treasureHuntAttempts->count();
     }
 
     /**

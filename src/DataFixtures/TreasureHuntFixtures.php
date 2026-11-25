@@ -2,6 +2,9 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\MultipleChoiceRiddle;
+use App\Entity\TreasureHunt;
+use App\Factory\ChoiceFactory;
 use App\Factory\MultipleChoiceRiddleFactory;
 use App\Factory\QrCodeRiddleFactory;
 use App\Factory\TextFieldRiddleFactory;
@@ -11,33 +14,25 @@ use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
 use function Zenstruck\Foundry\faker;
+use function Zenstruck\Foundry\Persistence\flush_after;
 
 class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        TreasureHuntFactory::createOne([
-            'title' => 'La hunt fonctionnelle',
-            'description' => 'Cette hunt sert pour les tests',
-            'riddles' => [
-                MultipleChoiceRiddleFactory::createOne([
-                    'orderNum' => 1,
-                ]),
-                TextFieldRiddleFactory::createOne([
-                    'orderNum' => 2,
-                ]),
-            ],
-        ]);
+        flush_after(function (): void {
+            $functionalHunt = TreasureHuntFactory::createOne([
+                'title' => 'La hunt fonctionnelle',
+                'description' => 'Cette hunt sert pour les tests',
+            ]);
+            self::addRiddlesToHunt($functionalHunt, ['multiple', 'text'], false);
 
-        $file = __DIR__.'/data/hunt.json';
-        $data = json_decode(file_get_contents($file, true), true);
+            $data = json_decode(file_get_contents(__DIR__.'/data/hunt.json'), true);
 
-        $hunts = TreasureHuntFactory::createSequence(
-            $data
-        );
-        foreach ($hunts as $hunt) {
-            $this->addRiddlesToHunt($hunt);
-        }
+            foreach (TreasureHuntFactory::createSequence($data) as $hunt) {
+                self::addRiddlesToHunt($hunt);
+            }
+        });
     }
 
     public function getDependencies(): array
@@ -47,21 +42,48 @@ class TreasureHuntFixtures extends Fixture implements DependentFixtureInterface
         ];
     }
 
-    public static function addRiddlesToHunt(mixed $hunt): void
+    /**
+     * @param list<'qr'|'multiple'|'text'> $types
+     */
+    public static function addRiddlesToHunt(
+        TreasureHunt $hunt,
+        array $types = ['qr', 'multiple', 'text'],
+        bool $shuffle = true,
+    ): void {
+        $orders = range(1, count($types));
+        if ($shuffle) {
+            $orders = faker()->shuffle($orders);
+        }
+
+        foreach ($types as $index => $type) {
+            $attributes = [
+                'treasureHunt' => $hunt,
+                'orderNum' => $orders[$index],
+            ];
+
+            $riddle = match ($type) {
+                'qr' => QrCodeRiddleFactory::createOne($attributes),
+                'multiple' => MultipleChoiceRiddleFactory::createOne($attributes),
+                'text' => TextFieldRiddleFactory::createOne($attributes),
+            };
+
+            $hunt->addRiddle($riddle);
+
+            if ($riddle instanceof MultipleChoiceRiddle) {
+                self::addChoices($riddle);
+            }
+        }
+    }
+
+    private static function addChoices(MultipleChoiceRiddle $riddle): void
     {
-        $order = [1, 2, 3];
-        $order = faker()->shuffle($order);
-        $qr = QrCodeRiddleFactory::createOne([
-            'orderNum' => array_pop($order),
-        ]);
-        $multiple = MultipleChoiceRiddleFactory::createOne([
-            'orderNum' => array_pop($order),
-        ]);
-        $text = TextFieldRiddleFactory::createOne([
-            'orderNum' => array_pop($order),
-        ]);
-        $hunt->addRiddle($qr)
-            ->addRiddle($multiple)
-            ->addRiddle($text);
+        $correctIndex = faker()->numberBetween(0, 3);
+
+        for ($i = 0; $i < 4; ++$i) {
+            $riddle->addChoice(ChoiceFactory::createOne([
+                'riddle' => $riddle,
+                'isTrue' => $i === $correctIndex,
+            ]));
+        }
     }
 }

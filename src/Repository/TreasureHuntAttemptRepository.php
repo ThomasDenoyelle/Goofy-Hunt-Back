@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\TreasureHunt;
 use App\Entity\TreasureHuntAttempt;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -45,5 +46,20 @@ class TreasureHuntAttemptRepository extends ServiceEntityRepository
             ->orderBy('attempt.totalTime', 'ASC')
             ->getQuery()
             ->getResult();
+    }
+
+    public function hasCompletedAttempt(User $player, TreasureHunt $treasureHunt): bool
+    {
+        return null !== $this->createQueryBuilder('attempt')
+            ->select('attempt.id')
+            ->andWhere('attempt.player = :player')
+            ->andWhere('attempt.treasureHunt = :treasureHunt')
+            ->andWhere('attempt.status = :status')
+            ->setParameter('player', $player)
+            ->setParameter('treasureHunt', $treasureHunt)
+            ->setParameter('status', 'COMPLETED')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }
