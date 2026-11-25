@@ -65,12 +65,12 @@ class TreasureHunt
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['treasure_hunt_read', 'review_read', 'riddle_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'review_read', 'riddle_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
-    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'review_read', 'riddle_read', 'treasure_hunt_attempt_read'])]
+    #[Groups(['treasure_hunt_read', 'treasure_hunt_write', 'review_read', 'riddle_read', 'treasure_hunt_attempt_read', 'group_read'])]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

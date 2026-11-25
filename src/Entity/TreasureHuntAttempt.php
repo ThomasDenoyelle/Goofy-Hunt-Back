@@ -149,6 +149,7 @@ class TreasureHuntAttempt
 
     #[ORM\ManyToOne(inversedBy: 'treasureHuntAttempts')]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    #[Groups(['treasure_hunt_attempt_read', 'treasure_hunt_attempt_write'])]
     private ?PlayerGroup $playerGroup = null;
 
     public function __construct()
