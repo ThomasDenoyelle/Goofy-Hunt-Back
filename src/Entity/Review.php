@@ -77,8 +77,13 @@ class Review
     #[ORM\Column]
     #[Assert\NotBlank]
     #[Assert\Range(
-        min: 1,
+        notInRangeMessage: 'La note doit être comprise entre {{ min }} et {{ max }}.',
+        min: 0.5,
         max: 5,
+    )]
+    #[Assert\DivisibleBy(
+        value: 0.5,
+        message: 'La note doit être un multiple de 0,5.',
     )]
     #[Groups(['review_read', 'review_create', 'review_update', 'treasure_hunt_read'])]
     private ?float $rating = null;
@@ -170,6 +175,6 @@ class Review
     #[ORM\PrePersist]
     public function setReviewDateValue(): void
     {
-        $this->reviewDate = new \DateTime();
+        $this->reviewDate ??= new \DateTime();
     }
 }

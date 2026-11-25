@@ -2,14 +2,17 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use App\Controller\PlayerGroupController;
+use App\Filter\NameSortFilter;
 use App\Repository\PlayerGroupRepository;
 use App\State\PlayerGroupCreateProcessor;
 use App\State\UserPlayerGroupProvider;
@@ -45,7 +48,17 @@ use Symfony\Component\Validator\Constraints as Assert;
                 summary: 'Retrieves the list of groups',
                 description: 'Retrieves the list of groups',
             ),
-            normalizationContext: ['groups' => ['group_read']]
+            normalizationContext: ['groups' => ['group_read']],
+            parameters: [
+                'groupName' => new QueryParameter(
+                    filter: new PartialSearchFilter(),
+                    property: 'groupName',
+                ),
+                'order' => new QueryParameter(
+                    schema: ['type' => 'string', 'enum' => NameSortFilter::VALUES],
+                    filter: new NameSortFilter(['groupName']),
+                ),
+            ]
         ),
         new Patch(
             requirements: ['id' => '\d+'],

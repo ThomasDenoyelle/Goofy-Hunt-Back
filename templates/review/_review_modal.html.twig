@@ -3,20 +3,20 @@
         <h3 class="font-bold text-2xl font-title mb-4">Avis pour « {{ hunt.title }} »</h3>
 
         {% if hunt.reviews is empty %}
-            <p class="text-base-content italic text-center py-6">Aucun avis déposé pour le moment.</p>
+            <p class="text-base-content italic text-center py-6 font-sans">Aucun avis déposé pour le moment.</p>
         {% else %}
             <div class="space-y-4 max-h-96 overflow-y-auto pr-2">
                 {% for review in hunt.reviews %}
-                    <div class="card bg-base-200 p-4 rounded-box shadow-sm">
+                    <div class="card bg-base-200 p-4 rounded-box shadow-sm font-sans">
                         <div class="flex justify-between items-start">
                             <div>
                                 <a class="font-semibold" href="{{ path('app_user_show', {user: review.reviewer.id}) }}">
                                     <div class="w-6 avatar rounded-full ring-2 ring-secondary/30 ring-offset-2 ring-offset-base-100 hover:scale-90 transition-transform duration-200">
-                                        <img alt="Avatar utilisateur" src="{{ review.reviewer.avatarName ? vich_uploader_asset(review.reviewer, 'avatarFile') : asset('img/default_avatar.png') }}" />
+                                        <img alt="Avatar utilisateur" src="{{ review.reviewer.avatarName ? vich_uploader_asset(review.reviewer, 'avatarFile') : asset('img/default_avatar.svg') }}" />
                                     </div>
                                 </a>
                                 <span class="font-semibold px-1">{{ review.reviewer.firstname }} {{ review.reviewer.lastname }}</span>
-                                <span class="badge badge-sm font-bold badge-info"><i class="fas fa-star"></i>{{ review.rating }}/5</span>
+                                <span class="badge badge-sm font-bold badge-info"><i class="fas fa-star"></i>{{ review.rating|number_format(review.rating == review.rating|round ? 0 : 1, ',') }}/5</span>
                             </div>
                         </div>
 
