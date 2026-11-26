@@ -12,7 +12,7 @@ RUN apk add --no-cache \
         libzip \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
-        postgresql-dev \
+        libpq-dev \
         icu-dev \
         libzip-dev \
     && docker-php-ext-install -j$(nproc) \
