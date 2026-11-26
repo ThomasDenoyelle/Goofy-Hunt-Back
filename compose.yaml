@@ -14,36 +14,9 @@ services:
       start_period: 60s
     volumes:
       - database_data:/var/lib/postgresql/data:rw
-
-  php:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
-      target: sae501_back_php_prod
-    restart: unless-stopped
-    env_file:
-      - .env
-    environment:
-      APP_ENV: prod
-      DATABASE_URL: ${DATABASE_URL}
-    depends_on:
-      database:
-        condition: service_healthy
-    volumes:
-      - uploads:/var/www/symfony/public/uploads
-
-  nginx:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
-      target: sae501_back_nginx_prod
-    restart: unless-stopped
-    ports:
-      - "80:80"
-    depends_on:
-      - php
-    volumes:
-      - uploads:/var/www/symfony/public/uploads:ro
+      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
+      # - ./docker/db/data:/var/lib/postgresql/data:rw
+###< doctrine/doctrine-bundle ###
 
 volumes:
   ###> doctrine/doctrine-bundle ###
