@@ -72,6 +72,7 @@ RUN set -eux; \
     bin/console tailwind:build --minify; \
     bin/console asset-map:compile; \
     bin/console lexik:jwt:generate-keypair --skip-if-exists; \
+    chmod -R a+rX .; \
     chown -R www-data:www-data var public/uploads config/jwt
 
 FROM sae501_back_nginx AS sae501_back_nginx_prod
