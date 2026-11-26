@@ -1,0 +1,15 @@
+vendor
+node_modules
+var
+public/bundles
+public/assets
+public/uploads
+assets/vendor
+config/jwt/*.pem
+.env.local
+.env.*.local
+.git
+.idea
+**/.DS_Store
+production
+tests
