@@ -1,4 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+@source "../../templates";
+@source "../../src";
+@source "../";
+@source not "../vendor";
 
 @plugin "daisyui";
 
