@@ -32,3 +32,5 @@ when@dev: &sync_mailer_routing
                 sync: 'sync://'
             routing:
                 Symfony\Component\Mailer\Messenger\SendEmailMessage: sync
+
+when@prod: *sync_mailer_routing

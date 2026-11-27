@@ -45,3 +45,5 @@ reference.php
 
 /node_modules
 /public/uploads/
+
+/production/.env

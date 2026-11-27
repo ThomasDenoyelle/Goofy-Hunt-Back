@@ -1,0 +1,60 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB manquant}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER manquant}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB}", "-U", "${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - database_data:/var/lib/postgresql/data
+
+  php:
+    image: ${PHP_IMAGE:?PHP_IMAGE manquant}:${APP_VERSION:?APP_VERSION manquant}
+    restart: always
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      APP_DEBUG: ${APP_DEBUG:-0}
+      APP_ENV: ${APP_ENV:-prod}
+      APP_SECRET: ${APP_SECRET:?APP_SECRET manquant}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:?CORS_ALLOW_ORIGIN manquant}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL manquant}
+      MAILER_DSN: ${MAILER_DSN:-smtp://mailer:1025}
+    volumes:
+      - uploads:/var/www/symfony/public/uploads
+
+  web:
+    image: ${NGINX_IMAGE:?NGINX_IMAGE manquant}:${APP_VERSION:?APP_VERSION manquant}
+    restart: always
+    depends_on:
+      - php
+    ports:
+      - "8000:80"
+    volumes:
+      - uploads:/var/www/symfony/public/uploads:ro
+
+  front:
+    image: ${FRONT_IMAGE:?FRONT_IMAGE manquant}:${APP_VERSION:?APP_VERSION manquant}
+    restart: always
+    ports:
+      - "80:80"
+
+  mailer:
+    image: axllent/mailpit
+    restart: always
+    ports:
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+volumes:
+  database_data:
+  uploads:

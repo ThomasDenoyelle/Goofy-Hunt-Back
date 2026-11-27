@@ -113,3 +113,13 @@ Once authenticated, users have access to the following features:
     * Free text-field riddles
     * QR Code scanning riddles
 * **Administration & API:** Back-office management via EasyAdmin and RESTful endpoints exposed via API Platform secured with JWT & refresh tokens.
+
+
+
+## Link for the production application
+
+**Back** : http://10.31.32.65:8000
+
+**Front** : http://10.31.32.65
+
+**Mailpit** (pour le mail de vérification) : http://10.31.32.65:8025
