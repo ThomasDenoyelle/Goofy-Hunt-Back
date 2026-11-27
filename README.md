@@ -121,3 +121,5 @@ Once authenticated, users have access to the following features:
 **Back** : http://10.31.32.65:8000
 
 **Front** : http://10.31.32.65
+
+**Mailpit** (pour le mail de vérification) : http://10.31.32.65:8025
